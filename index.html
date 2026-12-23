@@ -99,6 +99,56 @@
     color:var(--muted);
     font-size:0.9rem;
   }
+
+  /* ---------- Picker ---------- */
+  .picker-toolbar{
+    display:flex;
+    gap:8px;
+    margin:10px 0 12px 0;
+  }
+  .picker-toolbar button{
+    flex:0 0 auto;
+    background:var(--panel2);
+    border:1px solid #2a3c48;
+    color:var(--text);
+    border-radius:10px;
+    padding:8px 12px;
+    font-size:0.8rem;
+    cursor:pointer;
+  }
+  .picker-count{
+    color:var(--muted);
+    font-size:0.85rem;
+    margin:4px 0 10px 0;
+  }
+  .picker-list{
+    max-height:320px;
+    overflow-y:auto;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    margin-bottom:16px;
+    padding-right:4px;
+  }
+  .picker-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:#0c161d;
+    border:1px solid #2a3c48;
+    border-radius:10px;
+    padding:10px 12px;
+    cursor:pointer;
+    user-select:none;
+  }
+  .picker-row:hover{ border-color:var(--accent); }
+  .picker-row input[type=checkbox]{
+    width:18px; height:18px; flex:0 0 auto; accent-color:var(--accent);
+  }
+  .picker-row .dot{ flex:0 0 auto; }
+  .picker-row .pname{ flex:1; font-size:0.9rem; line-height:1.3; }
+  .picker-row .pcount{ color:var(--muted); font-size:0.75rem; flex:0 0 auto; }
+  .picker-empty{ color:var(--muted); text-align:center; padding:20px 0; }
   button.primary{
     width:100%;
     background: linear-gradient(135deg, var(--accent), #ff8c20);
@@ -273,10 +323,12 @@
     align-items:center;
     gap:6px;
     padding:5px 12px;
-    border-radius:20px;
-    font-size:0.78rem;
+    border-radius:14px;
+    font-size:0.74rem;
     font-weight:700;
     color:#0c161d;
+    line-height:1.25;
+    max-width:70%;
   }
   .progress{
     font-size:0.85rem;
@@ -442,20 +494,40 @@
   <div class="card home hidden" id="screenHome">
     <div class="userbar">
       <span>Jugando como <b id="userbarName"></b></span>
-      <button class="iconbtn" id="btnLogout">Cerrar sesión</button>
+      <span style="display:flex; gap:8px;">
+        <button class="iconbtn hidden" id="btnAdmin">🛠️ Admin</button>
+        <button class="iconbtn" id="btnLogout">Cerrar sesión</button>
+      </span>
     </div>
     <h2 style="margin-top:16px;">¡A jugar!</h2>
-    <p>Girá la ruleta, respondé antes de que se acabe el tiempo y sumá puntos repasando los procedimientos de seguridad de OPS.</p>
+    <p>Elegí los procedimientos con los que querés entrenarte, girá la ruleta y respondé antes de que se acabe el tiempo.</p>
+    <div class="picker-count" id="homeCatsCount"></div>
+    <button class="primary" id="btnStart">Elegir procedimientos y jugar</button>
+  </div>
+
+  <!-- PICKER (selección de procedimientos) -->
+  <div class="card hidden" id="screenPicker">
+    <div class="qtop">
+      <h2 style="margin:0;">Elegí los procedimientos</h2>
+      <button class="iconbtn" id="btnPickerBack">✕ Volver</button>
+    </div>
+    <input type="text" id="pickerSearch" placeholder="Buscar procedimiento (ej: izaje, altura, soldadura...)" style="margin-top:12px;">
+    <div class="picker-toolbar">
+      <button id="btnSelectAll">Seleccionar todos</button>
+      <button id="btnSelectNone">Quitar selección</button>
+    </div>
+    <div class="picker-count" id="pickerSelectedCount"></div>
+    <div class="picker-list" id="pickerList"></div>
     <div class="rounds-select">
       Preguntas por partida:
       <select id="roundsSelect">
         <option value="8">8</option>
         <option value="10" selected>10</option>
         <option value="15">15</option>
+        <option value="20">20</option>
       </select>
     </div>
-    <button class="primary" id="btnStart">Comenzar</button>
-    <div class="cats-legend" id="catsLegend"></div>
+    <button class="primary" id="btnPlay">Jugar</button>
   </div>
 
   <!-- WHEEL -->
@@ -506,6 +578,25 @@
     <div id="rankingBody"></div>
   </div>
 
+  <!-- ADMIN -->
+  <div class="card hidden" id="screenAdmin">
+    <div class="qtop">
+      <h2 style="margin:0;">Panel de administrador</h2>
+      <button class="iconbtn" id="btnCloseAdmin">✕ Cerrar</button>
+    </div>
+    <div id="adminList">
+      <input type="text" id="adminSearch" placeholder="Buscar procedimiento..." style="margin-bottom:12px;">
+      <div class="picker-count" id="adminSummary"></div>
+      <div class="picker-list" id="adminCatList" style="max-height:480px;"></div>
+    </div>
+    <div class="hidden" id="adminDetail">
+      <button class="iconbtn" id="btnAdminBack" style="margin-bottom:12px;">← Volver al listado</button>
+      <h3 id="adminDetailTitle" style="margin:0 0 4px 0;"></h3>
+      <div class="picker-count" id="adminDetailMeta"></div>
+      <div id="adminQList"></div>
+    </div>
+  </div>
+
   <footer>Preguntas basadas en OPS-PO-GEN N°015 y OPS-PO-GEN N°002 · Necesita conexión para iniciar sesión y guardar resultados</footer>
 </div>
 
@@ -518,11 +609,17 @@
 <script>
 /* ================= STATE ================= */
 const LS_KEY_SESSION_DNI = 'ops_trivia_session_dni_v1';
+// DNIs con acceso al panel de administrador (revisión manual de preguntas).
+// Para agregar otro admin, sumá su DNI (8 dígitos, como string) a esta lista.
+const ADMIN_DNIS = ['42806344'];
 
 let session = {
   dni: null,
   displayName: null
 };
+
+let selectedCatIds = new Set(CATEGORIES.map(c => c.id));
+let activeCategories = [];
 
 let state = {
   playerName: '',
@@ -546,10 +643,12 @@ let state = {
 const screens = {
   auth: document.getElementById('screenAuth'),
   home: document.getElementById('screenHome'),
+  picker: document.getElementById('screenPicker'),
   wheel: document.getElementById('screenWheel'),
   question: document.getElementById('screenQuestion'),
   summary: document.getElementById('screenSummary'),
   ranking: document.getElementById('screenRanking'),
+  admin: document.getElementById('screenAdmin'),
 };
 
 function showScreen(name){
@@ -559,15 +658,22 @@ function showScreen(name){
 
 /* ================= INIT ================= */
 function init(){
-  const legend = document.getElementById('catsLegend');
-  CATEGORIES.forEach(c => {
-    const chip = document.createElement('div');
-    chip.className = 'chip';
-    chip.innerHTML = `<span class="dot" style="background:${c.color}"></span>${c.name} (${c.questions.length} preguntas)`;
-    legend.appendChild(chip);
-  });
+  document.getElementById('homeCatsCount').textContent =
+    `${CATEGORIES.length} procedimientos disponibles`;
 
-  document.getElementById('btnStart').addEventListener('click', startGame);
+  document.getElementById('btnStart').addEventListener('click', openPicker);
+  document.getElementById('btnPickerBack').addEventListener('click', () => showScreen('home'));
+  document.getElementById('btnPlay').addEventListener('click', startGame);
+  document.getElementById('btnSelectAll').addEventListener('click', () => {
+    CATEGORIES.forEach(c => selectedCatIds.add(c.id));
+    renderPickerList();
+  });
+  document.getElementById('btnSelectNone').addEventListener('click', () => {
+    selectedCatIds.clear();
+    renderPickerList();
+  });
+  document.getElementById('pickerSearch').addEventListener('input', () => renderPickerList());
+
   document.getElementById('btnSpin').addEventListener('click', spinWheel);
   document.getElementById('btnNext').addEventListener('click', nextRound);
   document.getElementById('btnPlayAgain').addEventListener('click', () => { showScreen('home'); });
@@ -575,13 +681,18 @@ function init(){
   document.getElementById('btnRanking').addEventListener('click', openRanking);
   document.getElementById('btnCloseRanking').addEventListener('click', () => showScreen('home'));
   document.getElementById('btnLogout').addEventListener('click', handleLogout);
+  document.getElementById('btnAdmin').addEventListener('click', openAdmin);
+  document.getElementById('btnCloseAdmin').addEventListener('click', () => showScreen('home'));
+  document.getElementById('btnAdminBack').addEventListener('click', () => {
+    document.getElementById('adminDetail').classList.add('hidden');
+    document.getElementById('adminList').classList.remove('hidden');
+  });
+  document.getElementById('adminSearch').addEventListener('input', () => renderAdminList());
 
   document.getElementById('tabLogin').addEventListener('click', () => switchAuthTab('login'));
   document.getElementById('tabRegister').addEventListener('click', () => switchAuthTab('register'));
   document.getElementById('btnLogin').addEventListener('click', handleLogin);
   document.getElementById('btnRegister').addEventListener('click', handleRegister);
-
-  buildWheelSVG();
 
   if('serviceWorker' in navigator){
     navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -621,6 +732,7 @@ function init(){
         localStorage.setItem(LS_KEY_SESSION_DNI, dni);
         document.getElementById('userbarName').textContent = session.displayName;
         document.getElementById('btnRanking').classList.remove('hidden');
+        updateAdminVisibility();
         showScreen('home');
       } else {
         showScreen('auth');
@@ -629,6 +741,7 @@ function init(){
       session.dni = null;
       session.displayName = null;
       document.getElementById('btnRanking').classList.add('hidden');
+      document.getElementById('btnAdmin').classList.add('hidden');
       showScreen('auth');
     }
   });
@@ -671,6 +784,7 @@ async function handleLogin(){
     localStorage.setItem(LS_KEY_SESSION_DNI, d);
     document.getElementById('userbarName').textContent = displayName;
     document.getElementById('btnRanking').classList.remove('hidden');
+    updateAdminVisibility();
     document.getElementById('loginDni').value = '';
     document.getElementById('loginPass').value = '';
     showScreen('home');
@@ -703,6 +817,7 @@ async function handleRegister(){
     localStorage.setItem(LS_KEY_SESSION_DNI, d);
     document.getElementById('userbarName').textContent = displayName;
     document.getElementById('btnRanking').classList.remove('hidden');
+    updateAdminVisibility();
     document.getElementById('regDni').value = '';
     document.getElementById('regName').value = '';
     document.getElementById('regPass').value = '';
@@ -723,14 +838,129 @@ function handleLogout(){
   showScreen('auth');
 }
 
+/* ================= ADMIN (revisión manual de preguntas) ================= */
+function updateAdminVisibility(){
+  const btn = document.getElementById('btnAdmin');
+  if(session.dni && ADMIN_DNIS.includes(session.dni)) btn.classList.remove('hidden');
+  else btn.classList.add('hidden');
+}
+
+function openAdmin(){
+  document.getElementById('adminDetail').classList.add('hidden');
+  document.getElementById('adminList').classList.remove('hidden');
+  renderAdminList();
+  showScreen('admin');
+}
+
+function renderAdminList(){
+  const filter = document.getElementById('adminSearch').value.trim().toLowerCase();
+  const wrap = document.getElementById('adminCatList');
+  wrap.innerHTML = '';
+  const totalQ = CATEGORIES.reduce((sum, c) => sum + c.questions.length, 0);
+  document.getElementById('adminSummary').textContent =
+    `${CATEGORIES.length} procedimientos · ${totalQ} preguntas generadas en total`;
+
+  const filtered = CATEGORIES.filter(c => c.name.toLowerCase().includes(filter));
+  if(filtered.length === 0){
+    wrap.innerHTML = '<div class="picker-empty">No se encontraron procedimientos con ese texto.</div>';
+    return;
+  }
+  filtered.forEach(c => {
+    const row = document.createElement('div');
+    row.className = 'picker-row';
+    row.innerHTML = `
+      <span class="dot" style="background:${c.color}"></span>
+      <span class="pname">${escapeXml(c.name)}</span>
+      <span class="pcount">${c.questions.length} preguntas</span>
+    `;
+    row.addEventListener('click', () => showAdminDetail(c.id));
+    wrap.appendChild(row);
+  });
+}
+
+function showAdminDetail(catId){
+  const cat = CATEGORIES.find(c => c.id === catId);
+  if(!cat) return;
+  document.getElementById('adminList').classList.add('hidden');
+  document.getElementById('adminDetail').classList.remove('hidden');
+  document.getElementById('adminDetailTitle').textContent = cat.name;
+  document.getElementById('adminDetailMeta').textContent = `${cat.questions.length} preguntas · id interno: "${cat.id}"`;
+
+  const list = document.getElementById('adminQList');
+  list.innerHTML = '';
+  cat.questions.forEach((q, i) => {
+    const box = document.createElement('div');
+    box.className = 'explain show';
+    box.style.marginBottom = '12px';
+    let optsHtml = q.options.map((opt, oi) =>
+      `<div style="padding:3px 0; ${oi===q.correct ? 'color:var(--green); font-weight:700;' : 'color:var(--muted);'}">${oi===q.correct ? '✔' : '•'} ${escapeXml(opt)}</div>`
+    ).join('');
+    box.innerHTML = `
+      <div style="font-weight:700; margin-bottom:6px;">${i+1}. ${escapeXml(q.q)}</div>
+      ${optsHtml}
+      <div style="margin-top:8px; font-size:0.85rem;"><b>Explicación:</b> ${escapeXml(q.explanation)}</div>
+    `;
+    list.appendChild(box);
+  });
+}
+
+/* ================= PICKER (selección de procedimientos) ================= */
+function openPicker(){
+  renderPickerList();
+  showScreen('picker');
+}
+
+function renderPickerList(){
+  const filter = document.getElementById('pickerSearch').value.trim().toLowerCase();
+  const list = document.getElementById('pickerList');
+  list.innerHTML = '';
+
+  const filtered = CATEGORIES.filter(c => c.name.toLowerCase().includes(filter));
+
+  if(filtered.length === 0){
+    list.innerHTML = '<div class="picker-empty">No se encontraron procedimientos con ese texto.</div>';
+  } else {
+    filtered.forEach(c => {
+      const row = document.createElement('div');
+      row.className = 'picker-row';
+      const checked = selectedCatIds.has(c.id) ? 'checked' : '';
+      row.innerHTML = `
+        <input type="checkbox" ${checked} data-cid="${c.id}">
+        <span class="dot" style="background:${c.color}"></span>
+        <span class="pname">${escapeXml(c.name)}</span>
+        <span class="pcount">${c.questions.length}p</span>
+      `;
+      const cb = row.querySelector('input');
+      const toggle = () => {
+        if(selectedCatIds.has(c.id)) selectedCatIds.delete(c.id);
+        else selectedCatIds.add(c.id);
+        cb.checked = selectedCatIds.has(c.id);
+        updatePickerCount();
+      };
+      row.addEventListener('click', (e) => { if(e.target !== cb) toggle(); });
+      cb.addEventListener('click', (e) => { e.stopPropagation(); toggle(); });
+      list.appendChild(row);
+    });
+  }
+  updatePickerCount();
+}
+
+function updatePickerCount(){
+  const n = selectedCatIds.size;
+  document.getElementById('pickerSelectedCount').textContent =
+    n === 0 ? 'No elegiste ningún procedimiento todavía' :
+    `${n} procedimiento${n===1?'':'s'} seleccionado${n===1?'':'s'}`;
+  document.getElementById('btnPlay').disabled = (n === 0);
+}
+
 /* ================= WHEEL SVG ================= */
-function buildWheelSVG(){
+function buildWheelSVG(cats){
   const svg = document.getElementById('wheel');
-  const n = CATEGORIES.length;
+  const n = cats.length;
   const cx = 100, cy = 100, r = 98;
   const slice = 360 / n;
   let html = '';
-  CATEGORIES.forEach((c, i) => {
+  cats.forEach((c, i) => {
     const startAngle = i * slice;
     const endAngle = startAngle + slice;
     const largeArc = slice > 180 ? 1 : 0;
@@ -767,7 +997,10 @@ function shuffle(arr){
 }
 
 function startGame(){
+  if(selectedCatIds.size === 0) return;
   state.playerName = session.displayName || session.dni || 'Anónimo';
+
+  activeCategories = CATEGORIES.filter(c => selectedCatIds.has(c.id));
 
   state.totalQuestions = parseInt(document.getElementById('roundsSelect').value, 10);
   state.qIndex = 0;
@@ -777,10 +1010,10 @@ function startGame(){
   state.streak = 0;
   state.bestStreak = 0;
   state.byCat = {};
-  CATEGORIES.forEach(c => { state.byCat[c.id] = {correct:0, wrong:0}; });
+  activeCategories.forEach(c => { state.byCat[c.id] = {correct:0, wrong:0}; });
 
   state.queueByCat = {};
-  CATEGORIES.forEach(c => {
+  activeCategories.forEach(c => {
     state.queueByCat[c.id] = shuffle(c.questions.map((_,i)=>i));
   });
 
@@ -789,6 +1022,7 @@ function startGame(){
   document.getElementById('qIndex').textContent = state.qIndex + 1;
   updateScoreDisplays();
 
+  buildWheelSVG(activeCategories);
   showScreen('wheel');
   resetWheelVisual();
 }
@@ -807,7 +1041,7 @@ function resetWheelVisual(){
 
 function spinWheel(){
   document.getElementById('btnSpin').disabled = true;
-  const n = CATEGORIES.length;
+  const n = activeCategories.length;
   const slice = 360 / n;
   const targetIndex = Math.floor(Math.random() * n);
   // We want the pointer (top, fixed) to land in the middle of targetIndex slice.
@@ -826,7 +1060,7 @@ function spinWheel(){
   svg.dataset.rotation = finalRotation;
 
   setTimeout(() => {
-    state.currentCat = CATEGORIES[targetIndex];
+    state.currentCat = activeCategories[targetIndex];
     launchQuestion();
   }, 4100);
 }
@@ -974,7 +1208,7 @@ function finishGame(){
 
   const byCatWrap = document.getElementById('sumByCat');
   byCatWrap.innerHTML = '';
-  CATEGORIES.forEach(c => {
+  activeCategories.forEach(c => {
     const stats = state.byCat[c.id];
     const total = stats.correct + stats.wrong;
     if(total === 0) return;
