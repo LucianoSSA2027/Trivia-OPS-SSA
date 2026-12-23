@@ -408,6 +408,123 @@
   }
   .statrow:last-child{ border-bottom:none; }
 
+  /* ---------- Mis estadísticas ---------- */
+  .stats-cards{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:10px;
+    margin:14px 0 18px 0;
+  }
+  .stats-card{
+    background:var(--panel2);
+    border:1px solid #2a3c48;
+    border-radius:12px;
+    padding:12px 8px;
+    text-align:center;
+  }
+  .stats-card .v{
+    font-size:1.3rem;
+    font-weight:800;
+    color:var(--accent);
+  }
+  .stats-card .l{
+    font-size:0.68rem;
+    color:var(--muted);
+    margin-top:2px;
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+  }
+  .donut-section{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    background:var(--panel2);
+    border:1px solid #2a3c48;
+    border-radius:12px;
+    padding:16px;
+    margin-bottom:18px;
+    flex-wrap:wrap;
+  }
+  .donut{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    flex:0 0 auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+  }
+  .donut::after{
+    content:'';
+    position:absolute;
+    width:72px;
+    height:72px;
+    border-radius:50%;
+    background:var(--panel2);
+  }
+  .donut-pct{
+    position:relative;
+    z-index:1;
+    font-size:1.15rem;
+    font-weight:800;
+    text-align:center;
+    line-height:1.1;
+  }
+  .donut-pct small{
+    display:block;
+    font-size:0.6rem;
+    color:var(--muted);
+    font-weight:600;
+    text-transform:uppercase;
+  }
+  .donut-legend{ flex:1; min-width:140px; }
+  .donut-legend .lg-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:0.85rem;
+    padding:4px 0;
+  }
+  .donut-legend .lg-dot{
+    width:11px; height:11px; border-radius:50%; flex:0 0 auto;
+  }
+  .donut-legend b{ margin-left:auto; }
+  .statbar-row{
+    padding:10px 0;
+    border-bottom:1px solid #223241;
+  }
+  .statbar-row:last-child{ border-bottom:none; }
+  .statbar-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    font-size:0.85rem;
+    margin-bottom:6px;
+    gap:8px;
+  }
+  .statbar-top .sb-name{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    line-height:1.25;
+  }
+  .statbar-top .sb-nums{
+    color:var(--muted);
+    font-size:0.78rem;
+    white-space:nowrap;
+  }
+  .statbar-track{
+    display:flex;
+    height:8px;
+    border-radius:5px;
+    overflow:hidden;
+    background:#223241;
+  }
+  .statbar-fill-ok{ background:var(--green); height:100%; }
+  .statbar-fill-bad{ background:var(--red); height:100%; }
+  #statsCatList{ max-height:420px; overflow-y:auto; }
+
   /* ---------- Ranking ---------- */
   table.ranktable{
     width:100%;
@@ -494,7 +611,8 @@
   <div class="card home hidden" id="screenHome">
     <div class="userbar">
       <span>Jugando como <b id="userbarName"></b></span>
-      <span style="display:flex; gap:8px;">
+      <span style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="iconbtn" id="btnStats">📊 Mis estadísticas</button>
         <button class="iconbtn hidden" id="btnAdmin">🛠️ Admin</button>
         <button class="iconbtn" id="btnLogout">Cerrar sesión</button>
       </span>
@@ -566,7 +684,33 @@
     <div class="statrow"><span>Mejor racha</span><b id="sumStreak">0</b></div>
     <div id="sumByCat"></div>
     <button class="primary" id="btnPlayAgain" style="margin-top:18px;">Jugar de nuevo</button>
+    <button class="iconbtn" id="btnSummaryStats" style="margin-top:10px; width:100%;">📊 Ver mis estadísticas</button>
     <button class="secondary" id="btnGoHome">Volver al inicio</button>
+  </div>
+
+  <!-- STATS (estadísticas personales del jugador) -->
+  <div class="card hidden" id="screenStats">
+    <div class="qtop">
+      <h2 style="margin:0;">Mis estadísticas</h2>
+      <button class="iconbtn" id="btnCloseStats">✕ Cerrar</button>
+    </div>
+    <div id="statsBody">
+      <div class="stats-cards">
+        <div class="stats-card"><div class="v" id="statPlayed">0</div><div class="l">Partidas</div></div>
+        <div class="stats-card"><div class="v" id="statPct">0%</div><div class="l">% Acierto</div></div>
+        <div class="stats-card"><div class="v" id="statBest">0</div><div class="l">Mejor puntaje</div></div>
+      </div>
+      <div class="donut-section">
+        <div class="donut" id="statsDonut"><span class="donut-pct" id="statsDonutPct">0%<small>ACIERTO</small></span></div>
+        <div class="donut-legend">
+          <div class="lg-row"><span class="lg-dot" style="background:var(--green);"></span><span>Correctas</span><b id="statsLegendOk">0</b></div>
+          <div class="lg-row"><span class="lg-dot" style="background:var(--red);"></span><span>Incorrectas</span><b id="statsLegendBad">0</b></div>
+        </div>
+      </div>
+      <h3 style="margin:0 0 8px 0; font-size:1rem;">Por procedimiento</h3>
+      <div id="statsCatList"></div>
+      <div class="empty hidden" id="statsEmpty">Todavía no jugaste ninguna partida. ¡Girá la ruleta para empezar a sumar estadísticas!</div>
+    </div>
   </div>
 
   <!-- RANKING -->
@@ -649,6 +793,7 @@ const screens = {
   summary: document.getElementById('screenSummary'),
   ranking: document.getElementById('screenRanking'),
   admin: document.getElementById('screenAdmin'),
+  stats: document.getElementById('screenStats'),
 };
 
 function showScreen(name){
@@ -683,6 +828,9 @@ function init(){
   document.getElementById('btnLogout').addEventListener('click', handleLogout);
   document.getElementById('btnAdmin').addEventListener('click', openAdmin);
   document.getElementById('btnCloseAdmin').addEventListener('click', () => showScreen('home'));
+  document.getElementById('btnStats').addEventListener('click', openStats);
+  document.getElementById('btnSummaryStats').addEventListener('click', openStats);
+  document.getElementById('btnCloseStats').addEventListener('click', () => showScreen('home'));
   document.getElementById('btnAdminBack').addEventListener('click', () => {
     document.getElementById('adminDetail').classList.add('hidden');
     document.getElementById('adminList').classList.remove('hidden');
@@ -901,6 +1049,89 @@ function showAdminDetail(catId){
       <div style="margin-top:8px; font-size:0.85rem;"><b>Explicación:</b> ${escapeXml(q.explanation)}</div>
     `;
     list.appendChild(box);
+  });
+}
+
+/* ================= MIS ESTADÍSTICAS (resumen personal del jugador) ================= */
+async function openStats(){
+  showScreen('stats');
+  const body = document.getElementById('statsBody');
+  const empty = document.getElementById('statsEmpty');
+  empty.classList.add('hidden');
+  body.classList.remove('hidden');
+
+  if(!session.dni) return;
+
+  let profile = null;
+  try{
+    profile = await getUserProfile(session.dni);
+  }catch(e){
+    console.error('No se pudieron cargar las estadísticas', e);
+  }
+
+  const stats = (profile && profile.stats) || { gamesPlayed:0, totalScore:0, bestScore:0, totalCorrect:0, totalWrong:0 };
+  const byCategory = (profile && profile.byCategory) || {};
+
+  const totalCorrect = stats.totalCorrect || 0;
+  const totalWrong = stats.totalWrong || 0;
+  const totalAnswered = totalCorrect + totalWrong;
+
+  if(totalAnswered === 0){
+    body.classList.add('hidden');
+    empty.classList.remove('hidden');
+    return;
+  }
+
+  const pct = Math.round((totalCorrect / totalAnswered) * 100);
+
+  document.getElementById('statPlayed').textContent = stats.gamesPlayed || 0;
+  document.getElementById('statPct').textContent = pct + '%';
+  document.getElementById('statBest').textContent = stats.bestScore || 0;
+
+  document.getElementById('statsLegendOk').textContent = totalCorrect;
+  document.getElementById('statsLegendBad').textContent = totalWrong;
+  document.getElementById('statsDonutPct').innerHTML = pct + '%<small>ACIERTO</small>';
+  document.getElementById('statsDonut').style.background =
+    `conic-gradient(var(--green) 0% ${pct}%, var(--red) ${pct}% 100%)`;
+
+  const catWrap = document.getElementById('statsCatList');
+  catWrap.innerHTML = '';
+
+  const rows = Object.keys(byCategory).map(catId => {
+    const def = CATEGORIES.find(c => c.id === catId);
+    const d = byCategory[catId] || {correct:0, wrong:0};
+    const total = (d.correct || 0) + (d.wrong || 0);
+    return {
+      catId,
+      name: def ? def.name : catId,
+      color: def ? def.color : '#888',
+      correct: d.correct || 0,
+      wrong: d.wrong || 0,
+      total
+    };
+  }).filter(r => r.total > 0)
+    .sort((a, b) => b.total - a.total);
+
+  if(rows.length === 0){
+    catWrap.innerHTML = '<div class="picker-empty">Todavía no respondiste preguntas de ningún procedimiento.</div>';
+    return;
+  }
+
+  rows.forEach(r => {
+    const rowPct = Math.round((r.correct / r.total) * 100);
+    const row = document.createElement('div');
+    row.className = 'statbar-row';
+    row.innerHTML = `
+      <div class="statbar-top">
+        <span class="sb-name"><span class="dot" style="background:${r.color}"></span>${escapeXml(r.name)}</span>
+        <span class="sb-nums">${r.correct}/${r.total} correctas (${rowPct}%)</span>
+      </div>
+      <div class="statbar-track">
+        <div class="statbar-fill-ok" style="width:${(r.correct/r.total*100)}%"></div>
+        <div class="statbar-fill-bad" style="width:${(r.wrong/r.total*100)}%"></div>
+      </div>
+    `;
+    catWrap.appendChild(row);
   });
 }
 
