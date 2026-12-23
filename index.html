@@ -209,10 +209,59 @@
     min-height:100vh;
   }
   body.auth-mode header{ display:none; }
+  body.auth-mode .app{ max-width:1100px; }
+  .auth-shell{
+    display:flex;
+    gap:36px;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    flex-wrap:wrap;
+  }
+  .auth-info-panel{
+    display:none;
+    flex:1 1 380px;
+    max-width:420px;
+    color:#fff;
+    background:rgba(10,25,40,0.38);
+    backdrop-filter:blur(2px);
+    -webkit-backdrop-filter:blur(2px);
+    border-radius:18px;
+    padding:30px 32px;
+  }
+  .auth-info-panel h2{
+    font-size:1.9rem;
+    margin:0 0 14px 0;
+    font-weight:800;
+    text-shadow:0 2px 6px rgba(0,0,0,0.55);
+  }
+  .auth-info-panel p{
+    font-size:0.98rem;
+    line-height:1.6;
+    color:#eef3f6;
+    margin:0 0 14px 0;
+    text-shadow:0 1px 4px rgba(0,0,0,0.5);
+  }
+  .auth-info-panel ul{
+    margin:0;
+    padding-left:20px;
+    color:#eef3f6;
+    font-size:0.93rem;
+    line-height:1.8;
+    text-shadow:0 1px 4px rgba(0,0,0,0.5);
+  }
+  .auth-card-col{
+    flex:0 1 440px;
+    width:100%;
+    max-width:440px;
+  }
+  @media (min-width:860px){
+    .auth-info-panel{ display:block; }
+  }
   .authcard{
-    background: rgba(255,255,255,0.89);
-    backdrop-filter: blur(3px);
-    -webkit-backdrop-filter: blur(3px);
+    background: rgba(255,255,255,0.58);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     border:none;
     border-radius:18px;
     padding:26px 24px 22px 24px;
@@ -220,28 +269,16 @@
     color:#212529;
   }
   .authcard .ops-logo{
-    border:3px solid #018ec6;
-    border-radius:14px;
-    background:rgba(255,255,255,0.55);
-    padding:16px 18px 12px 18px;
     text-align:center;
     margin-bottom:20px;
   }
-  .authcard .ops-wordmark{
-    font-size:2.5rem;
-    font-weight:800;
-    letter-spacing:7px;
-    color:#018ec6;
-    line-height:1;
-    margin:0;
+  .authcard .ops-logo img{
+    max-width:100%;
+    height:auto;
+    display:block;
+    margin:0 auto;
   }
-  .authcard .ops-sub{
-    font-size:0.98rem;
-    font-weight:600;
-    color:#1c1c1c;
-    letter-spacing:1.5px;
-    margin-top:8px;
-  }
+  .btn-ic{ flex:0 0 auto; display:block; }
   .authcard .auth-title{
     margin:0 0 6px 0;
     font-size:1.5rem;
@@ -347,6 +384,10 @@
     font-weight:700;
     font-size:0.96rem;
     cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
   }
   button.auth-guest:hover{ background:#0399d4; }
   .auth-link-back{
@@ -671,6 +712,32 @@
   .statbar-fill-bad{ background:var(--red); height:100%; }
   #statsCatList{ max-height:420px; overflow-y:auto; }
 
+  /* ---------- Admin: restablecer contraseña ---------- */
+  .admin-reset-box{
+    background:var(--panel2);
+    border:1px solid #2a3c48;
+    border-radius:12px;
+    padding:14px;
+    margin-bottom:16px;
+  }
+  .admin-reset-box h3{ margin:0 0 10px 0; font-size:0.95rem; }
+  .admin-reset-box .row{ display:flex; gap:8px; flex-wrap:wrap; }
+  .admin-reset-box input[type=text]{ flex:1; min-width:140px; }
+  .admin-reset-box .formerror{ margin-top:8px; margin-bottom:0; }
+  .admin-reset-result{
+    margin-top:10px;
+    background:#0c161d;
+    border:1px solid var(--green);
+    border-radius:10px;
+    padding:10px 12px;
+    font-size:0.85rem;
+    color:#d6e2e8;
+    line-height:1.5;
+    display:none;
+  }
+  .admin-reset-result.show{ display:block; }
+  .admin-reset-result b{ color:var(--green); font-size:1.05rem; letter-spacing:1px; }
+
   /* ---------- Ranking ---------- */
   table.ranktable{
     width:100%;
@@ -694,6 +761,12 @@
     margin-top:6px;
     padding-bottom:10px;
   }
+  body.auth-mode footer{
+    color:#fff;
+    font-size:0.85rem;
+    font-weight:600;
+    text-shadow:0 1px 4px rgba(0,0,0,0.65), 0 0 10px rgba(0,0,0,0.35);
+  }
 
   @media (max-width:420px){
     .wheel-wrap{ width:240px; height:240px; }
@@ -709,10 +782,20 @@
   </header>
 
   <!-- AUTH (login / registro) -->
-  <div class="card authcard" id="screenAuth">
+  <div class="auth-shell" id="screenAuth">
+    <div class="auth-info-panel">
+      <h2>Trivia Seguridad OPS</h2>
+      <p>La forma más rápida de repasar los procedimientos de seguridad de OPS: preguntas reales, sacadas de nuestros propios procedimientos operativos.</p>
+      <ul>
+        <li>Jugá en formato trivia: ruleta, tiempo y puntaje.</li>
+        <li>Elegí vos mismo qué procedimientos repasar.</li>
+        <li>Mirá tus estadísticas personales y el ranking general.</li>
+      </ul>
+    </div>
+    <div class="auth-card-col">
+    <div class="card authcard">
     <div class="ops-logo">
-      <div class="ops-wordmark">OPS</div>
-      <div class="ops-sub">Oilfield Production Services</div>
+      <img src="ops-logo.png" alt="OPS - Oilfield Production Services" width="453" height="155">
     </div>
 
     <div id="authBanner" class="banner hidden"></div>
@@ -725,7 +808,7 @@
       <div class="field">
         <label for="loginDni">Documento Nacional de Identidad</label>
         <div class="field-icon-wrap">
-          <span class="field-icon">👤</span>
+          <span class="field-icon"><svg class="btn-ic" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><circle cx="8" cy="5.1" r="2.9"/><path d="M2 14.2c0-3.2 2.7-5.3 6-5.3s6 2.1 6 5.3"/></svg></span>
           <input type="text" id="loginDni" inputmode="numeric" maxlength="8" placeholder="Ej: 30123456">
         </div>
       </div>
@@ -733,18 +816,18 @@
         <label for="loginPass">Clave de Acceso</label>
         <div class="field-icon-wrap">
           <input type="password" id="loginPass" placeholder="Tu contraseña" style="padding-left:12px; padding-right:42px;">
-          <button type="button" class="pass-toggle" id="btnTogglePass">👁️</button>
+          <button type="button" class="pass-toggle" id="btnTogglePass"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 8s2.5-4.5 6-4.5 6 4.5 6 4.5-2.5 4.5-6 4.5S2 8 2 8z"/><circle cx="8" cy="8" r="1.8"/><path d="M2.5 2.5l11 11" stroke-linecap="round"/></svg></button>
         </div>
       </div>
       <label class="check-row"><input type="checkbox" id="keepSession" checked> Mantener la sesión iniciada</label>
       <div class="formerror" id="loginError"></div>
-      <button class="auth-primary" id="btnLogin">➡️ Ingresar</button>
+      <button class="auth-primary" id="btnLogin"><svg class="btn-ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5"/><path d="M11 8H1"/><path d="M13 2v12"/></svg>Ingresar</button>
 
       <div class="auth-secondary-row">
-        <button class="auth-secondary" id="btnGoRegister">🔑 Nuevo Usuario</button>
-        <button class="auth-secondary auth-dark" id="btnRecover">🔓 Recuperar Contraseña</button>
+        <button class="auth-secondary" id="btnGoRegister"><svg class="btn-ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="5" cy="5" r="3"/><path d="M7.1 7.1L14 14M11.2 10.2l1.6-1.6M13 8.4l1.6-1.6" stroke-linecap="round"/></svg>Nuevo Usuario</button>
+        <button class="auth-secondary auth-dark" id="btnRecover"><svg class="btn-ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="9" height="7" rx="1.3"/><path d="M5 7V4.6a3 3 0 0 1 5.6-1.5" stroke-linecap="round"/></svg>Recuperar Contraseña</button>
       </div>
-      <button class="auth-guest" id="btnGuest">🎮 Ingresar como invitado</button>
+      <button class="auth-guest" id="btnGuest"><svg class="btn-ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="5.3" r="2.8"/><path d="M2.8 14c0-3 2.4-5 5.2-5s5.2 2 5.2 5" stroke-linecap="round"/></svg>Ingresar como invitado</button>
     </div>
 
     <!-- REGISTER -->
@@ -774,6 +857,8 @@
       <div class="formerror" id="regError"></div>
       <button class="auth-primary" id="btnRegister">✅ Crear cuenta</button>
       <button class="auth-link-back" id="btnBackLogin">← Volver a iniciar sesión</button>
+    </div>
+    </div>
     </div>
   </div>
 
@@ -899,6 +984,15 @@
       <h2 style="margin:0;">Panel de administrador</h2>
       <button class="iconbtn" id="btnCloseAdmin">✕ Cerrar</button>
     </div>
+    <div class="admin-reset-box">
+      <h3>🔑 Restablecer contraseña de un usuario</h3>
+      <div class="row">
+        <input type="text" id="adminResetDni" inputmode="numeric" maxlength="8" placeholder="DNI del usuario">
+        <button class="iconbtn" id="btnAdminReset">Generar contraseña nueva</button>
+      </div>
+      <div class="formerror" id="adminResetMsg"></div>
+      <div class="admin-reset-result" id="adminResetResult"></div>
+    </div>
     <div id="adminList">
       <input type="text" id="adminSearch" placeholder="Buscar procedimiento..." style="margin-bottom:12px;">
       <div class="picker-count" id="adminSummary"></div>
@@ -912,7 +1006,7 @@
     </div>
   </div>
 
-  <footer>Preguntas basadas en OPS-PO-GEN N°015 y OPS-PO-GEN N°002 · Necesita conexión para iniciar sesión y guardar resultados</footer>
+  <footer>Preguntas basadas en Procedimientos Operativos del Sistema de Gestión de OPS APP</footer>
 </div>
 
 <script src="https://unpkg.com/firebase@10.13.2/firebase-app-compat.js"></script>
@@ -927,6 +1021,9 @@ const LS_KEY_SESSION_DNI = 'ops_trivia_session_dni_v1';
 // DNIs con acceso al panel de administrador (revisión manual de preguntas).
 // Para agregar otro admin, sumá su DNI (8 dígitos, como string) a esta lista.
 const ADMIN_DNIS = ['42806344'];
+
+const ICON_EYE_SLASH = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 8s2.5-4.5 6-4.5 6 4.5 6 4.5-2.5 4.5-6 4.5S2 8 2 8z"/><circle cx="8" cy="8" r="1.8"/><path d="M2.5 2.5l11 11" stroke-linecap="round"/></svg>';
+const ICON_EYE_OPEN = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 8s2.5-4.5 6-4.5 6 4.5 6 4.5-2.5 4.5-6 4.5S2 8 2 8z"/><circle cx="8" cy="8" r="1.8"/></svg>';
 
 let session = {
   dni: null,
@@ -1009,6 +1106,7 @@ function init(){
     document.getElementById('adminList').classList.remove('hidden');
   });
   document.getElementById('adminSearch').addEventListener('input', () => renderAdminList());
+  document.getElementById('btnAdminReset').addEventListener('click', handleAdminReset);
 
   document.getElementById('btnGoRegister').addEventListener('click', () => switchAuthTab('register'));
   document.getElementById('btnBackLogin').addEventListener('click', () => switchAuthTab('login'));
@@ -1023,7 +1121,7 @@ function init(){
     const btn = document.getElementById('btnTogglePass');
     const show = inp.type === 'password';
     inp.type = show ? 'text' : 'password';
-    btn.textContent = show ? '🙈' : '👁️';
+    btn.innerHTML = show ? ICON_EYE_OPEN : ICON_EYE_SLASH;
   });
 
   if('serviceWorker' in navigator){
@@ -1255,6 +1353,37 @@ function showAdminDetail(catId){
     `;
     list.appendChild(box);
   });
+}
+
+/* ================= ADMIN: restablecer contraseña ================= */
+async function handleAdminReset(){
+  const dniInput = document.getElementById('adminResetDni');
+  const msg = document.getElementById('adminResetMsg');
+  const result = document.getElementById('adminResetResult');
+  const dni = dniInput.value.trim();
+  msg.textContent = '';
+  result.classList.remove('show');
+
+  if(!/^[0-9]{7,8}$/.test(dni)){
+    msg.textContent = 'Ingresá un DNI válido (7 u 8 dígitos, sin puntos ni espacios).';
+    return;
+  }
+
+  const btn = document.getElementById('btnAdminReset');
+  const original = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Generando...';
+  try{
+    const tempPassword = await adminResetPassword(dni);
+    result.innerHTML = `Nueva contraseña temporal para el DNI <b>${escapeXml(dni)}</b>: <b>${escapeXml(tempPassword)}</b><br>Pasásela a esa persona para que inicie sesión; después puede seguir usándola o pedirte otra si la necesita cambiar de nuevo.`;
+    result.classList.add('show');
+    dniInput.value = '';
+  }catch(e){
+    msg.textContent = e.message || 'No se pudo restablecer la contraseña.';
+  }finally{
+    btn.disabled = false;
+    btn.textContent = original;
+  }
 }
 
 /* ================= MIS ESTADÍSTICAS (resumen personal del jugador) ================= */

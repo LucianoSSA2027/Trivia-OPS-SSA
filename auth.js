@@ -127,6 +127,40 @@ async function saveGameResult(dni, result){
   });
 }
 
+// Restablecimiento "de verdad" de contraseña, para administradores.
+// Llama a una función serverless (api/admin-reset-password.js) que usa el SDK de
+// administrador de Firebase (requiere una clave de servicio configurada en Vercel)
+// para generar una contraseña temporal nueva para el DNI indicado.
+async function adminResetPassword(targetDni){
+  if(!fbAuth.currentUser){
+    throw new Error('No hay una sesión de administrador activa.');
+  }
+  const idToken = await fbAuth.currentUser.getIdToken();
+  let resp;
+  try{
+    resp = await fetch('/api/admin-reset-password', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ idToken, targetDni })
+    });
+  }catch(e){
+    throw new Error('No se pudo contactar al servidor. Revisá tu conexión a internet.');
+  }
+  let data = {};
+  try{ data = await resp.json(); }catch(e){ /* respuesta vacía */ }
+  if(!resp.ok){
+    const messages = {
+      not_admin: 'Tu usuario no tiene permisos de administrador.',
+      user_not_found: 'No existe ningún usuario registrado con ese DNI.',
+      invalid_dni: 'El DNI debe tener 7 u 8 dígitos, sin puntos ni espacios.',
+      missing_fields: 'Faltan datos para procesar el pedido.',
+      not_configured: 'Esta función todavía no está configurada en el servidor (faltan las credenciales de Firebase Admin en Vercel).'
+    };
+    throw new Error(messages[data.error] || 'No se pudo restablecer la contraseña. Probá de nuevo en un momento.');
+  }
+  return data.tempPassword;
+}
+
 async function fetchGlobalRanking(limit){
   limit = limit || 20;
   const snap = await fbDb.collection('users').orderBy('stats.bestScore', 'desc').limit(limit).get();

@@ -1,0 +1,7 @@
+{
+  "name": "trivia-ops-ssa",
+  "private": true,
+  "dependencies": {
+    "firebase-admin": "^12.6.0"
+  }
+}
