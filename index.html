@@ -184,30 +184,7 @@
     line-height:1.4;
   }
 
-  /* ---------- Auth ---------- */
-  .tabs{
-    display:flex;
-    gap:6px;
-    margin-bottom:16px;
-    background:#0c161d;
-    border-radius:12px;
-    padding:4px;
-  }
-  .tab{
-    flex:1;
-    text-align:center;
-    padding:10px;
-    border-radius:9px;
-    cursor:pointer;
-    color:var(--muted);
-    font-weight:600;
-    font-size:0.92rem;
-    user-select:none;
-  }
-  .tab.active{
-    background:var(--panel2);
-    color:var(--text);
-  }
+  /* ---------- Auth (genérico) ---------- */
   .field{
     margin-bottom:12px;
   }
@@ -223,6 +200,175 @@
     font-size:0.85rem;
     margin:-4px 0 12px 0;
     min-height:1.1em;
+  }
+
+  /* ---------- Auth: pantalla de inicio (login/registro) con foto de fondo ---------- */
+  body.auth-mode{
+    background: url('bg-login.jpg') center/cover no-repeat fixed;
+    justify-content:center;
+    min-height:100vh;
+  }
+  body.auth-mode header{ display:none; }
+  .authcard{
+    background: rgba(255,255,255,0.89);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    border:none;
+    border-radius:18px;
+    padding:26px 24px 22px 24px;
+    box-shadow:0 14px 40px rgba(0,0,0,0.35);
+    color:#212529;
+  }
+  .authcard .ops-logo{
+    border:3px solid #018ec6;
+    border-radius:14px;
+    background:rgba(255,255,255,0.55);
+    padding:16px 18px 12px 18px;
+    text-align:center;
+    margin-bottom:20px;
+  }
+  .authcard .ops-wordmark{
+    font-size:2.5rem;
+    font-weight:800;
+    letter-spacing:7px;
+    color:#018ec6;
+    line-height:1;
+    margin:0;
+  }
+  .authcard .ops-sub{
+    font-size:0.98rem;
+    font-weight:600;
+    color:#1c1c1c;
+    letter-spacing:1.5px;
+    margin-top:8px;
+  }
+  .authcard .auth-title{
+    margin:0 0 6px 0;
+    font-size:1.5rem;
+    font-weight:700;
+    color:#212529;
+  }
+  .authcard .auth-sub{
+    color:#3a3a3a;
+    font-size:0.92rem;
+    line-height:1.5;
+    margin:0 0 18px 0;
+  }
+  .authcard .field label{
+    color:#4a4a4a;
+    font-weight:700;
+    font-size:0.84rem;
+  }
+  .authcard input[type=text],
+  .authcard input[type=password]{
+    width:100%;
+    background:#e8f0fe;
+    border:1px solid #c9d8ef;
+    color:#1c1c1c;
+    padding:12px 12px 12px 42px;
+    border-radius:10px;
+    font-size:1rem;
+  }
+  .authcard .field-icon-wrap{ position:relative; }
+  .authcard .field-icon-wrap .field-icon{
+    position:absolute;
+    left:12px; top:50%;
+    transform:translateY(-50%);
+    color:#5a6672;
+    font-size:1rem;
+  }
+  .authcard .field-icon-wrap .pass-toggle{
+    position:absolute;
+    right:6px; top:50%;
+    transform:translateY(-50%);
+    background:#ccd4de;
+    border:none;
+    border-radius:8px;
+    width:34px; height:30px;
+    cursor:pointer;
+    font-size:0.95rem;
+  }
+  .authcard .check-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin:2px 0 18px 0;
+    font-size:0.88rem;
+    color:#333;
+    cursor:pointer;
+    user-select:none;
+  }
+  .authcard .check-row input{ width:16px; height:16px; accent-color:#1b4d8d; }
+  button.auth-primary{
+    width:100%;
+    background:#1b4d8d;
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    padding:13px;
+    font-weight:700;
+    font-size:1rem;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+  }
+  button.auth-primary:hover{ background:#204f96; }
+  .auth-secondary-row{
+    display:flex;
+    gap:10px;
+    margin-top:10px;
+  }
+  button.auth-secondary{
+    flex:1;
+    background:#1b4d8d;
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    padding:11px 6px;
+    font-weight:600;
+    font-size:0.86rem;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+  }
+  button.auth-secondary.auth-dark{ background:#212529; }
+  button.auth-guest{
+    width:100%;
+    margin-top:10px;
+    background:#018ec6;
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    padding:12px;
+    font-weight:700;
+    font-size:0.96rem;
+    cursor:pointer;
+  }
+  button.auth-guest:hover{ background:#0399d4; }
+  .auth-link-back{
+    width:100%;
+    margin-top:10px;
+    background:transparent;
+    color:#1b4d8d;
+    border:1px solid #c9d8ef;
+    border-radius:10px;
+    padding:11px;
+    font-weight:600;
+    cursor:pointer;
+  }
+  .guest-note{
+    background:rgba(1,142,198,0.12);
+    border:1px solid #018ec6;
+    color:#0a4e68;
+    border-radius:10px;
+    padding:10px 14px;
+    font-size:0.85rem;
+    margin-bottom:14px;
+    line-height:1.4;
   }
   .userbar{
     display:flex;
@@ -563,47 +709,71 @@
   </header>
 
   <!-- AUTH (login / registro) -->
-  <div class="card" id="screenAuth">
-    <div id="authBanner" class="banner hidden"></div>
-    <div class="tabs">
-      <div class="tab active" id="tabLogin">Iniciar sesión</div>
-      <div class="tab" id="tabRegister">Registrarme</div>
+  <div class="card authcard" id="screenAuth">
+    <div class="ops-logo">
+      <div class="ops-wordmark">OPS</div>
+      <div class="ops-sub">Oilfield Production Services</div>
     </div>
+
+    <div id="authBanner" class="banner hidden"></div>
 
     <!-- LOGIN -->
     <div class="formpane" id="paneLogin">
+      <h2 class="auth-title">¡Bienvenido!</h2>
+      <p class="auth-sub">Ingresá tus credenciales de acceso para entrar a tu cuenta.</p>
+
       <div class="field">
-        <label for="loginDni">DNI (usuario)</label>
-        <input type="text" id="loginDni" inputmode="numeric" maxlength="8" placeholder="Ej: 30123456">
+        <label for="loginDni">Documento Nacional de Identidad</label>
+        <div class="field-icon-wrap">
+          <span class="field-icon">👤</span>
+          <input type="text" id="loginDni" inputmode="numeric" maxlength="8" placeholder="Ej: 30123456">
+        </div>
       </div>
       <div class="field">
-        <label for="loginPass">Contraseña</label>
-        <input type="password" id="loginPass" placeholder="Tu contraseña">
+        <label for="loginPass">Clave de Acceso</label>
+        <div class="field-icon-wrap">
+          <input type="password" id="loginPass" placeholder="Tu contraseña" style="padding-left:12px; padding-right:42px;">
+          <button type="button" class="pass-toggle" id="btnTogglePass">👁️</button>
+        </div>
       </div>
+      <label class="check-row"><input type="checkbox" id="keepSession" checked> Mantener la sesión iniciada</label>
       <div class="formerror" id="loginError"></div>
-      <button class="primary" id="btnLogin">Ingresar</button>
+      <button class="auth-primary" id="btnLogin">➡️ Ingresar</button>
+
+      <div class="auth-secondary-row">
+        <button class="auth-secondary" id="btnGoRegister">🔑 Nuevo Usuario</button>
+        <button class="auth-secondary auth-dark" id="btnRecover">🔓 Recuperar Contraseña</button>
+      </div>
+      <button class="auth-guest" id="btnGuest">🎮 Ingresar como invitado</button>
     </div>
 
     <!-- REGISTER -->
     <div class="formpane hidden" id="paneRegister">
+      <h2 class="auth-title">Crear cuenta</h2>
+      <p class="auth-sub">Registrate con tu DNI para guardar tus partidas y aparecer en el ranking.</p>
+
       <div class="field">
         <label for="regDni">DNI (será tu usuario)</label>
-        <input type="text" id="regDni" inputmode="numeric" maxlength="8" placeholder="8 dígitos, sin puntos">
+        <div class="field-icon-wrap">
+          <span class="field-icon">👤</span>
+          <input type="text" id="regDni" inputmode="numeric" maxlength="8" placeholder="8 dígitos, sin puntos">
+        </div>
       </div>
       <div class="field">
         <label for="regName">Nombre y Apellido</label>
-        <input type="text" id="regName" maxlength="40" placeholder="Para mostrar en el ranking">
+        <input type="text" id="regName" maxlength="40" placeholder="Para mostrar en el ranking" style="width:100%; padding:12px;">
       </div>
       <div class="field">
         <label for="regPass">Contraseña</label>
-        <input type="password" id="regPass" placeholder="Mínimo 6 caracteres">
+        <input type="password" id="regPass" placeholder="Mínimo 6 caracteres" style="width:100%; padding:12px;">
       </div>
       <div class="field">
         <label for="regPass2">Repetir contraseña</label>
-        <input type="password" id="regPass2" placeholder="Repetí la contraseña">
+        <input type="password" id="regPass2" placeholder="Repetí la contraseña" style="width:100%; padding:12px;">
       </div>
       <div class="formerror" id="regError"></div>
-      <button class="primary" id="btnRegister">Crear cuenta</button>
+      <button class="auth-primary" id="btnRegister">✅ Crear cuenta</button>
+      <button class="auth-link-back" id="btnBackLogin">← Volver a iniciar sesión</button>
     </div>
   </div>
 
@@ -678,6 +848,7 @@
   <!-- SUMMARY -->
   <div class="card summary hidden" id="screenSummary">
     <h2 id="summaryTitle">¡Partida terminada!</h2>
+    <div class="guest-note hidden" id="guestNote">Jugaste como invitado: este resultado no se guardó ni se sumó al ranking.</div>
     <div class="bigscore" id="summaryScore">0</div>
     <div class="statrow"><span>Respuestas correctas</span><b id="sumCorrect">0</b></div>
     <div class="statrow"><span>Respuestas incorrectas</span><b id="sumWrong">0</b></div>
@@ -759,7 +930,8 @@ const ADMIN_DNIS = ['42806344'];
 
 let session = {
   dni: null,
-  displayName: null
+  displayName: null,
+  isGuest: false
 };
 
 let selectedCatIds = new Set(CATEGORIES.map(c => c.id));
@@ -799,6 +971,7 @@ const screens = {
 function showScreen(name){
   Object.values(screens).forEach(s => s.classList.add('hidden'));
   screens[name].classList.remove('hidden');
+  document.body.classList.toggle('auth-mode', name === 'auth');
 }
 
 /* ================= INIT ================= */
@@ -837,10 +1010,21 @@ function init(){
   });
   document.getElementById('adminSearch').addEventListener('input', () => renderAdminList());
 
-  document.getElementById('tabLogin').addEventListener('click', () => switchAuthTab('login'));
-  document.getElementById('tabRegister').addEventListener('click', () => switchAuthTab('register'));
+  document.getElementById('btnGoRegister').addEventListener('click', () => switchAuthTab('register'));
+  document.getElementById('btnBackLogin').addEventListener('click', () => switchAuthTab('login'));
   document.getElementById('btnLogin').addEventListener('click', handleLogin);
   document.getElementById('btnRegister').addEventListener('click', handleRegister);
+  document.getElementById('btnGuest').addEventListener('click', handleGuestLogin);
+  document.getElementById('btnRecover').addEventListener('click', () => {
+    showAuthBanner('Por ahora no hay recuperación automática de contraseña. Pedile a un administrador que te ayude a restablecerla con tu DNI.');
+  });
+  document.getElementById('btnTogglePass').addEventListener('click', () => {
+    const inp = document.getElementById('loginPass');
+    const btn = document.getElementById('btnTogglePass');
+    const show = inp.type === 'password';
+    inp.type = show ? 'text' : 'password';
+    btn.textContent = show ? '🙈' : '👁️';
+  });
 
   if('serviceWorker' in navigator){
     navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -877,20 +1061,24 @@ function init(){
       if(dni && profile){
         session.dni = dni;
         session.displayName = profile.displayName || dni;
+        session.isGuest = false;
         localStorage.setItem(LS_KEY_SESSION_DNI, dni);
         document.getElementById('userbarName').textContent = session.displayName;
         document.getElementById('btnRanking').classList.remove('hidden');
+        document.getElementById('btnStats').classList.remove('hidden');
         updateAdminVisibility();
         showScreen('home');
       } else {
         showScreen('auth');
       }
     } else {
-      session.dni = null;
-      session.displayName = null;
-      document.getElementById('btnRanking').classList.add('hidden');
-      document.getElementById('btnAdmin').classList.add('hidden');
-      showScreen('auth');
+      if(!session.isGuest){
+        session.dni = null;
+        session.displayName = null;
+        document.getElementById('btnRanking').classList.add('hidden');
+        document.getElementById('btnAdmin').classList.add('hidden');
+        showScreen('auth');
+      }
     }
   });
 }
@@ -904,10 +1092,20 @@ function showAuthBanner(msg){
 
 function switchAuthTab(which){
   const isLogin = which === 'login';
-  document.getElementById('tabLogin').classList.toggle('active', isLogin);
-  document.getElementById('tabRegister').classList.toggle('active', !isLogin);
   document.getElementById('paneLogin').classList.toggle('hidden', !isLogin);
   document.getElementById('paneRegister').classList.toggle('hidden', isLogin);
+  document.getElementById('authBanner').classList.add('hidden');
+}
+
+function handleGuestLogin(){
+  session.dni = null;
+  session.displayName = 'Invitado';
+  session.isGuest = true;
+  document.getElementById('userbarName').textContent = 'Invitado';
+  document.getElementById('btnRanking').classList.add('hidden');
+  document.getElementById('btnStats').classList.add('hidden');
+  document.getElementById('btnAdmin').classList.add('hidden');
+  showScreen('home');
 }
 
 function validDni(dni){
@@ -929,9 +1127,11 @@ async function handleLogin(){
     const { dni: d, displayName } = await loginUser(dni, pass);
     session.dni = d;
     session.displayName = displayName;
+    session.isGuest = false;
     localStorage.setItem(LS_KEY_SESSION_DNI, d);
     document.getElementById('userbarName').textContent = displayName;
     document.getElementById('btnRanking').classList.remove('hidden');
+    document.getElementById('btnStats').classList.remove('hidden');
     updateAdminVisibility();
     document.getElementById('loginDni').value = '';
     document.getElementById('loginPass').value = '';
@@ -962,9 +1162,11 @@ async function handleRegister(){
     const { dni: d, displayName } = await registerUser(dni, name, pass);
     session.dni = d;
     session.displayName = displayName;
+    session.isGuest = false;
     localStorage.setItem(LS_KEY_SESSION_DNI, d);
     document.getElementById('userbarName').textContent = displayName;
     document.getElementById('btnRanking').classList.remove('hidden');
+    document.getElementById('btnStats').classList.remove('hidden');
     updateAdminVisibility();
     document.getElementById('regDni').value = '';
     document.getElementById('regName').value = '';
@@ -979,10 +1181,13 @@ async function handleRegister(){
 }
 
 function handleLogout(){
-  logoutUser();
-  localStorage.removeItem(LS_KEY_SESSION_DNI);
+  if(!session.isGuest){
+    logoutUser();
+    localStorage.removeItem(LS_KEY_SESSION_DNI);
+  }
   session.dni = null;
   session.displayName = null;
+  session.isGuest = false;
   showScreen('auth');
 }
 
@@ -1432,6 +1637,8 @@ function nextRound(){
 }
 
 function finishGame(){
+  document.getElementById('guestNote').classList.toggle('hidden', !session.isGuest);
+  document.getElementById('btnSummaryStats').classList.toggle('hidden', session.isGuest);
   document.getElementById('summaryScore').textContent = state.score;
   document.getElementById('sumCorrect').textContent = state.correct;
   document.getElementById('sumWrong').textContent = state.wrong;
