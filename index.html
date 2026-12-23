@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Trivia Seguridad OPS</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#0f4c5c">
+<style>
+  :root{
+    --bg: #0f1720;
+    --panel: #16222c;
+    --panel2: #1c2b36;
+    --accent: #ffb020;
+    --accent2: #0f4c5c;
+    --green: #2ecc71;
+    --red: #e74c3c;
+    --text: #eef3f6;
+    --muted: #9fb0bb;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background: radial-gradient(circle at 50% 0%, #1b2b38 0%, var(--bg) 60%);
+    color:var(--text);
+    min-height:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding: 16px;
+  }
+  .app{
+    width:100%;
+    max-width:560px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+  }
+  header h1{
+    font-size:1.25rem;
+    margin:0;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  header h1 .hat{
+    font-size:1.5rem;
+  }
+  .iconbtn{
+    background:var(--panel2);
+    border:1px solid #2a3c48;
+    color:var(--text);
+    border-radius:10px;
+    padding:8px 12px;
+    font-size:0.85rem;
+    cursor:pointer;
+  }
+  .iconbtn:hover{ background:#223340; }
+
+  .card{
+    background:var(--panel);
+    border:1px solid #223241;
+    border-radius:16px;
+    padding:20px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  }
+
+  /* ---------- Home ---------- */
+  .home h2{ margin-top:0; }
+  .home p{ color:var(--muted); line-height:1.5; }
+  .namebox{
+    display:flex;
+    gap:8px;
+    margin:14px 0;
+  }
+  input[type=text], select{
+    flex:1;
+    background:#0c161d;
+    border:1px solid #2a3c48;
+    color:var(--text);
+    padding:12px;
+    border-radius:10px;
+    font-size:1rem;
+  }
+  .rounds-select{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:10px 0 18px 0;
+    color:var(--muted);
+    font-size:0.9rem;
+  }
+  button.primary{
+    width:100%;
+    background: linear-gradient(135deg, var(--accent), #ff8c20);
+    color:#1a1200;
+    border:none;
+    padding:14px;
+    border-radius:12px;
+    font-size:1.05rem;
+    font-weight:700;
+    cursor:pointer;
+    box-shadow:0 6px 16px rgba(255,140,32,0.25);
+  }
+  button.primary:disabled{ opacity:0.5; cursor:not-allowed; }
+  button.secondary{
+    width:100%;
+    background:transparent;
+    color:var(--text);
+    border:1px solid #2a3c48;
+    padding:12px;
+    border-radius:12px;
+    cursor:pointer;
+    margin-top:8px;
+  }
+
+  .banner{
+    background:rgba(231,76,60,0.15);
+    border:1px solid var(--red);
+    color:#ffd7d2;
+    border-radius:10px;
+    padding:10px 14px;
+    font-size:0.85rem;
+    margin-bottom:14px;
+    line-height:1.4;
+  }
+
+  /* ---------- Auth ---------- */
+  .tabs{
+    display:flex;
+    gap:6px;
+    margin-bottom:16px;
+    background:#0c161d;
+    border-radius:12px;
+    padding:4px;
+  }
+  .tab{
+    flex:1;
+    text-align:center;
+    padding:10px;
+    border-radius:9px;
+    cursor:pointer;
+    color:var(--muted);
+    font-weight:600;
+    font-size:0.92rem;
+    user-select:none;
+  }
+  .tab.active{
+    background:var(--panel2);
+    color:var(--text);
+  }
+  .field{
+    margin-bottom:12px;
+  }
+  .field label{
+    display:block;
+    font-size:0.8rem;
+    color:var(--muted);
+    margin-bottom:6px;
+  }
+  .formpane.hidden{ display:none; }
+  .formerror{
+    color:#ff8a80;
+    font-size:0.85rem;
+    margin:-4px 0 12px 0;
+    min-height:1.1em;
+  }
+  .userbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    background:var(--panel2);
+    border:1px solid #2a3c48;
+    border-radius:12px;
+    padding:10px 14px;
+    font-size:0.85rem;
+    color:var(--muted);
+  }
+  .userbar b{ color:var(--text); }
+
+  .cats-legend{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:10px;
+  }
+  .chip{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    background:#0c161d;
+    border:1px solid #2a3c48;
+    border-radius:20px;
+    padding:6px 12px;
+    font-size:0.8rem;
+    color:var(--muted);
+  }
+  .dot{ width:10px; height:10px; border-radius:50%; }
+
+  /* ---------- Wheel ---------- */
+  .wheel-screen{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:18px;
+  }
+  .wheel-wrap{
+    position:relative;
+    width:280px;
+    height:280px;
+    margin-top:4px;
+  }
+  .pointer{
+    position:absolute;
+    top:-14px;
+    left:50%;
+    transform:translateX(-50%);
+    width:0; height:0;
+    border-left:14px solid transparent;
+    border-right:14px solid transparent;
+    border-top:22px solid var(--accent);
+    z-index:5;
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,0.4));
+  }
+  svg#wheel{
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    transition: transform 4s cubic-bezier(.17,.67,.21,1);
+    box-shadow: 0 0 0 8px #0c161d, 0 10px 30px rgba(0,0,0,0.5);
+  }
+  .wheel-hub{
+    position:absolute;
+    top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    width:56px; height:56px;
+    background:var(--panel2);
+    border:3px solid var(--accent);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.4rem;
+    z-index:4;
+  }
+  .scoreline{
+    display:flex;
+    gap:18px;
+    color:var(--muted);
+    font-size:0.9rem;
+  }
+  .scoreline b{ color:var(--text); }
+
+  /* ---------- Question ---------- */
+  .qtop{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:10px;
+  }
+  .catbadge{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:5px 12px;
+    border-radius:20px;
+    font-size:0.78rem;
+    font-weight:700;
+    color:#0c161d;
+  }
+  .progress{
+    font-size:0.85rem;
+    color:var(--muted);
+  }
+  .timerbar{
+    height:8px;
+    background:#0c161d;
+    border-radius:6px;
+    overflow:hidden;
+    margin:6px 0 16px 0;
+  }
+  .timerbar-fill{
+    height:100%;
+    background: linear-gradient(90deg, var(--green), var(--accent) 60%, var(--red));
+    width:100%;
+    transition: width 1s linear;
+  }
+  .qtext{
+    font-size:1.08rem;
+    font-weight:600;
+    line-height:1.45;
+    margin-bottom:18px;
+  }
+  .options{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .opt{
+    text-align:left;
+    background:#0c161d;
+    border:1px solid #2a3c48;
+    color:var(--text);
+    padding:13px 14px;
+    border-radius:12px;
+    font-size:0.96rem;
+    cursor:pointer;
+    transition: background .15s, border-color .15s, transform .1s;
+  }
+  .opt:hover:not(:disabled){ border-color:var(--accent); }
+  .opt:disabled{ cursor:default; }
+  .opt.correct{ background:rgba(46,204,113,0.18); border-color:var(--green); }
+  .opt.wrong{ background:rgba(231,76,60,0.18); border-color:var(--red); }
+  .opt.dim{ opacity:0.55; }
+
+  .explain{
+    margin-top:16px;
+    background:#0c161d;
+    border:1px solid #2a3c48;
+    border-left:4px solid var(--accent);
+    border-radius:10px;
+    padding:12px 14px;
+    font-size:0.88rem;
+    color:#d6e2e8;
+    line-height:1.5;
+    display:none;
+  }
+  .explain.show{ display:block; }
+  .explain b{ color:var(--accent); }
+
+  /* ---------- Summary ---------- */
+  .summary h2{ margin-top:0; }
+  .bigscore{
+    font-size:2.6rem;
+    font-weight:800;
+    color:var(--accent);
+    text-align:center;
+    margin:6px 0;
+  }
+  .statrow{
+    display:flex;
+    justify-content:space-between;
+    padding:8px 0;
+    border-bottom:1px solid #223241;
+    font-size:0.92rem;
+  }
+  .statrow:last-child{ border-bottom:none; }
+
+  /* ---------- Ranking ---------- */
+  table.ranktable{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.88rem;
+  }
+  table.ranktable th, table.ranktable td{
+    text-align:left;
+    padding:8px 6px;
+    border-bottom:1px solid #223241;
+  }
+  table.ranktable th{ color:var(--muted); font-weight:600; font-size:0.78rem; text-transform:uppercase;}
+  .empty{ color:var(--muted); text-align:center; padding:20px 0; }
+
+  .hidden{ display:none !important; }
+
+  footer{
+    color:#52626c;
+    font-size:0.72rem;
+    text-align:center;
+    margin-top:6px;
+    padding-bottom:10px;
+  }
+
+  @media (max-width:420px){
+    .wheel-wrap{ width:240px; height:240px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header>
+    <h1><span class="hat">🛡️</span> Trivia Seguridad OPS</h1>
+    <button class="iconbtn hidden" id="btnRanking">🏆 Ranking</button>
+  </header>
+
+  <!-- AUTH (login / registro) -->
+  <div class="card" id="screenAuth">
+    <div id="authBanner" class="banner hidden"></div>
+    <div class="tabs">
+      <div class="tab active" id="tabLogin">Iniciar sesión</div>
+      <div class="tab" id="tabRegister">Registrarme</div>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="formpane" id="paneLogin">
+      <div class="field">
+        <label for="loginDni">DNI (usuario)</label>
+        <input type="text" id="loginDni" inputmode="numeric" maxlength="8" placeholder="Ej: 30123456">
+      </div>
+      <div class="field">
+        <label for="loginPass">Contraseña</label>
+        <input type="password" id="loginPass" placeholder="Tu contraseña">
+      </div>
+      <div class="formerror" id="loginError"></div>
+      <button class="primary" id="btnLogin">Ingresar</button>
+    </div>
+
+    <!-- REGISTER -->
+    <div class="formpane hidden" id="paneRegister">
+      <div class="field">
+        <label for="regDni">DNI (será tu usuario)</label>
+        <input type="text" id="regDni" inputmode="numeric" maxlength="8" placeholder="8 dígitos, sin puntos">
+      </div>
+      <div class="field">
+        <label for="regName">Nombre y Apellido</label>
+        <input type="text" id="regName" maxlength="40" placeholder="Para mostrar en el ranking">
+      </div>
+      <div class="field">
+        <label for="regPass">Contraseña</label>
+        <input type="password" id="regPass" placeholder="Mínimo 6 caracteres">
+      </div>
+      <div class="field">
+        <label for="regPass2">Repetir contraseña</label>
+        <input type="password" id="regPass2" placeholder="Repetí la contraseña">
+      </div>
+      <div class="formerror" id="regError"></div>
+      <button class="primary" id="btnRegister">Crear cuenta</button>
+    </div>
+  </div>
+
+  <!-- HOME -->
+  <div class="card home hidden" id="screenHome">
+    <div class="userbar">
+      <span>Jugando como <b id="userbarName"></b></span>
+      <button class="iconbtn" id="btnLogout">Cerrar sesión</button>
+    </div>
+    <h2 style="margin-top:16px;">¡A jugar!</h2>
+    <p>Girá la ruleta, respondé antes de que se acabe el tiempo y sumá puntos repasando los procedimientos de seguridad de OPS.</p>
+    <div class="rounds-select">
+      Preguntas por partida:
+      <select id="roundsSelect">
+        <option value="8">8</option>
+        <option value="10" selected>10</option>
+        <option value="15">15</option>
+      </select>
+    </div>
+    <button class="primary" id="btnStart">Comenzar</button>
+    <div class="cats-legend" id="catsLegend"></div>
+  </div>
+
+  <!-- WHEEL -->
+  <div class="card wheel-screen hidden" id="screenWheel">
+    <div class="scoreline">
+      <span>Pregunta <b id="qIndex">1</b>/<span id="qTotal">10</span></span>
+      <span>Puntaje: <b id="scoreNow">0</b></span>
+    </div>
+    <div class="wheel-wrap">
+      <div class="pointer"></div>
+      <svg id="wheel" viewBox="0 0 200 200"></svg>
+      <div class="wheel-hub">🎯</div>
+    </div>
+    <button class="primary" id="btnSpin">Girar la ruleta</button>
+  </div>
+
+  <!-- QUESTION -->
+  <div class="card hidden" id="screenQuestion">
+    <div class="qtop">
+      <span class="catbadge" id="qCatBadge"></span>
+      <span class="progress"><span id="qIndex2">1</span>/<span id="qTotal2">10</span> · <b id="scoreNow2">0</b> pts</span>
+    </div>
+    <div class="timerbar"><div class="timerbar-fill" id="timerFill"></div></div>
+    <div class="qtext" id="qText"></div>
+    <div class="options" id="qOptions"></div>
+    <div class="explain" id="qExplain"></div>
+    <button class="primary hidden" id="btnNext" style="margin-top:16px;">Siguiente</button>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="card summary hidden" id="screenSummary">
+    <h2 id="summaryTitle">¡Partida terminada!</h2>
+    <div class="bigscore" id="summaryScore">0</div>
+    <div class="statrow"><span>Respuestas correctas</span><b id="sumCorrect">0</b></div>
+    <div class="statrow"><span>Respuestas incorrectas</span><b id="sumWrong">0</b></div>
+    <div class="statrow"><span>Mejor racha</span><b id="sumStreak">0</b></div>
+    <div id="sumByCat"></div>
+    <button class="primary" id="btnPlayAgain" style="margin-top:18px;">Jugar de nuevo</button>
+    <button class="secondary" id="btnGoHome">Volver al inicio</button>
+  </div>
+
+  <!-- RANKING -->
+  <div class="card hidden" id="screenRanking">
+    <div class="qtop">
+      <h2 style="margin:0;">Ranking general</h2>
+      <button class="iconbtn" id="btnCloseRanking">✕ Cerrar</button>
+    </div>
+    <div id="rankingBody"></div>
+  </div>
+
+  <footer>Preguntas basadas en OPS-PO-GEN N°015 y OPS-PO-GEN N°002 · Necesita conexión para iniciar sesión y guardar resultados</footer>
+</div>
+
+<script src="https://unpkg.com/firebase@10.13.2/firebase-app-compat.js"></script>
+<script src="https://unpkg.com/firebase@10.13.2/firebase-auth-compat.js"></script>
+<script src="https://unpkg.com/firebase@10.13.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="auth.js"></script>
+<script src="data.js"></script>
+<script>
+/* ================= STATE ================= */
+const LS_KEY_SESSION_DNI = 'ops_trivia_session_dni_v1';
+
+let session = {
+  dni: null,
+  displayName: null
+};
+
+let state = {
+  playerName: '',
+  totalQuestions: 10,
+  queueByCat: {},     // shuffled question indices per category, consumed as we go
+  currentCat: null,
+  currentQ: null,
+  qIndex: 0,
+  score: 0,
+  correct: 0,
+  wrong: 0,
+  streak: 0,
+  bestStreak: 0,
+  byCat: {},          // per-category correct/wrong counts
+  timer: null,
+  timeLeft: 0,
+  TIME_TOTAL: 20,
+  answered: false
+};
+
+const screens = {
+  auth: document.getElementById('screenAuth'),
+  home: document.getElementById('screenHome'),
+  wheel: document.getElementById('screenWheel'),
+  question: document.getElementById('screenQuestion'),
+  summary: document.getElementById('screenSummary'),
+  ranking: document.getElementById('screenRanking'),
+};
+
+function showScreen(name){
+  Object.values(screens).forEach(s => s.classList.add('hidden'));
+  screens[name].classList.remove('hidden');
+}
+
+/* ================= INIT ================= */
+function init(){
+  const legend = document.getElementById('catsLegend');
+  CATEGORIES.forEach(c => {
+    const chip = document.createElement('div');
+    chip.className = 'chip';
+    chip.innerHTML = `<span class="dot" style="background:${c.color}"></span>${c.name} (${c.questions.length} preguntas)`;
+    legend.appendChild(chip);
+  });
+
+  document.getElementById('btnStart').addEventListener('click', startGame);
+  document.getElementById('btnSpin').addEventListener('click', spinWheel);
+  document.getElementById('btnNext').addEventListener('click', nextRound);
+  document.getElementById('btnPlayAgain').addEventListener('click', () => { showScreen('home'); });
+  document.getElementById('btnGoHome').addEventListener('click', () => { showScreen('home'); });
+  document.getElementById('btnRanking').addEventListener('click', openRanking);
+  document.getElementById('btnCloseRanking').addEventListener('click', () => showScreen('home'));
+  document.getElementById('btnLogout').addEventListener('click', handleLogout);
+
+  document.getElementById('tabLogin').addEventListener('click', () => switchAuthTab('login'));
+  document.getElementById('tabRegister').addEventListener('click', () => switchAuthTab('register'));
+  document.getElementById('btnLogin').addEventListener('click', handleLogin);
+  document.getElementById('btnRegister').addEventListener('click', handleRegister);
+
+  buildWheelSVG();
+
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  }
+
+  const ok = initFirebase();
+  if(!ok){
+    showAuthBanner('La app todavía no está conectada a la base de datos (falta configurar Firebase). Avisale a quien la armó.');
+    showScreen('auth');
+    return;
+  }
+
+  fbAuth.onAuthStateChanged(async (user) => {
+    if(user){
+      const savedDni = localStorage.getItem(LS_KEY_SESSION_DNI);
+      let dni = savedDni;
+      let profile = null;
+      try{
+        if(dni){
+          profile = await getUserProfile(dni);
+          if(!profile || profile.authUid !== user.uid) { dni = null; profile = null; }
+        }
+        if(!dni){
+          // fallback: no teníamos el dni guardado localmente (otro dispositivo, o se borró), buscamos por authUid
+          const snap = await fbDb.collection('users').where('authUid','==',user.uid).limit(1).get();
+          if(!snap.empty){
+            const d = snap.docs[0].data();
+            dni = d.dni;
+            profile = d;
+          }
+        }
+      }catch(e){ /* sin conexión u otro error: seguimos sin perfil */ }
+
+      if(dni && profile){
+        session.dni = dni;
+        session.displayName = profile.displayName || dni;
+        localStorage.setItem(LS_KEY_SESSION_DNI, dni);
+        document.getElementById('userbarName').textContent = session.displayName;
+        document.getElementById('btnRanking').classList.remove('hidden');
+        showScreen('home');
+      } else {
+        showScreen('auth');
+      }
+    } else {
+      session.dni = null;
+      session.displayName = null;
+      document.getElementById('btnRanking').classList.add('hidden');
+      showScreen('auth');
+    }
+  });
+}
+
+/* ================= AUTH ================= */
+function showAuthBanner(msg){
+  const b = document.getElementById('authBanner');
+  b.textContent = msg;
+  b.classList.remove('hidden');
+}
+
+function switchAuthTab(which){
+  const isLogin = which === 'login';
+  document.getElementById('tabLogin').classList.toggle('active', isLogin);
+  document.getElementById('tabRegister').classList.toggle('active', !isLogin);
+  document.getElementById('paneLogin').classList.toggle('hidden', !isLogin);
+  document.getElementById('paneRegister').classList.toggle('hidden', isLogin);
+}
+
+function validDni(dni){
+  return /^[0-9]{8}$/.test(dni);
+}
+
+async function handleLogin(){
+  const dni = document.getElementById('loginDni').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  const errBox = document.getElementById('loginError');
+  errBox.textContent = '';
+
+  if(!validDni(dni)){ errBox.textContent = 'El DNI debe tener 8 dígitos, sin puntos ni espacios.'; return; }
+  if(!pass){ errBox.textContent = 'Ingresá tu contraseña.'; return; }
+
+  const btn = document.getElementById('btnLogin');
+  btn.disabled = true; btn.textContent = 'Ingresando...';
+  try{
+    const { dni: d, displayName } = await loginUser(dni, pass);
+    session.dni = d;
+    session.displayName = displayName;
+    localStorage.setItem(LS_KEY_SESSION_DNI, d);
+    document.getElementById('userbarName').textContent = displayName;
+    document.getElementById('btnRanking').classList.remove('hidden');
+    document.getElementById('loginDni').value = '';
+    document.getElementById('loginPass').value = '';
+    showScreen('home');
+  }catch(e){
+    errBox.textContent = friendlyAuthError(e);
+  }finally{
+    btn.disabled = false; btn.textContent = 'Ingresar';
+  }
+}
+
+async function handleRegister(){
+  const dni = document.getElementById('regDni').value.trim();
+  const name = document.getElementById('regName').value.trim();
+  const pass = document.getElementById('regPass').value;
+  const pass2 = document.getElementById('regPass2').value;
+  const errBox = document.getElementById('regError');
+  errBox.textContent = '';
+
+  if(!validDni(dni)){ errBox.textContent = 'El DNI debe tener 8 dígitos, sin puntos ni espacios.'; return; }
+  if(!name){ errBox.textContent = 'Ingresá tu nombre y apellido.'; return; }
+  if(pass.length < 6){ errBox.textContent = 'La contraseña debe tener al menos 6 caracteres.'; return; }
+  if(pass !== pass2){ errBox.textContent = 'Las contraseñas no coinciden.'; return; }
+
+  const btn = document.getElementById('btnRegister');
+  btn.disabled = true; btn.textContent = 'Creando cuenta...';
+  try{
+    const { dni: d, displayName } = await registerUser(dni, name, pass);
+    session.dni = d;
+    session.displayName = displayName;
+    localStorage.setItem(LS_KEY_SESSION_DNI, d);
+    document.getElementById('userbarName').textContent = displayName;
+    document.getElementById('btnRanking').classList.remove('hidden');
+    document.getElementById('regDni').value = '';
+    document.getElementById('regName').value = '';
+    document.getElementById('regPass').value = '';
+    document.getElementById('regPass2').value = '';
+    showScreen('home');
+  }catch(e){
+    errBox.textContent = friendlyAuthError(e);
+  }finally{
+    btn.disabled = false; btn.textContent = 'Crear cuenta';
+  }
+}
+
+function handleLogout(){
+  logoutUser();
+  localStorage.removeItem(LS_KEY_SESSION_DNI);
+  session.dni = null;
+  session.displayName = null;
+  showScreen('auth');
+}
+
+/* ================= WHEEL SVG ================= */
+function buildWheelSVG(){
+  const svg = document.getElementById('wheel');
+  const n = CATEGORIES.length;
+  const cx = 100, cy = 100, r = 98;
+  const slice = 360 / n;
+  let html = '';
+  CATEGORIES.forEach((c, i) => {
+    const startAngle = i * slice;
+    const endAngle = startAngle + slice;
+    const largeArc = slice > 180 ? 1 : 0;
+    const p1 = polar(cx, cy, r, startAngle);
+    const p2 = polar(cx, cy, r, endAngle);
+    html += `<path d="M${cx},${cy} L${p1.x},${p1.y} A${r},${r} 0 ${largeArc} 1 ${p2.x},${p2.y} Z" fill="${c.color}" stroke="#0c161d" stroke-width="1"/>`;
+    const midAngle = startAngle + slice/2;
+    const labelPos = polar(cx, cy, r*0.62, midAngle);
+    let labelRot = (midAngle + 90) % 360;
+    while(labelRot > 90) labelRot -= 180;
+    while(labelRot < -90) labelRot += 180;
+    html += `<text x="${labelPos.x}" y="${labelPos.y}" fill="#0c161d" font-size="9.5" font-weight="700" text-anchor="middle" transform="rotate(${labelRot}, ${labelPos.x}, ${labelPos.y})">${escapeXml(c.name)}</text>`;
+  });
+  svg.innerHTML = html;
+  svg.dataset.sliceDeg = slice;
+  svg.dataset.rotation = 0;
+}
+function polar(cx, cy, r, angleDeg){
+  const a = (angleDeg - 90) * Math.PI / 180;
+  return { x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) };
+}
+function escapeXml(s){
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+}
+
+/* ================= GAME FLOW ================= */
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function startGame(){
+  state.playerName = session.displayName || session.dni || 'Anónimo';
+
+  state.totalQuestions = parseInt(document.getElementById('roundsSelect').value, 10);
+  state.qIndex = 0;
+  state.score = 0;
+  state.correct = 0;
+  state.wrong = 0;
+  state.streak = 0;
+  state.bestStreak = 0;
+  state.byCat = {};
+  CATEGORIES.forEach(c => { state.byCat[c.id] = {correct:0, wrong:0}; });
+
+  state.queueByCat = {};
+  CATEGORIES.forEach(c => {
+    state.queueByCat[c.id] = shuffle(c.questions.map((_,i)=>i));
+  });
+
+  document.getElementById('qTotal').textContent = state.totalQuestions;
+  document.getElementById('qTotal2').textContent = state.totalQuestions;
+  document.getElementById('qIndex').textContent = state.qIndex + 1;
+  updateScoreDisplays();
+
+  showScreen('wheel');
+  resetWheelVisual();
+}
+
+function resetWheelVisual(){
+  const svg = document.getElementById('wheel');
+  svg.style.transition = 'none';
+  svg.style.transform = 'rotate(0deg)';
+  svg.dataset.rotation = 0;
+  // force reflow so next spin re-enables transition
+  void svg.offsetWidth;
+  svg.style.transition = '';
+  document.getElementById('btnSpin').disabled = false;
+  document.getElementById('btnSpin').textContent = 'Girar la ruleta';
+}
+
+function spinWheel(){
+  document.getElementById('btnSpin').disabled = true;
+  const n = CATEGORIES.length;
+  const slice = 360 / n;
+  const targetIndex = Math.floor(Math.random() * n);
+  // We want the pointer (top, fixed) to land in the middle of targetIndex slice.
+  // Slice i spans [i*slice, (i+1)*slice) starting at top (0deg) going clockwise.
+  // After rotating svg by R clockwise, slice i's middle moves to (i*slice + slice/2 + R).
+  // We want that to equal 360*k (pointing at top, i.e. 0/360).
+  const currentRotation = parseFloat(document.getElementById('wheel').dataset.rotation) || 0;
+  const extraSpins = 5 + Math.floor(Math.random()*2); // 5-6 full turns
+  const sliceMid = targetIndex * slice + slice/2;
+  // final rotation R such that (sliceMid + R) mod 360 == 0  => R = 360 - sliceMid (mod 360)
+  let R = (360 - sliceMid) % 360;
+  const finalRotation = currentRotation - (currentRotation % 360) + extraSpins*360 + R;
+
+  const svg = document.getElementById('wheel');
+  svg.style.transform = `rotate(${finalRotation}deg)`;
+  svg.dataset.rotation = finalRotation;
+
+  setTimeout(() => {
+    state.currentCat = CATEGORIES[targetIndex];
+    launchQuestion();
+  }, 4100);
+}
+
+function launchQuestion(){
+  const cat = state.currentCat;
+  let queue = state.queueByCat[cat.id];
+  if(queue.length === 0){
+    queue = shuffle(cat.questions.map((_,i)=>i));
+  }
+  const qIdx = queue.pop();
+  state.queueByCat[cat.id] = queue;
+  state.currentQ = { ...cat.questions[qIdx], catId: cat.id, catName: cat.name, catColor: cat.color };
+  state.qIndex += 1;
+  state.answered = false;
+
+  renderQuestion();
+  showScreen('question');
+  startTimer();
+}
+
+function renderQuestion(){
+  const q = state.currentQ;
+  const badge = document.getElementById('qCatBadge');
+  badge.textContent = q.catName;
+  badge.style.background = q.catColor;
+
+  document.getElementById('qIndex').textContent = state.qIndex;
+  document.getElementById('qIndex2').textContent = state.qIndex;
+  updateScoreDisplays();
+
+  document.getElementById('qText').textContent = q.q;
+
+  const optsWrap = document.getElementById('qOptions');
+  optsWrap.innerHTML = '';
+  const order = shuffle(q.options.map((text, i) => ({text, isCorrect: i === q.correct})));
+  order.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'opt';
+    btn.textContent = opt.text;
+    btn.addEventListener('click', () => selectAnswer(btn, opt.isCorrect));
+    optsWrap.appendChild(btn);
+  });
+
+  const explain = document.getElementById('qExplain');
+  explain.classList.remove('show');
+  explain.innerHTML = `<b>¿Por qué?</b> ${q.explanation}`;
+
+  document.getElementById('btnNext').classList.add('hidden');
+}
+
+function startTimer(){
+  clearInterval(state.timer);
+  state.timeLeft = state.TIME_TOTAL;
+  const fill = document.getElementById('timerFill');
+  fill.style.transition = 'none';
+  fill.style.width = '100%';
+  void fill.offsetWidth;
+  fill.style.transition = 'width 1s linear';
+
+  state.timer = setInterval(() => {
+    state.timeLeft -= 1;
+    const pct = Math.max(0, (state.timeLeft / state.TIME_TOTAL) * 100);
+    fill.style.width = pct + '%';
+    if(state.timeLeft <= 0){
+      clearInterval(state.timer);
+      if(!state.answered) timeUp();
+    }
+  }, 1000);
+}
+
+function timeUp(){
+  state.answered = true;
+  const optsWrap = document.getElementById('qOptions');
+  const q = state.currentQ;
+  [...optsWrap.children].forEach(btn => {
+    btn.disabled = true;
+    if(btn.textContent === q.options[q.correct]) btn.classList.add('correct');
+    else btn.classList.add('dim');
+  });
+  registerResult(false);
+}
+
+function selectAnswer(btn, isCorrect){
+  if(state.answered) return;
+  state.answered = true;
+  clearInterval(state.timer);
+
+  const optsWrap = document.getElementById('qOptions');
+  const q = state.currentQ;
+  [...optsWrap.children].forEach(b => {
+    b.disabled = true;
+    const correctText = q.options[q.correct];
+    if(b.textContent === correctText) b.classList.add('correct');
+    else if(b === btn && !isCorrect) b.classList.add('wrong');
+    else b.classList.add('dim');
+  });
+
+  registerResult(isCorrect);
+}
+
+function registerResult(isCorrect){
+  const q = state.currentQ;
+  if(isCorrect){
+    const timeBonus = Math.round((state.timeLeft / state.TIME_TOTAL) * 10);
+    const points = 10 + Math.max(0, timeBonus);
+    state.score += points;
+    state.correct += 1;
+    state.streak += 1;
+    state.bestStreak = Math.max(state.bestStreak, state.streak);
+    state.byCat[q.catId].correct += 1;
+  } else {
+    state.wrong += 1;
+    state.streak = 0;
+    state.byCat[q.catId].wrong += 1;
+  }
+  updateScoreDisplays();
+
+  document.getElementById('qExplain').classList.add('show');
+  const nextBtn = document.getElementById('btnNext');
+  nextBtn.classList.remove('hidden');
+  nextBtn.textContent = (state.qIndex >= state.totalQuestions) ? 'Ver resultados' : 'Siguiente';
+}
+
+function updateScoreDisplays(){
+  document.getElementById('scoreNow').textContent = state.score;
+  document.getElementById('scoreNow2').textContent = state.score;
+}
+
+function nextRound(){
+  if(state.qIndex >= state.totalQuestions){
+    finishGame();
+  } else {
+    document.getElementById('qIndex').textContent = state.qIndex + 1;
+    showScreen('wheel');
+    resetWheelVisual();
+  }
+}
+
+function finishGame(){
+  document.getElementById('summaryScore').textContent = state.score;
+  document.getElementById('sumCorrect').textContent = state.correct;
+  document.getElementById('sumWrong').textContent = state.wrong;
+  document.getElementById('sumStreak').textContent = state.bestStreak;
+
+  const byCatWrap = document.getElementById('sumByCat');
+  byCatWrap.innerHTML = '';
+  CATEGORIES.forEach(c => {
+    const stats = state.byCat[c.id];
+    const total = stats.correct + stats.wrong;
+    if(total === 0) return;
+    const row = document.createElement('div');
+    row.className = 'statrow';
+    row.innerHTML = `<span><span class="dot" style="background:${c.color};display:inline-block;margin-right:6px;"></span>${c.name}</span><b>${stats.correct}/${total}</b>`;
+    byCatWrap.appendChild(row);
+  });
+
+  showScreen('summary');
+
+  if(session.dni){
+    saveGameResult(session.dni, {
+      score: state.score,
+      correct: state.correct,
+      wrong: state.wrong,
+      total: state.totalQuestions,
+      byCat: state.byCat
+    }).catch((e) => {
+      console.error('No se pudo guardar el resultado', e);
+      const note = document.createElement('div');
+      note.className = 'formerror';
+      note.style.marginTop = '10px';
+      note.textContent = 'No se pudo guardar tu puntaje en el servidor (revisá tu conexión a internet). El resto de la partida sí se jugó bien.';
+      document.getElementById('screenSummary').appendChild(note);
+    });
+  }
+}
+
+/* ================= RANKING GLOBAL (Firestore) ================= */
+async function openRanking(){
+  const body = document.getElementById('rankingBody');
+  body.innerHTML = '<div class="empty">Cargando ranking...</div>';
+  showScreen('ranking');
+  try{
+    const list = await fetchGlobalRanking(30);
+    if(list.length === 0){
+      body.innerHTML = '<div class="empty">Todavía no hay partidas registradas.</div>';
+      return;
+    }
+    let html = '<table class="ranktable"><thead><tr><th>#</th><th>Jugador</th><th>Mejor puntaje</th><th>Partidas</th><th>Aciertos</th></tr></thead><tbody>';
+    list.forEach((r, i) => {
+      const youMark = (r.dni === session.dni) ? ' (vos)' : '';
+      html += `<tr><td>${i+1}</td><td>${escapeXml(r.displayName)}${escapeXml(youMark)}</td><td>${r.bestScore}</td><td>${r.gamesPlayed}</td><td>${r.totalCorrect}/${r.totalCorrect + r.totalWrong}</td></tr>`;
+    });
+    html += '</tbody></table>';
+    body.innerHTML = html;
+  }catch(e){
+    body.innerHTML = '<div class="empty">No se pudo cargar el ranking (revisá tu conexión a internet).</div>';
+  }
+}
+
+init();
+</script>
+</body>
+</html>
