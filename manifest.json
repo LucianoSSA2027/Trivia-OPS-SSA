@@ -1,7 +1,7 @@
 {
-  "name": "Trivia Seguridad OPS",
-  "short_name": "Trivia OPS",
-  "description": "Trivia de procedimientos de seguridad de OPS",
+  "name": "Entrenamiento SSA OPS",
+  "short_name": "Entren. SSA OPS",
+  "description": "Entrenamiento de procedimientos operativos de seguridad de OPS",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
