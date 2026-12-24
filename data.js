@@ -99,6 +99,258 @@ const CATEGORIES = [
         options: ['L/2', 'L/3', 'L/4', 'L/5', 'L/6'],
         correct: 2,
         explanation: 'El ángulo de inclinación correcto de apoyo de una escalera es tal que la distancia desde el pie de la escalera a la pared debe ser equivalente a la cuarta parte del largo de esta (L/4).'
+      },
+      {
+        q: '¿Cuál es el objetivo principal del procedimiento de Trabajos en Altura?',
+        options: ['Establecer la metodología para la ejecución segura de trabajos en altura y evitar la caída de personas a distinto nivel', 'Definir los costos de los equipos de protección contra caídas', 'Establecer el cronograma de compras de arneses y cascos', 'Regular únicamente el uso de andamios metálicos', 'Certificar operadores de grúas para trabajos en altura'],
+        correct: 0,
+        explanation: 'El punto 1 (Objetivo) establece: "Establecer la metodología para la ejecución segura de trabajos en altura y evitar la caída de personas a distinto nivel."'
+      },
+      {
+        q: '¿A quién está dirigido (alcance) el procedimiento de Trabajos en Altura?',
+        options: ['Solo a los supervisores de obra', 'A todo el personal de OPS SRL y contratistas', 'Únicamente al personal rescatista', 'Solo al personal con más de 5 años de antigüedad', 'Exclusivamente a los técnicos en seguridad e higiene'],
+        correct: 1,
+        explanation: 'El punto 2 (Alcance) indica: "Está dirigido a todo el personal de OPS SRL y contratistas."'
+      },
+      {
+        q: 'Según las definiciones del procedimiento, ¿qué es un "Andamio"?',
+        options: ['Una plataforma fija incorporada de fábrica a un equipo', 'Una estructura temporaria utilizada para acceder a lugares o equipos que no tengan un acceso seguro desde una estructura más permanente', 'Un dispositivo mecánico para elevar cargas a diferentes alturas', 'Un arnés de seguridad con doble cola de amarre', 'Un sistema de izaje de personas certificado por el fabricante'],
+        correct: 1,
+        explanation: 'La definición indica: "Andamio: es una estructura temporaria, utilizada para acceder a lugares o equipos que no tengan un acceso seguro desde una estructura más permanente tales como pisos, puentes o pasarelas."'
+      },
+      {
+        q: '¿Cómo define el procedimiento a la "Barquilla"?',
+        options: ['Una escalera de tijera reforzada', 'Una plataforma resistente cerrada en todo su contorno por un guardacuerpo, diseñada para efectuar trabajos en altura, cuya elevación se efectúa por sistema hidráulico', 'Un tipo de andamio tubular desmontable', 'Un punto de anclaje estructural portátil', 'Un sistema de poleas para izar personal'],
+        correct: 1,
+        explanation: 'La definición establece: "Barquilla: Plataforma resistente cerrada en todo su contorno por un guardacuerpo, diseñada para efectuar trabajos en altura. Su elevación se efectúa a través de un sistema hidráulico."'
+      },
+      {
+        q: '¿Qué es el "Factor de caída" según el procedimiento?',
+        options: ['La cantidad de personas que pueden caer simultáneamente de un andamio', 'El grado de gravedad proporcional de una caída, relación entre la altura de caída y la longitud de la conexión disponible para repartir la fuerza de choque', 'El peso máximo soportado por un punto de anclaje', 'La velocidad de descenso de un sistema retráctil', 'El tiempo que tarda el rescatista en llegar a la víctima'],
+        correct: 1,
+        explanation: 'El procedimiento define: "Factor de caída: El factor de caída expresa el grado de gravedad proporcional de una caída. Se trata de la relación entre la altura de la caída y la longitud de la conexión disponible para repartir la fuerza de choque de la caída."'
+      },
+      {
+        q: '¿Qué se entiende por "Fuerza de choque" en el procedimiento de trabajos en altura?',
+        options: ['La fuerza que ejerce el viento sobre un andamio', 'El impacto de frenado que recibe un cuerpo o sistema anticaídas al detenerse en forma repentina', 'La resistencia mínima de un punto de anclaje', 'La carga máxima de trabajo de una plataforma elevadora', 'La presión arterial máxima admitida para trabajar en altura'],
+        correct: 1,
+        explanation: 'La definición indica: "Fuerza de choque: Impacto de frenado que recibe un cuerpo o sistema anticaídas al detenerse en forma repentina."'
+      },
+      {
+        q: 'Según el procedimiento, ¿qué es un "Permiso de trabajo"?',
+        options: ['Un certificado médico de aptitud física', 'Un documento escrito utilizado para gestionar los riesgos de las tareas y adoptar medidas de control que funcionen como barrera antes de iniciar la actividad', 'El registro de asistencia diaria del personal', 'La credencial habilitante del rescatista', 'El checklist de inspección de un andamio'],
+        correct: 1,
+        explanation: 'La definición establece: "Permiso de trabajo: documento escrito utilizado para gestionar los riesgos de las tareas y adoptar medidas de control que permitan funcionar como una barrera antes de iniciar la actividad."'
+      },
+      {
+        q: '¿Qué responsabilidad tiene el Jefe de Obra/Jefe de Base respecto a los trabajos en altura?',
+        options: ['Realizar el rescate en caso de emergencia', 'Realizar la planificación de los trabajos en altura, disponiendo de los recursos necesarios (kit de rescate, personal y equipos) y habilitar el permiso de trabajo y sus anexos', 'Colocar la tarjeta de identificación al andamio', 'Realizar la charla diaria de 5 minutos de comisionado', 'Controlar el alcoholemia del personal'],
+        correct: 1,
+        explanation: 'Entre las tareas del Jefe de Obra/Jefe de Base figura: "Realizar la planificación para los trabajos en altura, disponiendo de los recursos necesarios... Habilitar el permiso de trabajo y los anexos que correspondan."'
+      },
+      {
+        q: '¿Qué debe verificar el Supervisor / Oficial Especializado (Puntero) antes de un trabajo en altura?',
+        options: ['Que el personal que realiza el trabajo en altura esté apto para realizar dicha actividad, y participar junto al técnico de SSA en la confección del Plan de Rescate', 'Únicamente el estado del clima', 'Solo la existencia de un botiquín de primeros auxilios', 'El estado de las luces del vehículo de transporte', 'La matrícula profesional del rescatista'],
+        correct: 0,
+        explanation: 'Entre sus tareas: "Verificar que el personal que realiza trabajo en altura está apto para realizar dicha actividad. Participar en conjunto con el técnico de SSA en la confección del Plan de Rescate."'
+      },
+      {
+        q: '¿Qué tarea específica tiene el Técnico en Seguridad e Higiene respecto a los andamios?',
+        options: ['Armar el andamio físicamente', 'Verificar periódicamente los andamios, revisando el check list original en forma periódica y colocar tarjeta de identificación según el estado en que se encuentre', 'Aprobar el presupuesto de compra del andamio', 'Realizar el mantenimiento mecánico del andamio', 'Firmar el certificado de fabricación del andamio'],
+        correct: 1,
+        explanation: 'Entre sus tareas: "Verificar periódicamente los andamios. Verificar check list original en forma periódica... Colocar tarjeta de identificación al andamio de acuerdo al estado en el que se encuentre."'
+      },
+      {
+        q: '¿Qué deben hacer los Operarios respecto a los elementos de altura antes de cada uso?',
+        options: ['Enviarlos a certificar a un laboratorio externo', 'Realizar inspección visual de los elementos de altura, dejando registro de los controles', 'Guardarlos en depósito sin revisión', 'Prestarlos a otro operario sin control', 'Reemplazarlos automáticamente cada semana'],
+        correct: 1,
+        explanation: 'Entre las tareas de los Operarios: "Realizar inspección visual de elementos de altura. Se debe dejar registro de los controles."'
+      },
+      {
+        q: '¿Qué requisitos debe cumplir el Rescatista según el procedimiento?',
+        options: ['Solo experiencia informal en escalada', 'Contar con la formación en Rescate en Altura, credencial habilitante vigente, y controlar que los kits de rescate se encuentren en condiciones', 'Ser el jefe de obra de la tarea', 'Tener licencia de conducir profesional', 'Ser médico laboral'],
+        correct: 1,
+        explanation: 'Entre sus tareas: "Contar con la formación de Rescate en Altura. Contar con la credencial habilitante vigente. Controlar que los kits de rescate se encuentren en condiciones."'
+      },
+      {
+        q: '¿Cuál es una de las funciones principales del Vigía de Altura durante la tarea?',
+        options: ['Operar el equipo de izaje', 'Mantener contacto visual permanente con el personal que se encuentra trabajando en altura', 'Realizar el check list del arnés una vez por mes', 'Autorizar el permiso de trabajo', 'Realizar el análisis de riesgo ambiental'],
+        correct: 1,
+        explanation: 'Entre sus tareas: "Deberá mantener contacto visual permanente con el personal que se encuentra trabajando en altura."'
+      },
+      {
+        q: 'Cuando se cuenta con servicio médico en obra, ¿qué debe realizar este antes de cada tarea en altura?',
+        options: ['Firmar el permiso de trabajo en lugar del supervisor', 'Realizar los controles de trabajo en altura, prueba de equilibrio y control de alcoholemia, entregando un registro al Jefe de Obra, Supervisor y técnico en seguridad', 'Capacitar al personal en rescate en altura', 'Inspeccionar el andamio', 'Autorizar el uso de la plataforma elevadora'],
+        correct: 1,
+        explanation: 'El Servicio Médico debe: "Realizar los controles de trabajo en altura, prueba de equilibrio y control de alcoholemia al personal cuando sea posible y entregar un registro al Jefe de Obra, Supervisor y técnico en seguridad antes de comenzar cada tarea."'
+      },
+      {
+        q: 'Conforme a la Resolución 61/23, ¿qué característica debe tener el arnés de seguridad?',
+        options: ['Debe ser de color reflectivo obligatoriamente', 'Debe disponer de un sistema indicador/testigo de caída visible a la hora de absorber la fuerza de choque', 'Debe tener cuatro puntos de enganche como mínimo', 'Debe incluir casco integrado', 'Debe ser impermeable'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Conforme a la Resolución 61/23, el arnés debe disponer de un sistema indicador/ testigo de caída visible a la hora de absorber la fuerza de choque."'
+      },
+      {
+        q: '¿Qué ventaja ofrece el uso de cabos de vida dobles respecto a la conexión del trabajador?',
+        options: ['Permite duplicar el peso máximo soportado', 'Permite mantenerse en todo momento conectado a un punto de anclaje mientras se desplaza', 'Elimina la necesidad de un punto de anclaje estructural', 'Permite prescindir del arnés en desplazamientos cortos', 'Reduce a la mitad el costo del equipo de protección'],
+        correct: 1,
+        explanation: 'El procedimiento señala: "El uso de cabos de vida dobles permite mantenerse en todo momento conectado a un punto de anclaje."'
+      },
+      {
+        q: 'Para que una conexión con mosquetón sea segura, ¿qué debe hacerse una vez cerrado el conector?',
+        options: ['Lubricarlo', 'Proceder a su bloqueo', 'Dejarlo abierto para facilitar el desenganche rápido', 'Pintarlo de color distintivo', 'Reemplazarlo de inmediato por uno nuevo'],
+        correct: 1,
+        explanation: 'El texto indica: "Para realizar una conexión segura es imprescindible que una vez cerrado el conector se proceda a su bloqueo."'
+      },
+      {
+        q: 'Respecto al salvacaídas deslizante en líneas de vida verticales, ¿para cuántos operarios está certificado su uso?',
+        options: ['Un solo operario', 'Hasta dos operarios', 'Hasta tres operarios', 'Hasta cuatro operarios', 'Sin límite de operarios'],
+        correct: 0,
+        explanation: 'El procedimiento establece: "Las líneas de vida verticales están certificadas para el uso de un solo operario; las líneas de vida horizontales, para el uso de hasta dos operarios."'
+      },
+      {
+        q: '¿Qué sucede automáticamente con un dispositivo retráctil en caso de producirse una caída?',
+        options: ['Se desconecta del punto de anclaje para evitar roturas', 'La aceleración del cable o cinta activa el sistema de freno automático que bloquea el dispositivo', 'Emite una alarma sonora únicamente', 'Se libera la cinta por completo', 'Cambia de color para alertar a terceros'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "En caso de producirse una caída, la aceleración del cable o cinta activa el sistema de freno automático que bloquea el dispositivo."'
+      },
+      {
+        q: 'Bajo qué norma IRAM deben certificarse los conectores de anclaje portátiles usados en trabajos de corta duración en altura?',
+        options: ['IRAM 3623', 'IRAM 3626', 'IRAM 3622-1', 'IRAM 3923', 'IRAM 3610'],
+        correct: 1,
+        explanation: 'El procedimiento indica que los conectores portátiles "pueden ser a través de eslingas u otros dispositivos especiales bajo normativa de conectores de anclaje IRAM 3626 las cuales soportan cargas estáticas y dinámicas en ensayos superiores a 22 kN; y certificados bajo 25 kN."'
+      },
+      {
+        q: '¿Qué queda terminantemente prohibido para ganar una altura adicional al trabajar sobre una PEMP?',
+        options: ['Usar casco de seguridad', 'El empleo de andamios, escaleras u otros dispositivos', 'Usar arnés con doble cola de amarre', 'Usar guantes de seguridad', 'Usar chaleco reflectivo'],
+        correct: 1,
+        explanation: 'El procedimiento establece: "Queda terminantemente prohibido el empleo de andamios, escaleras u otros dispositivos, para conseguir una altura adicional."'
+      },
+      {
+        q: '¿Cuántos controles/mandos deben tener las plataformas elevadoras móviles de personas (PEMP)?',
+        options: ['Solo uno, en la canasta', 'Dobles controles, tanto a nivel del piso como sobre la canasta', 'Tres, distribuidos en el equipo', 'Ninguno, se operan de forma manual sin mandos', 'Solo el control de emergencia a nivel de piso'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Las plataformas deben disponer de dobles controles tanto a nivel del piso como sobre la canasta, la operación del control lo realiza el operador sobre la canasta, el segundo control se utiliza en caso de emergencia solamente."'
+      },
+      {
+        q: '¿Está permitido operar una plataforma elevadora móvil de personas estando el operador solo, sin acompañante en tierra?',
+        options: ['Sí, siempre que tenga casco', 'No, siempre debe haber un acompañante en tierra para operaciones de emergencia', 'Sí, si la altura es menor a 3 metros', 'Solo si el equipo es nuevo', 'Sí, si cuenta con comunicación radial'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "No use / haga funcionar la máquina cuando esté solo. El usuario debe ser vigilado y debe estar presente un acompañante en el suelo en caso de emergencia."'
+      },
+      {
+        q: '¿Cuántos operadores certificados deben existir, como mínimo, para operar una plataforma elevadora?',
+        options: ['Uno', 'Dos', 'Tres', 'Cuatro', 'No se requiere certificación'],
+        correct: 1,
+        explanation: 'El procedimiento establece: "En todos los casos deben existir dos operadores para poder operar las plataformas elevadoras, los cuales deben contar con la certificación correspondiente."'
+      },
+      {
+        q: 'Para elevar personas con grúa, hidrogrúa o elevador articulado, ¿qué deben utilizarse en todos los casos?',
+        options: ['Sillas simples sin certificación', 'Barquillas o guindolas simples o dobles certificadas por entidad competente aprobada por la OAA', 'Cuerdas de rescate solamente', 'Plataformas de madera improvisadas', 'Andamios colgantes'],
+        correct: 1,
+        explanation: 'El procedimiento establece: "En todos los casos deberán utilizarse barquillas simples o dobles, guindolas simples o dobles certificadas por entidad competente aprobado por la OAA."'
+      },
+      {
+        q: '¿Está permitido utilizar una escalera en posición horizontal a modo de pasillo o andamio?',
+        options: ['Sí, si está bien atada', 'No, está prohibido usar escaleras en posición horizontal a modo de pasillo o andamio', 'Sí, únicamente en interiores', 'Sí, si la escalera es metálica', 'Solo si la autoriza el jefe de obra'],
+        correct: 1,
+        explanation: 'El procedimiento indica expresamente: "No usar escaleras en posición horizontal a modo de pasillo o andamio."'
+      },
+      {
+        q: '¿Qué se debe verificar antes de cada uso de una escalera rodante (Burrito)?',
+        options: ['Solo el color de la pintura', 'Que no presente fisuras, deformaciones, roturas, soldaduras deficientes, peldaños flojos o cualquier condición que comprometa su estabilidad', 'La marca del fabricante únicamente', 'El peso del operario que la usará', 'La fecha de compra del equipo'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Inspeccionar la escalera antes de cada uso, verificando que no presente fisuras, deformaciones, roturas, soldaduras deficientes, peldaños flojos o cualquier otra condición que pueda comprometer su estabilidad."'
+      },
+      {
+        q: '¿Qué debe indicarse de manera clara e indeleble en los equipos de protección contra caídas (arneses, líneas, dispositivos)?',
+        options: ['El nombre del fabricante solamente', 'La carga máxima de trabajo que soporta, en kilogramos o toneladas, y las instrucciones para su correcto uso', 'El color reglamentario', 'El número de serie únicamente', 'La fecha de vencimiento de la garantía comercial'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Tener indicada de manera clara e indeleble la carga máxima de trabajo que soporta en kilogramos o toneladas y las instrucciones para su correcto uso."'
+      },
+      {
+        q: '¿Qué debe hacerse con un equipo de protección individual que fue sometido a impactos, golpes o sobreesfuerzos por una caída libre?',
+        options: ['Guardarlo para una próxima inspección mensual', 'Retirarlo y eliminarlo del servicio', 'Repararlo con cinta adhesiva resistente', 'Reutilizarlo únicamente en trabajos de corta duración', 'Prestarlo a otra cuadrilla'],
+        correct: 1,
+        explanation: 'El procedimiento establece: "Los equipos sometidos a impactos, golpes o sobreesfuerzos por tensión por una caída libre deben retirarse y eliminarse del servicio."'
+      },
+      {
+        q: '¿Qué elementos deben tener las superficies de trabajo en altura para evitar la caída de herramientas u objetos a niveles inferiores?',
+        options: ['Solo pintura antideslizante', 'Rodapiés, barandas, pantallas protectoras, redes de protección o bandejas', 'Carteles de advertencia únicamente', 'Una baranda de 50 cm de altura', 'Nada en particular, basta con la señalización perimetral'],
+        correct: 1,
+        explanation: 'El procedimiento indica que deben contar "con elementos (rodapiés, barandas, pantallas protectoras, redes de protección o bandejas) que eviten la caída de herramientas u otros objetos pesados a niveles inferiores."'
+      },
+      {
+        q: 'Al trabajar en techos y cubiertas, ¿qué se debe evitar caminar directamente sobre ellos?',
+        options: ['Pisos de hormigón', 'Planchas de fibrocemento, plásticos reforzados con fibra de vidrio (PRFV) o materiales similares', 'Pasarelas metálicas certificadas', 'Plataformas con rodapiés', 'Andamios certificados'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "No se deberá caminar directamente sobre planchas de fibrocemento, plásticos reforzados con fibra de vidrio (PRFV) o materiales similares."'
+      },
+      {
+        q: 'Según el listado de riesgos principales al trabajar en altura, ¿cuál de las siguientes opciones SÍ figura en el procedimiento?',
+        options: ['Intoxicación alimentaria', 'Colapso o vuelco de estructura y/o equipo', 'Ruido excesivo', 'Exposición a radiación ionizante', 'Picadura de insectos'],
+        correct: 1,
+        explanation: 'Entre los riesgos principales el procedimiento lista: "Caída a distinto nivel, Caída con impacto contra la estructura, Caída de objeto y/o herramientas, Colapso o vuelco de estructura y/o equipo, Contactos eléctricos, Condiciones climáticas adversas, Estado Psicofísico y emocional."'
+      },
+      {
+        q: '¿En qué situaciones se debe considerar el reentrenamiento de los trabajadores que realizan trabajos en altura?',
+        options: ['Nunca, la capacitación inicial es válida de por vida', 'Cuando cambia el tipo de equipamiento de protección contra caídas, se producen cambios en el área, o se incorporan nuevos medios de elevación de personas', 'Solo si el trabajador lo solicita por escrito', 'Únicamente una vez al ingresar a la empresa', 'Solo luego de un accidente grave'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Se debe considerar el reentrenamiento de los trabajadores... cada vez que cambie el tipo de equipamiento de protección contra caídas, se produzcan cambios o modificaciones en el área involucrada, se incorporen nuevos medios de elevación y sustentación de personas."'
+      },
+      {
+        q: 'Durante un rescate en altura, ¿qué es esencial controlar durante todo el proceso?',
+        options: ['La temperatura ambiente', 'Los signos vitales del accidentado', 'El inventario de herramientas', 'La hora exacta del evento', 'El estado del permiso de trabajo'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Durante todo el proceso de rescate es esencial controlar los signos vitales del accidentado."'
+      },
+      {
+        q: '¿Qué se debe hacer una vez rescatada la víctima de un evento en altura?',
+        options: ['Continuar la tarea sin demoras', 'Trasladarla al centro asistencial más cercano para una evaluación médica especializada', 'Esperar a que se recupere en el lugar', 'Completar primero el checklist del andamio', 'Notificar solo al final de la jornada laboral'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Una vez rescatada la víctima se debe trasladar al centro asistencial más cercano para una evaluación médica especializada."'
+      },
+      {
+        q: '¿Qué está prohibido hacer con las herramientas cuando se trabaja en altura?',
+        options: ['Usarlas atadas a una cuerda de seguridad', 'Arrojarlas desde altura', 'Guardarlas en una bolsa portaherramientas', 'Inspeccionarlas antes de usarlas', 'Asegurarlas para evitar su caída'],
+        correct: 1,
+        explanation: 'El procedimiento establece: "Queda prohibido arrojar herramientas desde altura."'
+      },
+      {
+        q: '¿Qué anexo debe completarse obligatoriamente en todos los casos en que se eleve una persona?',
+        options: ['OPS-PO-GEN N°022-01 Check list andamios', 'OPS-PO-GEN N°015-04 Plan de Elevación de Personas', 'OPS-PO-GEN N°015-02 Check list escaleras', 'OPS-PO-GEN N°005 Aislamiento de energía', 'OPS-PO-GEN N°028 Operaciones simultáneas'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "En todos los casos que se realice la elevación de alguna persona se deberá confeccionar el OPS-PO-GEN Nº 015-04: Plan de Elevación de Personas. En todos los casos deberán completarse las dos hojas de dicho anexo en forma previa al inicio de los trabajos."'
+      },
+      {
+        q: '¿Cuántas hojas del anexo "Plan de Elevación de Personas" (OPS-PO-GEN N°015-04) deben completarse antes de iniciar los trabajos?',
+        options: ['Solo la primera hoja', 'Las dos hojas del anexo', 'Tres hojas como mínimo', 'No es necesario completarlo si el supervisor está presente', 'Solo si la elevación supera los 10 metros'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "En todos los casos deberán completarse las dos hojas de dicho anexo en forma previa al inicio de los trabajos."'
+      },
+      {
+        q: 'Cuando se realizan trabajos sobre líneas eléctricas desenergizadas en altura, ¿qué procedimiento se debe aplicar según las referencias?',
+        options: ['OPS-PO-GEN N°004 - Elementos de Protección Personal', 'OPS-PO-GEN N°005 - Aislamiento de Energía', 'OPS-PO-GEN N°022 - Armado y uso de andamios', 'OPS-PO-GEN N°028 - Operaciones Simultáneas', 'OPS-PO-GEN N°001-44 - Check list kit de rescate'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "En todos los casos se deberá aplicar el procedimiento OPS-PO-GEN Nº 005 - Aislamiento de Energía."'
+      },
+      {
+        q: 'Si existe superposición de tareas durante un trabajo en altura, ¿qué procedimiento se debe aplicar?',
+        options: ['OPS-PO-GEN N°022 - Armado y uso de andamios', 'OPS-PO-GEN N°028 - Operaciones Simultáneas', 'OPS-PO-GEN N°004 - Elementos de Protección Personal', 'OPS-PO-GEN N°005 - Aislamiento de Energía', 'OPS-PO-GEN N°015-04 - Plan de Elevación de Personas'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Se deberá analizar en los casos en que exista superposición de tareas y se debe aplicar el procedimiento OPS-PO-GEN Nº 028 – Operaciones Simultáneas."'
+      },
+      {
+        q: '¿Qué norma regula los requisitos y métodos de ensayo para dispositivos de anclaje mencionada en las referencias del procedimiento?',
+        options: ['IRAM 3923', 'IRAM 3626', 'ISO 45001', 'IRAM 3622-1', 'API RP 1162'],
+        correct: 1,
+        explanation: 'Entre las referencias figura: "IRAM 3626 – Requisitos y métodos de ensayo para dispositivos de anclaje."'
+      },
+      {
+        q: '¿Cuántos puntos de amarre efectivos se deben tener siempre durante el ascenso y descenso a una plataforma?',
+        options: ['Ninguno, basta con la baranda', 'Dos puntos de amarre efectivos', 'Un punto es suficiente', 'Tres puntos de amarre', 'Depende del peso del operario'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Siempre en el ascenso y descenso a una plataforma se deberán contar con dos puntos de amarre efectivos."'
       }
     ]
   },
@@ -178,6 +430,270 @@ const CATEGORIES = [
         options: ['"Zona de Riesgo"', '"Peligro Carga Suspendida"', '"Prohibido el Paso"', '"Área Restringida"', '"Riesgo Eléctrico"'],
         correct: 1,
         explanation: 'Además de conos y cintas de advertencia, se debe colocar cartelería que indique el peligro asociado, como el cartel "Peligro Carga Suspendida".'
+      },
+      {
+        q: '¿Cuál es el propósito del procedimiento de Operaciones con Equipos de Izaje?',
+        options: ['Establecer una metodología de trabajo con buenas prácticas para evitar incidentes de personas y/o daños a instalaciones en el manejo de elevación de cargas', 'Fijar los precios de alquiler de grúas', 'Establecer el cronograma de mantenimiento de vehículos', 'Capacitar únicamente a choferes de camiones', 'Regular el uso de andamios en obra'],
+        correct: 0,
+        explanation: 'El punto 1 (Objetivo) indica: "El propósito es establecer una metodología de trabajo con buenas prácticas en el manejo de elevación de cargas con equipos de izaje para evitar incidentes de personas y/o daños de instalaciones en servicio."'
+      },
+      {
+        q: '¿A quién alcanza este procedimiento de izaje?',
+        options: ['Solo a los operadores certificados de grúa', 'A todo el personal de OPS SRL o contratistas que planifiquen y realicen actividades de izado de cargas', 'Únicamente al personal de logística', 'Solo a los técnicos en seguridad', 'Exclusivamente al personal de la compañía comitente'],
+        correct: 1,
+        explanation: 'El punto 2 (Alcance) indica: "A todo el personal de OPS SRL o contratistas, que planifiquen y realicen actividades de izado de cargas en las instalaciones propias y/o de los Comitentes."'
+      },
+      {
+        q: '¿Cómo se define "Radio de carga" en el procedimiento?',
+        options: ['El peso total de la carga más los accesorios', 'La distancia entre la vertical del gancho y el eje vertical de rotación de la superestructura de la grúa, medida en la horizontal', 'El diámetro del cable de acero utilizado', 'La distancia entre dos equipos de izaje trabajando en conjunto', 'El ángulo de inclinación de la pluma'],
+        correct: 1,
+        explanation: 'La definición indica: "Radio de carga: Distancia entre la vertical del gancho y el eje vertical de rotación de la superestructura de la grúa / hidrogrúa / tiendetubos (medida en la horizontal)."'
+      },
+      {
+        q: '¿Qué incluye el "Peso bruto de carga" según la definición del procedimiento?',
+        options: ['Solo el peso de la carga', 'La suma del peso de la carga, el gancho y los accesorios empleados en el izaje', 'El peso de la carga menos la tara del vehículo', 'Únicamente el peso de las eslingas', 'El peso máximo admitido por la tabla de carga'],
+        correct: 1,
+        explanation: 'La definición establece: "Peso bruto de carga: resulta de sumar el peso de la carga, el gancho y los accesorios empleados en el izaje de acuerdo a la configuración de izaje."'
+      },
+      {
+        q: '¿Qué es la "Verificación de estabilidad" en una maniobra de izaje?',
+        options: ['Un levantamiento mínimo para verificar que la carga no se corra de su centro de gravedad ni gire sobre su eje, permitiendo confirmar que está correctamente eslingada', 'Un control de la presión de los neumáticos del equipo', 'Una prueba de resistencia del cable de acero antes de la compra', 'El pesaje de la carga en una báscula certificada', 'La inspección visual del operador antes de ingresar al equipo'],
+        correct: 0,
+        explanation: 'La definición indica: "Verificación de estabilidad: es un levantamiento mínimo para verificar la estabilidad de la carga... permitiendo entender si la carga está correctamente eslingada y estable para hacer el izaje."'
+      },
+      {
+        q: '¿Qué función cumple el "Reenvío" en un equipo de izaje?',
+        options: ['Es un sistema de poleas y cables que permite multiplicar la capacidad de carga del equipo o ajustar la velocidad de izaje', 'Es el proceso de devolver el equipo al proveedor tras una falla', 'Es el sistema que reenvía la señal radial entre señalero y operador', 'Es el mecanismo que repliega los estabilizadores automáticamente', 'Es el informe final que se entrega al Comitente'],
+        correct: 0,
+        explanation: 'La definición indica: "Reenvío: es el sistema de poleas y cables que permite, multiplicar la capacidad de carga del equipo o ajustar la velocidad de izaje."'
+      },
+      {
+        q: '¿Cómo se determina la "Capacidad máxima de carga" de un sistema de izaje?',
+        options: ['Sumando la capacidad de todos los accesorios utilizados', 'Identificando, en función de la configuración de izaje, el elemento del sistema con menor capacidad de carga (el más débil)', 'Tomando el promedio de capacidad de todos los componentes', 'Multiplicando la capacidad del gancho por el coeficiente de seguridad', 'Consultando únicamente el manual del fabricante del cable de acero'],
+        correct: 1,
+        explanation: 'La definición indica: "Capacidad máxima de carga: es el cálculo... identificando en función de la configuración de izaje, el elemento del sistema con menor capacidad de carga (más débil), siendo este el que define la capacidad máxima de carga para cada izaje."'
+      },
+      {
+        q: '¿Qué debe identificar el Jefe de Obra/Base/Supervisor de izaje dentro de su equipo de trabajo?',
+        options: ['Quiénes oficiarán de Supervisor de izaje, Señalero y Eslingadores, y gestionar su evaluación y certificación con un ente homologado', 'Quién tiene mayor antigüedad en la empresa', 'Quién posee más horas de descanso acumuladas', 'Quién tiene mejor relación con el cliente', 'Quién puede reemplazar al chofer del camión'],
+        correct: 0,
+        explanation: 'Entre sus tareas: "Identificar en su equipo de trabajo los que oficiarán de Supervisor de izaje, Señalero y Eslingadores, y gestionar el curso de evaluación y certificación con un ente homologado."'
+      },
+      {
+        q: '¿Qué debe identificar el Jefe de Obra/Base al ingreso o posicionamiento de los equipos de izaje?',
+        options: ['Los puntos ciegos y la línea de fuego', 'El consumo de combustible estimado', 'El color del equipo de izaje', 'La antigüedad del operador', 'El horario de almuerzo del personal'],
+        correct: 0,
+        explanation: 'Entre sus tareas: "Identificar puntos ciegos / línea de fuego en ingreso / posicionamiento de equipos."'
+      },
+      {
+        q: 'Durante la elevación o mientras las eslingas permanecen tensadas, ¿quiénes NO deben permanecer dentro de la zona de exclusión?',
+        options: ['Solo el operador del equipo', 'Ninguna persona, incluidos el señalero, los eslingadores, los sogueros y el supervisor de izaje', 'Solo los visitantes externos a la obra', 'Solo el personal sin casco', 'Nadie, salvo el técnico de seguridad'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Durante la elevación, el traslado de la carga o mientras las eslingas permanezcan tensadas, ninguna persona deberá permanecer dentro de la zona de exclusión, incluidos el señalero, los eslingadores, los sogueros y el supervisor de izaje."'
+      },
+      {
+        q: '¿Qué deben controlar los Técnicos en Seguridad antes de la maniobra de izaje, junto con el equipo de ejecución?',
+        options: ['Solo el estado de ánimo del personal', 'Los check list de estado de los equipos/accesorios de izaje, el área de maniobra y los EPP', 'El precio del alquiler del equipo', 'La antigüedad del certificado de matrimonio del operador', 'El horario de salida del transporte'],
+        correct: 1,
+        explanation: 'Entre sus tareas: "Realizar con el equipo de ejecución los check list de estado de los equipos/accesorios de izaje, área de maniobra y EPP de OPS SRL, y/o subcontratistas."'
+      },
+      {
+        q: '¿Qué maniobra debe realizar siempre el Operador de grúa/hidrogrúa al iniciar la elevación, para asegurar que la carga no se corra de su centro de gravedad?',
+        options: ['La maniobra de descenso rápido', 'La maniobra de Estabilización de la carga', 'El frenado de emergencia', 'La rotación completa de 360°', 'El reenvío doble del cable'],
+        correct: 1,
+        explanation: 'Entre sus tareas: "Realizar en todos los casos la maniobra de Estabilización de la carga, asegurando que la misma no se corra de su centro de gravedad o se gire sobre su eje."'
+      },
+      {
+        q: '¿Qué deben acordar el Operador de grúa/hidrogrúa y el Señalero antes de iniciar la tarea?',
+        options: ['El método de comunicación a utilizar', 'El horario de descanso', 'El reparto de propinas', 'El color de los chalecos', 'La marca del combustible a utilizar'],
+        correct: 0,
+        explanation: 'Entre las tareas del operador: "Acordar con el señalero el método de comunicación."'
+      },
+      {
+        q: '¿Qué deben hacer el Señalero y los Eslingadores si detectan que un elemento del sistema de izaje (gancho, perchas, grilletes, eslingas) no cumple con los requisitos para un izaje seguro?',
+        options: ['Usarlo igual si la tarea es urgente', 'Descartarlo, sin utilizarlo', 'Repararlo ellos mismos en el lugar', 'Consultar al cliente antes de decidir', 'Utilizarlo solo para cargas livianas'],
+        correct: 1,
+        explanation: 'Entre sus tareas: "Verificar que los elementos que componen el sistema de izaje... sean utilizados en forma correcta y descartar cualquiera que a su juicio no cumpla con los requisitos para el izaje seguro."'
+      },
+      {
+        q: '¿Qué debe asegurar el área de Logística respecto a los equipos y operadores de izaje?',
+        options: ['Que se encuentren habilitados en los distintos proyectos', 'Que tengan la mejor antigüedad posible', 'Que sean de la marca más económica', 'Que estén disponibles las 24 horas sin descanso', 'Que no requieran mantenimiento'],
+        correct: 0,
+        explanation: 'Entre sus tareas: "Asegurar que los equipos y operadores se encuentren habilitados en los distintos proyectos."'
+      },
+      {
+        q: 'De los siguientes, ¿cuál NO es uno de los 6 requerimientos para el uso seguro de equipos de izaje listados en el punto 5?',
+        options: ['Selección del equipo adecuado para el tipo de carga y peso', 'Operarlo en forma segura', 'Realizar una reunión previa para discutir estos puntos', 'Pintar el equipo con los colores corporativos de OPS', 'Identificar peligros y controlar los riesgos en forma temprana'],
+        correct: 3,
+        explanation: 'Los 6 requerimientos listados son: selección del equipo, operarlo en forma segura, asegurar la carga y el lugar de trabajo, reunión previa, identificar peligros y riesgos, e identificar los componentes del sistema de izaje; pintar el equipo no figura entre ellos.'
+      },
+      {
+        q: 'Durante la planificación, ¿qué formulario se debe completar con los datos evaluados y los recursos asignados?',
+        options: ['OPS-PO-GEN N°002-01 Check list hidrogrúas', 'OPS-PO-GEN N°002-03 Plan de Izaje', 'OPS-PO-GEN N°002-02 Medición de Viento', 'OPS-PO-GEN N°002-04 Check List Tiendetubos', 'OPS-PO-GEN N°015-04 Plan de Elevación de Personas'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Completar el formulario OPS-PO-GEN Nº002-03 Plan de Izaje, con todos los datos evaluados y los recursos asignados con sus respectivos certificados de idoneidad."'
+      },
+      {
+        q: '¿Qué debe anexarse al Plan de Izaje además del diagrama de carga?',
+        options: ['Un croquis con puntos de referencia de la planta o del sitio de maniobra, ejes de montaje e interferencias detectadas', 'El currículum vitae del operador', 'El manual completo del fabricante del equipo', 'La factura de compra del equipo', 'El historial médico del personal'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Deberá anexarse un croquis con puntos de referencia de la planta o del sitio de maniobra, marcar los ejes de montaje del equipo de izaje y transporte; identificar las interferencias detectadas."'
+      },
+      {
+        q: 'Antes de iniciar la ejecución, ¿en qué modo y posición debe estar el equipo de izaje mientras espera la orden de ingreso?',
+        options: ['En modo OPERANDO con la pluma extendida', 'En modo NO OPERANDO, pluma baja y retraída, gancho asegurado y elementos de izaje protegidos', 'Con el motor apagado y sin frenos', 'Con la pluma extendida al máximo para ahorrar tiempo', 'Estacionado dentro del límite de la planta'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "El equipo de izaje debe estar estacionado fuera del límite de la planta o zona de trabajo, en modo NO OPERANDO pluma baja y retraída, gancho asegurado y los elementos de izaje protegidos."'
+      },
+      {
+        q: 'Al posicionar el equipo de izaje, ¿sobre qué superficie deben apoyarse los estabilizadores extendidos al 100%?',
+        options: ['Directamente sobre el terreno sin protección', 'Sobre la placa de dispersión del doble de superficie del apoyo', 'Sobre neumáticos de repuesto', 'Sobre tablones de madera sin verificar el terreno', 'No es necesario ningún tipo de placa de apoyo'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "verificando que los apoyos estabilizadores estén extendidos al 100%, sobre la placa de dispersión del doble de superficie del apoyo, que se encuentren niveladas."'
+      },
+      {
+        q: '¿Qué está prohibido en todos los casos, además del ingreso de personal ajeno a la zona de exclusión durante el izaje?',
+        options: ['El uso de radios de comunicación', 'La permanencia o circulación de personas debajo de cargas suspendidas', 'El uso de chalecos reflectivos', 'El uso de más de un señalero', 'El uso de cuerdas guía'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Queda prohibido el ingreso o permanencia de personal ajeno a la maniobra dentro de dicha zona y, en todos los casos, la permanencia o circulación de personas debajo de cargas suspendidas."'
+      },
+      {
+        q: 'Al delimitar la zona de maniobra de izaje, ¿qué elementos de emergencia se deben identificar además de las barreras físicas?',
+        options: ['Los extintores de incendio tipo ABC, las rutas de evacuación y el punto de reunión', 'Solo el botiquín de primeros auxilios', 'El cargador de baterías del radio', 'El punto de carga de combustible', 'La ubicación del comedor de obra'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Se identificarán los extintores de incendio tipo ABC y las rutas de evacuación ante emergencias y el punto de reunión."'
+      },
+      {
+        q: '¿Qué se debe hacer si durante la maniobra de izaje se detecta inclinación o desplazamiento inesperado de la carga?',
+        options: ['Continuar la maniobra más lentamente', 'No continuar con la maniobra', 'Aumentar la velocidad para estabilizarla', 'Esperar a que se estabilice sola', 'Retirar únicamente al señalero del área'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "No se deberá continuar con la maniobra si se detecta inclinación o desplazamiento inesperado de la carga."'
+      },
+      {
+        q: '¿Qué debe hacer el operador del equipo de izaje una vez terminada la maniobra, antes de retirarse?',
+        options: ['Dejar la pluma extendida para la siguiente tarea', 'Poner el equipo en modo NO OPERANDO, pluma baja y retraída, gancho asegurado y elementos de izaje protegidos', 'Apagar únicamente las luces', 'Dejar el gancho suelto para facilitar el próximo uso', 'Retirarse sin la colaboración del señalero'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Una vez terminada la maniobra el operador del equipo de izaje pondrá el equipo en modo NO OPERANDO pluma baja y retraída, gancho asegurado y los elementos de izaje protegidos para poder retirarse con la colaboración del señalero y eslingadores."'
+      },
+      {
+        q: '¿Qué se debe hacer con el permiso de trabajo una vez terminada la actividad de izaje?',
+        options: ['Dejarlo abierto para la siguiente maniobra del día', 'Cerrarlo', 'Archivarlo sin firmas', 'Entregarlo únicamente al Comitente', 'Destruirlo'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Una vez terminada la actividad se deberá cerrar el permiso de trabajo."'
+      },
+      {
+        q: '¿Qué se considera un "cambio" que obliga a activar la política de detención de tareas en una maniobra de izaje?',
+        options: ['Que cambie el clima a una temperatura más agradable', 'Un cambio de equipo de izaje, de personal, de accesorios de izaje, o que la carga no sea la prevista', 'Que el personal tome un breve descanso programado', 'Que se cambie el color de los conos de señalización', 'Que se sume un nuevo observador autorizado'],
+        correct: 1,
+        explanation: 'El procedimiento lista como "cambio": "Cambio de equipos de izaje. Cambio de personal. Cambio de accesorios de izaje... La carga no es la prevista", entre otros, que obligan a activar la política de detención de tareas.'
+      },
+      {
+        q: 'Ante un "cambio" detectado en una maniobra de izaje (según el punto 5.4 Gestión del cambio), ¿a quiénes se debe comunicar antes de reanudar la actividad?',
+        options: ['Solo al operador del equipo', 'Al Jefe de Obra y al Comitente', 'Únicamente al departamento de compras', 'A ningún superior, se resuelve en el momento por el señalero', 'Solo al personal de logística'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Se debe activar la política de detención de tareas y comunicar al Jefe de Obra y al Comitente; no se podrá reanudar la actividad hasta tanto no se autorice con un nuevo plan."'
+      },
+      {
+        q: 'Al desplegar los estabilizadores mecánicos de una grúa, ¿dónde debe situarse el operador para bajar el brazo y sacar el bulón de seguridad?',
+        options: ['Siempre delante del brazo de la grúa', 'Siempre a un lado del brazo de la grúa, nunca delante', 'Debajo del brazo de la grúa', 'A cualquier distancia, no es relevante', 'Detrás de la cabina únicamente'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Para realizar esta operación debe situarse siempre a un lado del brazo de la grúa, nunca delante."'
+      },
+      {
+        q: '¿Está permitido dejar caer los estabilizadores mecánicos poniendo el brazo de carga en posición empinada?',
+        options: ['Sí, es el método recomendado para ahorrar tiempo', 'No, está prohibido dejar caer los estabilizadores de esa manera', 'Sí, solo si el terreno es blando', 'Sí, si el operador tiene experiencia', 'Solo está permitido en emergencias'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Está prohibido dejar caer los estabilizadores poniendo el brazo de carga en posición empinada."'
+      },
+      {
+        q: 'Para manipular cargas suspendidas desde el punto de izaje hasta el destino final, ¿cuántas sogas guía se recomienda utilizar como mínimo?',
+        options: ['Ninguna, no son necesarias', 'Una, aunque se recomiendan dos cuando sea posible', 'Tres como mínimo', 'Cuatro, una por cada esquina de la carga', 'Solo si la carga supera los 1000 kg'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Cuando resulte posible, utilizar dos sogas guía (o una como mínimo) para manipular las cargas suspendidas desde el punto de izaje hasta el punto final de destino de la carga."'
+      },
+      {
+        q: '¿Hasta que se verifique lo contrario, cómo se debe considerar siempre a una línea eléctrica durante maniobras de izaje?',
+        options: ['Como desenergizada por defecto', 'Como energizada', 'Como fuera de servicio', 'Como propiedad del Comitente únicamente', 'Como de baja prioridad'],
+        correct: 1,
+        explanation: 'El procedimiento indica expresamente: "NOTA IMPORTANTE: Toda línea eléctrica se considera como energizada hasta tanto se verifique lo contrario."'
+      },
+      {
+        q: 'Si un equipo de izaje llega a tocar accidentalmente una línea eléctrica energizada y el operador no puede separar el equipo, ¿qué debe hacer?',
+        options: ['Bajar de la cabina de inmediato para pedir ayuda', 'Permanecer en la cabina hasta tanto se desenergice la línea', 'Tocar el chasis del equipo para verificar si hay corriente', 'Hacer sonar la bocina y esperar en el suelo', 'Cortar el contacto eléctrico manualmente con una herramienta metálica'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "En caso de que esto no sea posible, el operador debe permanecer en la cabina hasta tanto se desenergice la línea."'
+      },
+      {
+        q: '¿Qué característica distintiva tienen los equipos tiendetubos (tractores de pluma lateral) según el procedimiento?',
+        options: ['Solo pueden izar cargas livianas menores a 50 kg', 'Tienen un diseño que les permite el giro de 360° y trabajar en cualquier posición', 'No requieren certificación del operador', 'Solo se usan para trabajos en altura, nunca para izaje', 'Deben operarse siempre con dos operadores simultáneos en los mandos'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Estos equipos tienen un diseño que les permite el giro de 360° y trabajar en cualquier posición."'
+      },
+      {
+        q: '¿Qué deben estar habilitados a certificar, el equipo tiendetubos y su operador, según el procedimiento?',
+        options: ['Por el propio fabricante sin intervención externa', 'Por un ente externo habilitado por el OAA, para la capacidad operativa certificada', 'Por el Jefe de Obra únicamente', 'No requieren ningún tipo de certificación', 'Por el Comitente exclusivamente'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "El equipo y el operador deberán estar certificados por un ente externo habilitados por el OAA, para la capacidad operativa certificada."'
+      },
+      {
+        q: '¿De qué colores deben ser los conos o cadenas utilizados para delimitar las zonas de peligro en una maniobra de izaje?',
+        options: ['Verde o azul', 'Naranja o rojos', 'Blanco o negro', 'Amarillo fluorescente únicamente', 'Cualquier color, no está especificado'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Se debe usar señalización por medio de cintas plásticas o extensibles y/o cadenas con conos color naranja o rojos para advertir a las personas y demarcar los límites de las áreas/zonas de peligro."'
+      },
+      {
+        q: 'Al ascender o descender de la grúa, hidrogrúa o tiendetubos, ¿qué se debe respetar siempre?',
+        options: ['Los tres puntos de apoyo en escaleras, manteniendo las manos libres de objetos', 'El uso de un arnés anticaídas obligatorio', 'La presencia de un vigía adicional', 'El uso exclusivo de la escalera lateral izquierda', 'Ninguna medida en particular, es a criterio del operador'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "En el caso del ascenso y descenso de la grúa / hidrogrúa / tiendetubos siempre se deben respetar los tres puntos de apoyo en escaleras, manteniendo las manos libres de objetos."'
+      },
+      {
+        q: '¿Está permitido saltar desde la cabina de la grúa, hidrogrúa o tiendetubos directamente al piso?',
+        options: ['Sí, si la altura es menor a un metro', 'No, siempre se debe utilizar la escalera de acceso al equipo', 'Sí, en caso de apuro', 'Solo si el operador usa calzado de seguridad', 'Sí, siempre que no haya nadie observando'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "No se podrá saltar desde la grúa / hidrogrúa / tiendetubos al piso, siempre se utilizará la escalera de acceso al equipo."'
+      },
+      {
+        q: '¿Qué debe evitarse siempre que sea posible respecto al uso de equipos de izaje para transferir personas?',
+        options: ['El uso de barquillas certificadas', 'El izaje de personas en general, debiendo reevaluarse la necesidad en cada ocasión', 'El uso de señalero', 'El uso de más de un equipo simultáneo', 'El uso de sogas guía'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Se deberá evitar el izaje de personas siempre que sea posible. La necesidad de usar equipos de izaje para transferir, levantar o descender personas debe ser reevaluada en cada ocasión."'
+      },
+      {
+        q: '¿Qué está prohibido respecto al levantamiento o descenso de personas sobre la carga?',
+        options: ['Está permitido si la persona usa arnés', 'Está prohibido el levantamiento/descenso de personas sobre la carga, colgadas de esta o del gancho', 'Está permitido solo para tareas de emergencia', 'Está permitido si lo autoriza el Comitente', 'Está permitido en distancias cortas'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Está prohibido el levantamiento/descenso de personas sobre la carga, colgadas a esta o del gancho."'
+      },
+      {
+        q: 'Si una carga queda suspendida por una demora inevitable, ¿qué se debe hacer?',
+        options: ['Dejarla sin supervisión y continuar con otra tarea', 'Trabar los controles, y si queda suspendida, señalizar y acordonar el sitio', 'Bajarla de inmediato sin control', 'Desconectar el gancho para liberar el equipo', 'Retirar las barreras de seguridad del área'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Nunca se debe dejar una carga suspendida. Si una breve demora es inevitable, se deben trabar los controles. Si por algún motivo la carga quedara suspendida, se deberá señalizar y acordonar el sitio."'
+      },
+      {
+        q: '¿Qué norma IRAM se referencia específicamente para la seguridad en equipos de izaje?',
+        options: ['IRAM 3626', 'IRAM 3923', 'IRAM 3622-1', 'IRAM 3610', 'IRAM 14001'],
+        correct: 1,
+        explanation: 'Entre las referencias figura: "Norma IRAM 3923: Seguridad en equipos de izaje."'
+      },
+      {
+        q: '¿Qué anexo del procedimiento corresponde a la Medición de Viento?',
+        options: ['OPS-PO-GEN N°002-01', 'OPS-PO-GEN N°002-02', 'OPS-PO-GEN N°002-03', 'OPS-PO-GEN N°002-04', 'OPS-PO-GEN N°015-04'],
+        correct: 1,
+        explanation: 'Entre los anexos figura: "OPS-PO-GEN Nº002-02: Medición de Viento."'
+      },
+      {
+        q: '¿Qué se debe verificar respecto a los elementos de amarre de la carga (cadenas, sogas, flejes) antes de levantarla?',
+        options: ['Que estén totalmente liberados, para evitar cualquier tipo de enganche o traba', 'Que estén pintados con el color de la empresa', 'Que tengan menos de un año de antigüedad', 'Que coincidan con el peso del vehículo', 'No se menciona ninguna verificación al respecto'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "La carga no debe levantarse hasta tanto se haya verificado que todos los elementos de amarre que pueda traer incorporados (cadenas, sogas, flejes, etc.) estén totalmente liberados, para evitar cualquier tipo de enganche o traba."'
+      },
+      {
+        q: '¿Dónde se debe centrar el gancho respecto a la carga, para que se mantenga equilibrada al elevarla?',
+        options: ['En cualquier punto accesible de la carga', 'Sobre el centro de gravedad de la carga', 'En el punto más alto de la carga únicamente', 'En el extremo más liviano de la carga', 'No es necesario centrarlo si hay sogas guía'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Se debe centrar el gancho sobre el centro de gravedad de la carga para que se mantenga equilibrada y no se balancee al elevarla."'
       }
     ]
   },
