@@ -2096,5 +2096,549 @@ const CATEGORIES = [
         explanation: 'El procedimiento indica: "En caso de una contingencia durante la ejecución de los trabajos, el personal de OPS SRL deberá retirarse del lugar y luego reunirse con el Cliente y Planificar la metodología de trabajo para poder reanudar las actividades."'
       }
     ]
+  },
+  {
+    id: 'gen006',
+    name: 'OPS-PO-GEN N° 006 - Gestión de Tacógrafos',
+    color: '#1abc9c',
+    questions: [
+      {
+        q: '¿Qué sucede con una unidad vehicular de OPS SRL si su sistema de rastreo satelital no se encuentra funcionando?',
+        options: ['No podrá circular', 'Puede circular igual con autorización verbal', 'Puede circular solo de noche', 'Puede circular si el chofer lo solicita', 'No hay ninguna restricción'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Toda unidad vehicular de OPS SRL y subcontratistas, deberán contar con un sistema de rastreo satelital... Si la unidad no posee este sistema funcionando, no podrá circular."'
+      },
+      {
+        q: '¿Luego de cuántos segundos de circulación por encima del límite de velocidad se considera infracción?',
+        options: ['10 segundos', '20 segundos', '30 segundos', '60 segundos', 'No se establece un tiempo límite'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Si bien registrará ese exceso, será infracción luego de que se superen 20 segundos de circulación."'
+      },
+      {
+        q: '¿Qué está prohibido hacer con el tacógrafo, salvo cortocircuito comprobable?',
+        options: ['Desconectarlo', 'Limpiarlo', 'Consultarlo', 'Mirarlo', 'Nada en particular'],
+        correct: 0,
+        explanation: 'El procedimiento indica como obligación del usuario: "No desconectar el instrumento, salvo cortocircuito comprobable."'
+      },
+      {
+        q: '¿Cuál es la capacidad de registro mínima que debe tener el equipo tacógrafo?',
+        options: ['7 días', '15 días', '30 días', '60 días', 'No se especifica'],
+        correct: 1,
+        explanation: 'El procedimiento indica entre la información a registrar: "Capacidad de registro mínimo de 15 días."'
+      },
+      {
+        q: '¿Qué sanción corresponde a la tercera infracción por exceso de velocidad según la gestión de infracciones?',
+        options: ['Reinducción', 'Apercibimiento', 'Suspensión por dos días (o su equivalente en dinero) y retiro de llave de tacógrafo de cinco a siete días', 'Despido inmediato', 'Ninguna sanción'],
+        correct: 2,
+        explanation: 'El procedimiento indica: "Tercera infracción: Suspensión por dos días (O su equivalente en dinero). Retiro de llave de tacógrafo, de cinco a siete días."'
+      },
+      {
+        q: '¿Durante cuántos días se acumulan las infracciones de manera trimestral antes de reiniciar el conteo?',
+        options: ['30 días', '60 días', '90 días', '120 días', '180 días'],
+        correct: 2,
+        explanation: 'El procedimiento indica: "Las infracciones son acumulables de manera trimestral, de tal modo que, si comete una primera infracción, se acumularan las que cometa en los próximos 90 días."'
+      },
+      {
+        q: '¿Qué debe presentar el conductor antes de comenzar la gestión de uso del vehículo con tacógrafo?',
+        options: ['DNI y licencia de conducir habilitada y vigente', 'Solo el DNI', 'Un certificado médico', 'Una fotografía personal', 'Ningún documento es necesario'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Una vez aprobada la solicitud, el conductor deberá presentar DNI y licencia de conducir habilitada y vigente, emitida por el municipio de su zona de residencia."'
+      }
+    ]
+  },
+  {
+    id: 'gen007',
+    name: 'OPS-PO-GEN N° 007 - Uso de Vehículos',
+    color: '#e74c3c',
+    questions: [
+      {
+        q: '¿Qué se entiende por "fatiga en la conducción" según las definiciones del procedimiento?',
+        options: ['La disminución o pérdida de la función normal de una persona para conducir, causada por el esfuerzo de conducir largas distancias', 'La sensación de querer dormir en cualquier momento del día', 'Un trastorno exclusivamente psicológico sin relación con la conducción', 'La misma definición que somnolencia', 'Un estado que solo afecta a conductores jóvenes'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Fatiga en la conducción: Se define este tipo de fatiga a la consecuencia directa de la actividad de conducir. Es la disminución o pérdida de la función normal o habitual de una persona para conducir un vehículo... que incluye el conducir largas distancias."'
+      },
+      {
+        q: '¿Qué uso es obligatorio para todos los ocupantes de un vehículo de OPS SRL o de un subcontratista?',
+        options: ['El cinturón de seguridad', 'Gafas de sol', 'Guantes de conducción', 'Casco', 'Ninguno es obligatorio'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Uso obligatorio del cinturón de seguridad para todos los ocupantes de un vehículo cuando el personal sea de OPS SRL o pertenezcan a un subcontratista."'
+      },
+      {
+        q: '¿Qué deben hacer todos los vehículos y equipos como mínimo en materia de controles, según el procedimiento?',
+        options: ['Un check-list mensual como mínimo, cargado en la aplicación OPS APP', 'Un check-list anual', 'Ningún control periódico es necesario', 'Un check-list solo cuando lo solicita el cliente', 'Un check-list cada 5 años'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Todos los vehículos y equipos deberán contar con un check-list mensual como mínimo, el cual debe ser cargado en la aplicación OPS APP."'
+      },
+      {
+        q: '¿Qué debe hacer un conductor si al verificar la documentación antes de un viaje detecta anomalías?',
+        options: ['Suspender el viaje hasta comunicarse con los responsables de Seguridad y Logística', 'Viajar de todas formas e informar al regreso', 'Pedirle a un compañero que conduzca sin autorización', 'Ignorar la anomalía si el viaje es corto', 'Nada en particular'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "En caso de detectar anomalías se debe SUSPENDER EL VIAJE, hasta poder comunicarse con los responsables de Seguridad y Logística que correspondan."'
+      },
+      {
+        q: '¿Cuál es la edad mínima para conducir vehículos livianos de la compañía, salvo autorización de gerencia?',
+        options: ['18 años', '21 años', '25 años', '30 años', 'No se especifica edad mínima'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Edad mínima 21 años o ser autorizado por gerencia, para vehículos livianos."'
+      },
+      {
+        q: '¿Qué elemento de seguridad obligatorio deben llevar las pick up según la Ley Nacional de Tránsito N°24.449?',
+        options: ['Extintor interno de 1 Kg categoría ABC', 'Un botiquín de oxígeno', 'Un generador eléctrico', 'Una segunda rueda de auxilio', 'Ninguno es obligatorio'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "En pick up: extintor interno de 1 Kg categoría ABC (obligatorio Ley Nacional de tránsito N°24.449) además extintor de 5 Kg. exterior, categoría ABC, a requerimiento del cliente."'
+      },
+      {
+        q: '¿Cuál es la profundidad mínima del dibujo en el sector más desgastado del neumático que debe respetarse?',
+        options: ['1 mm', '2 mm', '4 mm', '6 mm', 'No se especifica'],
+        correct: 1,
+        explanation: 'El procedimiento indica entre el equipamiento de seguridad: "Profundidad mínima del dibujo 2 mm, en el sector más desgastado del neumático."'
+      },
+      {
+        q: '¿Qué queda terminantemente prohibido durante el izaje de equipos, respecto al conductor del vehículo?',
+        options: ['Quedarse en la cabina del vehículo durante el izaje de los equipos', 'Salir del vehículo durante el izaje', 'Usar el celular fuera del vehículo', 'Estacionar el vehículo antes del izaje', 'Nada en particular'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Queda prohibido quedarse en la cabina del vehículo durante el izaje de los equipos."'
+      },
+      {
+        q: '¿Cuál es el máximo de horas de manejo diarias / semanales que no puede superar un conductor según el control de horas de manejo?',
+        options: ['5 hs diarias / 30 hs semanales', '8 hs diarias / 40 hs semanales', '10 hs diarias / 50 hs semanales', '3 hs diarias / 15 hs semanales', 'No existe límite de horas'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "El control más importante se realizará sobre las horas de manejo de los conductores en forma semanal, la cual no podrá superar 5 hs diarias / 30 hs semanales."'
+      },
+      {
+        q: '¿Cada cuánto tiempo de manejo continuo se debe descansar 10 minutos para reducir la fatiga?',
+        options: ['Cada 1 hora', 'Cada 2 horas', 'Cada 3 horas', 'Cada 4 horas', 'No se establece ninguna pausa'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "En todos los casos se deberá cada 2 hs de manejo continuas descansar 10” para reducir la fatiga."'
+      },
+      {
+        q: '¿Qué queda terminantemente prohibido respecto a la circulación sin identificación del conductor?',
+        options: ['No identificarse cuando se utiliza un vehículo', 'Usar uniforme de la empresa', 'Llevar la licencia de conducir', 'Portar el DNI', 'Nada en particular'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "QUEDA PROHIBIDO no identificarse cuando se utiliza un vehículo."'
+      },
+      {
+        q: '¿Qué debe hacer el vigía antes del ingreso del vehículo o máquina a una instalación en servicio?',
+        options: ['Realizar una recorrida a pie en conjunto con el chofer/maquinista identificando riesgos potenciales', 'Esperar dentro del vehículo', 'No es necesaria ninguna acción previa', 'Llamar únicamente por teléfono al chofer', 'Firmar solo el permiso de trabajo sin recorrer el lugar'],
+        correct: 0,
+        explanation: 'El procedimiento indica como tarea del vigía: "Realizar una recorrida a pie en conjunto con el chofer / maquinista del recorrido a realizar identificando potenciales riesgos, familiarizándose con el entorno de trabajo."'
+      },
+      {
+        q: '¿Qué velocidad máxima de caravana se establece para el traslado de equipos especiales?',
+        options: ['40 Km/h', '60 Km/h', '80 Km/h', '100 Km/h', 'No se especifica velocidad máxima'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Velocidad máxima de caravana 60 Km/h."'
+      },
+      {
+        q: '¿Qué distancia mínima entre vehículos se debe mantener en el traslado de equipos especiales en caravana?',
+        options: ['100 m', '250 m', '500 m', '1000 m', 'No se especifica distancia'],
+        correct: 2,
+        explanation: 'El procedimiento indica: "Distancia entre vehículos 500 m."'
+      },
+      {
+        q: 'Ante un siniestro vial, ¿qué debe evitar hacer el conductor, sobre todo si existen lesionados?',
+        options: ['Mover el vehículo', 'Llamar a emergencias', 'Hacer la denuncia policial', 'Acompañar a los lesionados', 'Dar aviso al rol de emergencias'],
+        correct: 0,
+        explanation: 'El procedimiento indica como paso a seguir ante un siniestro vial: "No mover el vehículo, sobre todo en casos que existan lesionados."'
+      }
+    ]
+  },
+  {
+    id: 'gen008',
+    name: 'OPS-PO-GEN N° 008 - Seguridad Basada en el Comportamiento',
+    color: '#3498db',
+    questions: [
+      {
+        q: '¿Qué significa la sigla MAPS en el contexto de este procedimiento?',
+        options: ['Mejora la Actitud de las Personas en Seguridad', 'Manual de Acciones Preventivas de Seguridad', 'Metodología de Análisis de Peligros y Seguridad', 'Monitoreo de Accidentes y Prevención de Siniestros', 'Modelo de Auditoría de Procesos Seguros'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "MAPS: Mejora la Actitud de las Personas en Seguridad."'
+      },
+      {
+        q: '¿Cuál es el primer paso del Método MAPS para realizar una observación de seguridad?',
+        options: ['DECIDIR hacer una observación de seguridad', 'ACTUAR de inmediato sin preparación', 'REPORTAR la tarjeta antes de observar', 'CORREGIR sin dialogar con el observado', 'No existe un primer paso definido'],
+        correct: 0,
+        explanation: 'El procedimiento indica que el Método MAPS consiste en: "DECIDIR hacer una observación de seguridad. DETENERSE y planificar la observación. OBSERVAR a las personas trabajando. ACTUAR... REPORTAR."'
+      },
+      {
+        q: '¿Qué es un "Acto Inseguro" según las definiciones del procedimiento?',
+        options: ['La omisión de actos necesarios para mantener la seguridad, incluyendo acciones y decisiones humanas que pueden causar una situación insegura', 'Un elemento del ambiente que representa un peligro, como una herramienta en mal estado', 'Una condición climática adversa', 'Un error de cálculo en la planificación de la obra', 'Una falla exclusivamente mecánica de un equipo'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Acto Inseguro: omisión de actos necesarios para mantener la seguridad, se refiere a todas las acciones y decisiones humanas, que pueden causar una situación insegura o incidente."'
+      },
+      {
+        q: '¿Cuántas tarjetas de observación mensual debe realizar como mínimo todo el personal operativo de la compañía?',
+        options: ['Una', 'Dos', 'Tres', 'Cinco', 'No existe un mínimo mensual'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Todo el personal Operativo de la compañía debe realizar como mínimo una tarjeta de observación mensual."'
+      },
+      {
+        q: '¿Cuáles son las cuatro etapas de la metodología de detección de observaciones MAPS?',
+        options: ['Realización de la Observación, Registro de la tarjeta, Evaluación y Control, Tratamiento', 'Planificación, Ejecución, Cierre, Archivo', 'Inspección, Sanción, Capacitación, Seguimiento', 'Detección, Reporte, Discusión, Olvido', 'Ninguna de las anteriores'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "La metodología comprende cuatro etapas: Realización de la Observación. Registro de la tarjeta “MAPS”. Evaluación y Control. Tratamiento."'
+      },
+      {
+        q: 'Según los ejemplos de ítems a observar, ¿qué sub-ítem se asocia a "Posiciones de las personas (Causa de lesiones)"?',
+        options: ['Adoptar posiciones incómodas, realizar movimientos repetitivos, exposición a la línea de fuego', 'Falta de documentación del vehículo', 'Desconocimiento del procedimiento', 'Mal estado de la cartelería', 'Inadecuada gestión de residuos'],
+        correct: 0,
+        explanation: 'El procedimiento indica como sub-ítem evaluado de Posiciones de las personas: "Adopta Posiciones incomodas/Realiza Movimientos repetitivos/Realiza Sobreesfuerzo/Exposición a la línea de fuego/No Utiliza 3 puntos de apoyo."'
+      },
+      {
+        q: '¿Qué actividad debe desarrollarse con naturalidad y nunca a escondidas, según las pautas de la observación MAPS?',
+        options: ['La interacción con el personal durante la observación', 'La elaboración del informe anual de resultados', 'La carga del check-list vehicular', 'La firma del permiso de trabajo', 'La auditoría externa del sistema de gestión'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "La actividad debe ser desarrollada con naturalidad, preferiblemente anunciada a la persona a observar y nunca a escondidas, pero tampoco debe provocar alteración alguna en la tarea observada."'
+      },
+      {
+        q: '¿Qué se debe hacer inmediatamente finalizada la observación, según el procedimiento?',
+        options: ['Entablar un diálogo entre observador y observado, creando un clima de confianza mutua', 'Enviar la tarjeta sin conversar con el trabajador', 'Sancionar automáticamente al trabajador observado', 'Ignorar el resultado si fue positivo', 'Nada en particular'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Inmediatamente finalizada la Observación, debería entablarse el diálogo entre observador y observado, creando un clima de confianza mutua."'
+      }
+    ]
+  },
+  {
+    id: 'gen009',
+    name: 'OPS-PO-GEN N° 009 - Plan de Mantenimiento de Vehículos y Equipos',
+    color: '#9b59b6',
+    questions: [
+      {
+        q: 'Antes de realizar mantenimiento o reparar juntas o conexiones de equipos con energías acumuladas, ¿qué se debe asegurar?',
+        options: ['El bloqueo y etiquetado de equipos, verificando que no haya energía almacenada', 'Que el equipo esté lleno de combustible', 'Que el equipo esté pintado', 'Que el clima sea soleado', 'Nada en particular'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Deberá asegurarse de forma previa el bloqueo y etiquetado de equipos para su servicio o mantenimiento. Asegurar que los equipos estén apagados y hayan sido aislados, verificando y comprobando que no haya energía almacenada."'
+      },
+      {
+        q: '¿Qué medida de control de seguridad y ambiente se debe asegurar en los mantenimientos menores realizados en Yacimientos ante potenciales derrames?',
+        options: ['Sistema de contención y kit de emergencias ante derrames', 'Solo un extintor', 'Ningún control adicional', 'Un cartel de advertencia únicamente', 'Una carpa de lona'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Todos los mantenimientos menores deberán efectuarse en sitios de obrador destinados a tal fin asegurando como medidas de control el uso de sistema de contención ante potenciales derrames y kit de emergencias ante derrames."'
+      },
+      {
+        q: '¿Dónde se puede lavar un equipo que se encuentre en condiciones que exijan su lavado?',
+        options: ['Solo en instalaciones habilitadas a tal efecto', 'En cualquier lugar de la obra', 'Directamente sobre la vía pública', 'En cualquier curso de agua cercano', 'No está permitido lavar equipos'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "De encontrarse el equipo en condiciones que exijan su lavado, el mismo se realizará solo en instalaciones habilitadas a tal efecto."'
+      },
+      {
+        q: '¿Según qué procedimiento se gestionan los residuos que surjan de los mantenimientos realizados en Yacimientos?',
+        options: ['OPS-PO-GEN N°010 Gestión de Residuos', 'OPS-PO-GEN N°007 Uso de Vehículos', 'OPS-PO-GEN N°017 Espacio Confinado', 'OPS-PO-GEN N°032 Manipulación de Productos Químicos', 'No se menciona ningún procedimiento asociado'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Los residuos que surjan de los mantenimiento realizados en Yacimientos se realizara conforme a lo establecido en el procedimiento OPS-PO-GEN N°010 Gestión de Residuos y sus registros correspondientes."'
+      },
+      {
+        q: '¿En presencia de quién se libera la unidad una vez finalizado el mantenimiento y con la firma de qué documento?',
+        options: ['En presencia del supervisor y con la firma del usuario del vehículo en la Orden de Trabajo', 'Sin ninguna supervisión', 'Solo con la firma del mecánico', 'Con la sola presencia del pañolero', 'No se requiere ninguna firma'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Al momento retirar la unidad, esta solo se liberará en presencia del supervisor y con la firma del usuario del vehiculo en la Orden de Trabajo."'
+      }
+    ]
+  },
+  {
+    id: 'gen011',
+    name: 'OPS-PO-GEN N° 011 - Programa de Acciones Disciplinarias',
+    color: '#34495e',
+    questions: [
+      {
+        q: '¿Cuáles son los tres tipos de sanciones disciplinarias que contempla el procedimiento según el art. 67 LCT?',
+        options: ['Apercibimiento, suspensión y despido disciplinario con causa', 'Multa, reducción salarial y traslado', 'Advertencia verbal, capacitación obligatoria y cambio de turno', 'Amonestación, reentrenamiento y retiro de beneficios', 'Ninguna de las anteriores'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "podrán ser: APERCIBIMIENTO... SUSPENSIÓN... DESPIDO DISCIPLINARIO CON CAUSA."'
+      },
+      {
+        q: '¿Cuál es el máximo de días que puede durar una suspensión fundada en razones disciplinarias en un año?',
+        options: ['15 días', '30 días', '45 días', '60 días', 'No existe límite'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Las suspensiones fundadas en razones disciplinarias no podrán exceder de 30 días en 1 año."'
+      },
+      {
+        q: '¿Qué política debe aplicarse siempre que se observe un desvío o incumplimiento al presente procedimiento?',
+        options: ['La Política de Suspensión de Tareas', 'La Política de Sustentabilidad', 'La Política de Manejo Vehicular', 'La Política de Confidencialidad', 'Ninguna política en particular'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "En caso de observar un desvío o incumplimiento al presente procedimiento se deberá aplicar en todos los casos la Política de Suspensión de Tareas."'
+      },
+      {
+        q: '¿Qué lineamiento de OPS SRL incluye, entre otros, la Política de Alcohol y Drogas y las Reglas para Cuidar Vidas?',
+        options: ['Las políticas internas de la compañía que son condición de empleo para todo el personal', 'Un simple recordatorio sin carácter obligatorio', 'Una guía opcional solo para nuevos empleados', 'Un documento exclusivo para contratistas', 'Ninguna de las anteriores'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "OPS SRL cuenta con políticas internas... Dentro los lineamientos establecidos en OPS se encuentran los siguientes: Política de Sustentabilidad, Política de manejo vehicular, Política de Alcohol y Drogas, Política de suspensión de tareas... Su estricto cumplimiento es condición de empleo para todo nuestro personal."'
+      },
+      {
+        q: '¿Qué aspectos se analizan para determinar el grado de sanción disciplinaria a aplicar?',
+        options: ['El origen, causa y efecto del incumplimiento, incluyendo recurrencia y grado de formación del involucrado', 'Únicamente la antigüedad del empleado', 'Solo la opinión del cliente', 'El clima laboral general', 'Nada en particular'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "El grado de sanción dependerá de la evaluación del origen, causa y efecto del incumplimiento... teniendo en cuenta la recurrencia, el grado de formación y toma de conciencia del involucrado."'
+      }
+    ]
+  },
+  {
+    id: 'gen012',
+    name: 'OPS-PO-GEN N° 012 - Ingreso, Egreso y Toma de Asistencia del Personal',
+    color: '#16a085',
+    questions: [
+      {
+        q: '¿Qué controles médicos incluye la etapa de preingreso para verificar el cumplimiento de las políticas de SSA?',
+        options: ['Test de alcohol, detección de sustancias psicoactivas e índice de masa corporal (IMC)', 'Solo un análisis de sangre general', 'Únicamente control de presión arterial', 'Un examen de la vista', 'No se realiza ningún control en el preingreso'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "el Departamento de Salud realiza los controles médicos establecidos, que incluyen: test de alcohol, detección de sustancias psicoactivas e índice de masa corporal (IMC), con el objetivo de verificar el cumplimiento de las políticas de Seguridad, Salud y Ambiente (SSA)."'
+      },
+      {
+        q: '¿Qué estudios adicionales se incorporan en el examen para tareas con esfuerzo físico, trabajos en altura y espacios confinados?',
+        options: ['Espirometría, examen equilibriométrico, electroencefalograma y examen psicotécnico', 'Solo un electrocardiograma', 'Únicamente análisis de orina', 'Una radiografía de tórax exclusivamente', 'No se agrega ningún estudio adicional'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Examen para tareas con esfuerzo físico, trabajos en altura y espacios confinados: Comprende los estudios correspondientes al módulo de tareas livianas, incorporándose espirometría, examen equilibriométrico, electroencefalograma y examen psicotécnico."'
+      },
+      {
+        q: '¿Qué certificación médica específica se debe contar cuando corresponda, además de la declaración jurada de antecedentes médicos?',
+        options: ['Certificación médica de aptitud específica para trabajos en altura y espacios confinados', 'Un certificado de buena conducta', 'Una constancia de estudios secundarios', 'Un certificado de antecedentes penales únicamente', 'No se requiere ninguna certificación adicional'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "En todos los casos se deberá contar con la declaración jurada de antecedentes médicos del/de la postulante y, cuando corresponda, con la certificación médica de aptitud específica para trabajos en altura y espacios confinados."'
+      },
+      {
+        q: '¿Qué temas aborda la inducción obligatoria de todo el personal ingresante?',
+        options: ['Calidad, Seguridad, Salud y Ambiente, Riesgos del Puesto de Trabajo y las Nueve Reglas de Vida', 'Solo la historia de la empresa', 'Únicamente el organigrama corporativo', 'Solo políticas de recursos humanos', 'Nada en particular'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Todo el personal ingresante debe realizar una inducción obligatoria en los siguientes ejes temáticos: Calidad, Seguridad, Salud y Ambiente, Riesgos del Puesto de Trabajo y las Nueve Reglas de Vida."'
+      },
+      {
+        q: '¿Qué estudio complementario específico se añade para los conductores y operadores de maquinaria (maquinistas)?',
+        options: ['Examen psicométrico adicional', 'Fondo de ojo', 'Prueba de alergias', 'Electrocardiograma de esfuerzo', 'Ninguno adicional'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Conductores y operadores de maquinaria (maquinistas): examen psicométrico, adicional a los estudios contemplados en el módulo de tareas con esfuerzo físico."'
+      }
+    ]
+  },
+  {
+    id: 'gen016',
+    name: 'OPS-PO-GEN N° 016 - Áreas Clasificadas',
+    color: '#f39c12',
+    questions: [
+      {
+        q: '¿Qué es un "Área Peligrosa" según las definiciones del procedimiento de Áreas Clasificadas?',
+        options: ['Aquella en donde existe la probabilidad de incendio, explosión por vapor de gases o líquidos volátiles u otros', 'Cualquier zona cercana a la oficina administrativa', 'Un área con señalización de tránsito vehicular', 'Un área donde se almacenan documentos', 'Una zona exclusivamente de uso peatonal'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Áreas peligrosas: Son aquellas en donde exista la probabilidad de incendio, explosión por vapor de gases o líquidos volátiles u otros."'
+      },
+      {
+        q: '¿Qué caracteriza a la Zona 0 en la clasificación de áreas peligrosas?',
+        options: ['Área donde está presente una atmósfera gaseosa explosiva en forma permanente o durante largos períodos', 'Área donde nunca puede haber atmósfera explosiva', 'Área exclusiva para trabajos administrativos', 'Área con prohibición de ingreso de vehículos únicamente', 'Área de almacenamiento de agua'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Zona 0: Área donde está presente una atmósfera gaseosa explosiva en forma permanente o durante largos períodos."'
+      },
+      {
+        q: '¿Qué se considera un material "Inflamable" según la definición del procedimiento?',
+        options: ['Un material líquido o gaseoso que tenga un punto de inflamación menor de 37.8°C (100°F)', 'Cualquier material sólido de origen metálico', 'Un material que no reacciona con el fuego', 'Un material con punto de inflamación mayor a 200°C', 'Un material que solo se enciende con explosivos'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Inflamable: Se asigna a un material líquido o gaseoso que tenga un punto de inflamación menor de 37.8 °C (100 °F)."'
+      },
+      {
+        q: '¿Qué es obligatorio para cualquier tipo de soldadura o tarea que pueda generar chispa, fricción y/o llama abierta en áreas clasificadas?',
+        options: ['El uso de carpas', 'El uso de música ambiental', 'El uso de un megáfono', 'El uso de un vehículo de apoyo', 'No se requiere ninguna medida especial'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Es obligatorio el uso de carpas para cualquier tipo de soldadura a realizar o tarea que pueda generar chispa, fricción y/o llama abierta."'
+      },
+      {
+        q: '¿Qué queda estrictamente prohibido en áreas clasificadas, salvo autorización expresa por escrito del cliente?',
+        options: ['El uso de celular, incluso en modo avión', 'El uso de casco de seguridad', 'El uso de botas de seguridad', 'El uso de guantes dieléctricos', 'El uso de ropa ignífuga'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Queda estrictamente prohibido el uso de celular en áreas clasificadas ni la utilización en cualquier otro modo como por ejemplo modo avión, salvo expresa autorización por escrito por parte del cliente."'
+      },
+      {
+        q: '¿Qué deben tener en cuenta los cables de extensiones eléctricas y de electrodos para evitar contacto con conductores energizados?',
+        options: ['NO deben tener empalmes', 'Deben estar pintados de rojo', 'Deben tener una longitud mínima de 50 metros', 'Deben estar enterrados', 'No existe ningún requisito especial'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Verificar que los enchufes, herramientas eléctricas y conexiones estén en perfecto estado para evitar contacto con conductores energizados. Los cables de extensiones eléctricas y cables de los electrodos. NO deben tener empalmes."'
+      },
+      {
+        q: '¿Qué se debe hacer antes de iniciar un proceso de soldadura respecto a los equipos adyacentes?',
+        options: ['Verificar que no contengan líquidos que emanen vapores inflamables', 'Pintarlos de color amarillo', 'Desconectarlos de la red eléctrica únicamente', 'Moverlos a otro sector sin verificación', 'No se requiere ninguna verificación'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Verificar desde el inicio, antes de iniciar un proceso de soldadura que los equipos adyacentes (Trampa de scraper, válvulas, pozos sumideros, otros) no contengan líquidos que emanen vapores inflamables."'
+      },
+      {
+        q: '¿Qué se debe considerar respecto al viento antes de realizar trabajos de soldadura en áreas clasificadas?',
+        options: ['La dirección del viento, para evitar que las chispas o vapores lleguen al sitio de la soldadura', 'La velocidad del viento es irrelevante', 'Solo importa la temperatura ambiente', 'El viento solo afecta a las tareas de pintura', 'No se menciona ningún control del viento'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Considerar la dirección del viento para evitar que las chispas viajen hacia las áreas clasificadas o que los vapores de las mismas lleguen al sitio de la soldadura. Efectuar el registro de medición de vientos y dirección."'
+      },
+      {
+        q: '¿Sin qué documento no se pueden comenzar las tareas en un área clasificada, según los requisitos básicos?',
+        options: ['Sin la autorización de un permiso de trabajo emitido por la comitente', 'Sin el manual del fabricante del equipo', 'Sin la factura de compra de materiales', 'Sin el organigrama de la empresa', 'No se requiere ningún documento'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "No se comenzarán las tareas sin la autorización de un permiso de trabajo emitido por la comitente, donde constatará a qué tipo de área corresponde."'
+      }
+    ]
+  },
+  {
+    id: 'gen017',
+    name: 'OPS-PO-GEN N° 017 - Espacio Confinado',
+    color: '#d35400',
+    questions: [
+      {
+        q: '¿A partir de qué profundidad una excavación se considera un espacio confinado según los ejemplos del procedimiento?',
+        options: ['Más de 0,50 m', 'Más de 1,20 m', 'Más de 2,50 m', 'Más de 3 m', 'Cualquier profundidad se considera espacio confinado'],
+        correct: 1,
+        explanation: 'El procedimiento indica como ejemplo de espacio confinado: "excavaciones de más de 1,20 m de profundidad."'
+      },
+      {
+        q: '¿Qué caracteriza a un Espacio Confinado Clase A?',
+        options: ['Existe un inminente peligro para la vida, generalmente por riesgos atmosféricos', 'No presenta ningún riesgo para la salud', 'Solo requiere el uso de calzado de seguridad', 'Es un espacio nuevo y limpio sin riesgos', 'Solo aplica a tanques pequeños'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Espacio confinado Clase A: Corresponde a aquellos donde existe un inminente peligro para la vida. Generalmente riesgos atmosféricos (gases inflamables y/o tóxicos, deficiencia o enriquecimiento de oxígeno, paredes o techo con peligro de derrumbe)."'
+      },
+      {
+        q: '¿Por debajo de qué porcentaje de oxígeno en volumen de aire se considera que la atmósfera es asfixiante (deficiencia de oxígeno)?',
+        options: ['19,5%', '21%', '23,5%', '16%', '10%'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Contenido de oxígeno: Es asfixiante al poseer menos del 19,5% de oxígeno en volumen del aire o sobreoxigenada con más del 23,5% de oxígeno en volumen del aire."'
+      },
+      {
+        q: '¿Qué efecto produce en el organismo humano una concentración de oxígeno entre el 10% y el 6%?',
+        options: ['Náuseas, vómitos, incapacidad de movimiento, inconsciencia seguida de muerte', 'Ningún efecto visible', 'Solo un leve aumento de la respiración', 'Mejora de la concentración mental', 'Picazón en la piel únicamente'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Entre un 10–6 %. Náuseas, vómitos. Incapacidad para desarrollar movimientos o pérdida del movimiento. Inconsciencia seguida de muerte."'
+      },
+      {
+        q: '¿Qué tipo de equipo de protección respiratoria es normalmente el único adecuado para los riesgos de espacios confinados no ventilados?',
+        options: ['El equipo de respiración aire asistido, que suministra aire descontaminado desde una fuente independiente', 'Una mascarilla de tela común', 'Lentes de seguridad con filtro', 'Tapones auditivos', 'Ningún equipo especial es necesario'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Normalmente el único EPR adecuado para los tipos de riesgos de los espacios confinados es el equipo de respiración aire asistido, que suministra al trabajador aire descontaminado desde una fuente independiente."'
+      },
+      {
+        q: '¿Qué tipo de motores no deben nunca utilizarse en espacios confinados?',
+        options: ['Motores de combustión interna, gasolina, diésel o gas', 'Motores eléctricos de baja tensión', 'Motores neumáticos', 'Ventiladores eléctricos', 'No existe ninguna restricción sobre motores'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Como norma general los motores de combustión interna, gasolina, diésel o gas, no deben nunca utilizarse en espacios confinados."'
+      },
+      {
+        q: '¿Qué debe garantizar el sistema de consignación y señalización respecto a las fuentes de energía de un espacio confinado?',
+        options: ['Evitar la puesta en servicio inadvertida y prematura de cualquier fuente de energía que pueda afectar al espacio', 'Permitir el encendido automático de los equipos', 'Facilitar el acceso sin restricciones', 'Nada en particular', 'Acelerar el proceso de ventilación'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "El sistema de consignación y señalización debe evitar la puesta en servicio inadvertida y prematura de cualquier fuente de energía que pueda afectar al espacio confinado."'
+      },
+      {
+        q: '¿Qué rol debe controlar en todo momento el ingreso y egreso del personal a un espacio confinado, dejando registro en el Anexo III?',
+        options: ['El vigía', 'El chofer del camión', 'El pañolero', 'El administrador de obra', 'Ninguno en particular'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Se deberá designar una persona como vigía, quien controlará en todo momento el ingreso y egreso del personal, dejando registro en el Anexo III."'
+      },
+      {
+        q: '¿Qué debe realizar el Servicio Médico antes de comenzar cada tarea en espacio confinado, cuando corresponda?',
+        options: ['Los controles médicos correspondientes y control de alcoholemia al personal', 'Solo una evaluación psicológica', 'Nada en particular', 'Únicamente medir la temperatura corporal', 'Solo verificar el estado de las vacunas'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Realizar los controles médicos correspondientes al personal que efectuará trabajos en espacios confinados y control de alcoholemia, cuando corresponda, y entregar un registro al Jefe de Obra, Supervisor y Técnico en Seguridad antes de comenzar cada tarea."'
+      },
+      {
+        q: '¿Qué sucede con los Permisos de Trabajo relacionados si el Permiso de Entrada a un espacio confinado vence o se cancela?',
+        options: ['Caducan también', 'Permanecen vigentes de todas formas', 'Se renuevan automáticamente', 'No existe relación entre ambos permisos', 'Se transfieren a otro espacio confinado'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "El vencimiento o cancelación del Permiso de Entrada provocará la caducidad de los Permisos de Trabajo relacionados."'
+      },
+      {
+        q: '¿Hasta qué distancia de visibilidad reducida por polvos o neblinas se considera un riesgo atmosférico en un espacio confinado?',
+        options: ['Menos de 1,5 metros', 'Menos de 5 metros', 'Menos de 10 metros', 'Menos de 50 centímetros', 'No se considera un riesgo'],
+        correct: 0,
+        explanation: 'El procedimiento indica como riesgo atmosférico: "Residuos en forma de polvos o neblinas que oscurezcan el ambiente disminuyendo la visión a menos de 1,5 metros."'
+      },
+      {
+        q: '¿Qué elemento de rescate se utiliza para la extracción en espacios confinados como excavaciones o cañerías cuando no se puede usar el trípode?',
+        options: ['La tabla de inmovilización', 'Un megáfono', 'Una cuerda sin anclaje', 'Un extintor', 'Ningún elemento adicional es necesario'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Tabla de inmovilización: Esta será utilizada en la extracción de espacios confinados como excavaciones, cañerías o tuberías en las cuales la aplicación de un trípode no se puede contemplar."'
+      }
+    ]
+  },
+  {
+    id: 'gen018',
+    name: 'OPS-PO-GEN N° 018 - Gestión de Instrumentos de Medición',
+    color: '#7f8c8d',
+    questions: [
+      {
+        q: '¿Cada cuánto tiempo debe calibrarse un detector de gases según la tabla de validez de calibración?',
+        options: ['3 meses', '6 meses', '12 meses', '24 meses', 'No requiere calibración periódica'],
+        correct: 1,
+        explanation: 'El procedimiento indica en la tabla de tiempo de calibración: "Detector de Gases: 6 meses."'
+      },
+      {
+        q: '¿Cada cuánto tiempo debe calibrarse un alcoholímetro según la tabla de validez de calibración?',
+        options: ['6 meses', '12 meses', '18 meses', '24 meses', 'No requiere calibración'],
+        correct: 1,
+        explanation: 'El procedimiento indica en la tabla de tiempo de calibración: "Alcoholímetro: 12 meses."'
+      },
+      {
+        q: '¿Qué debe verificar el Técnico en Higiene y Seguridad antes de la ejecución de cualquier actividad respecto al instrumento solicitado?',
+        options: ['Que el instrumento se encuentre calibrado y funcionando correctamente', 'Que el instrumento sea el más nuevo disponible', 'Que el instrumento tenga determinado color', 'Nada en particular', 'Que el instrumento sea de la marca Honeywell exclusivamente'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Previo a la ejecución de cualquier actividad debe verificar que el instrumento se encuentre calibrado y funcionando correctamente."'
+      },
+      {
+        q: '¿Qué se debe hacer con un equipo de medición si se encuentra vencida su calibración, presenta falla o está en mal estado?',
+        options: ['Enviarlo al administrador de instrumentos con su remito pertinente', 'Seguir utilizándolo igual', 'Desecharlo directamente', 'Prestarlo a otra obra sin informar', 'Nada en particular'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "En caso de que el equipo no se encuentre en condiciones para ser utilizado, por estar vencida su calibración, presentar alguna falla o encontrarse en mal estado, el mismo se debe enviar al administrador de instrumentos, con su remito pertinente."'
+      },
+      {
+        q: '¿Qué dato de identificación del equipo debe registrarse al realizar una medición, además de marca y modelo?',
+        options: ['Fecha de calibración y vencimiento', 'El color del instrumento', 'El peso del instrumento', 'El idioma del manual', 'Ninguno en particular'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "El personal que realiza mediciones, deberá identificar el equipo utilizado, Nº del instrumento, marca, modelo, rango si correspondiese, fecha de calibración y vencimiento en el registro de la medición."'
+      }
+    ]
+  },
+  {
+    id: 'gen021',
+    name: 'OPS-PO-GEN N° 021 - Control de Alcoholemia y Drogas',
+    color: '#c0392b',
+    questions: [
+      {
+        q: '¿Qué está expresamente prohibido respecto a presentarse a trabajar según el procedimiento de Control de Alcoholemia y Drogas?',
+        options: ['Presentarse a trabajar bajo la influencia de bebidas alcohólicas y/o drogas', 'Llegar puntual al trabajo', 'Usar uniforme de la empresa', 'Portar documentación personal', 'Nada en particular'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Queda expresamente prohibido presentarse a trabajar y/o realizar actividades en nombre de la empresa, bajo la influencia de bebidas alcohólicas y/o drogas."'
+      },
+      {
+        q: '¿A quién debe notificar el empleado el consumo de cualquier medicación que pudiese afectar su salud o seguridad?',
+        options: ['Al servicio médico laboral y/o Dpto de RRHH y/o Dpto de SSA', 'Únicamente a sus compañeros de trabajo', 'A ninguna instancia, es información privada', 'Solo al cliente', 'Al sindicato exclusivamente'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Los empleados deben notificar al servicio médico laboral y/o Dpto de RRHH y/o Dpto de SSA, del consumo de cualquier medicación que pudiese afectar su salud, seguridad."'
+      },
+      {
+        q: '¿En qué circunstancias se pueden realizar los exámenes de alcohol y drogas según el procedimiento?',
+        options: ['Al azar, por requerimiento del cliente, o con causa razonable', 'Únicamente una vez al año de forma programada', 'Solo si el empleado lo solicita voluntariamente', 'Solo después de un accidente grave', 'Nunca se realizan controles'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Los mismos podrán realizarse: Al azar, Por requerimiento del cliente, Con causa razonable."'
+      },
+      {
+        q: '¿Qué sucede si un empleado se niega a realizar los exámenes de alcohol, drogas o sustancias prohibidas?',
+        options: ['Se considera una violación al procedimiento, quedando inhabilitado para prestar servicios en ese momento', 'No tiene ninguna consecuencia', 'Se le otorga un día libre', 'Se posterga el examen sin sanción', 'Se considera automáticamente negativo'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "La negativa a realizar los exámenes de alcohol, y/o drogas o sustancias prohibidas, será considerada una violación a este procedimiento, quedando la persona involucrada inhabilitada para prestar servicios para la empresa en ese momento."'
+      },
+      {
+        q: '¿Qué debe hacer la empresa si el resultado de la prueba de alcohol o drogas de un empleado es positivo?',
+        options: ['Arbitrar los medios para que el empleado retorne a su domicilio de manera segura, sin continuar sus tareas', 'Permitir que el empleado siga trabajando con supervisión adicional', 'No informar a ningún área de la empresa', 'Realizar una contraprueba inmediata', 'Aplicar únicamente una advertencia verbal'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "En este caso, el empleado no podrá iniciar o continuar con sus tareas y deberá dirigirse a su domicilio. La empresa deberá arbitrar los medios para que retorne a su domicilio de manera segura."'
+      },
+      {
+        q: '¿Se realiza contraprueba en caso de que la prueba de alcohol o drogas resulte positiva?',
+        options: ['No, no se realiza contraprueba', 'Sí, siempre se realiza una segunda prueba de control', 'Solo si el empleado la solicita por escrito', 'Solo si el resultado fue de drogas, no de alcohol', 'Depende exclusivamente del cliente'],
+        correct: 0,
+        explanation: 'El procedimiento indica tanto para la prueba de alcohol como de drogas: "No se realizará contraprueba."'
+      },
+      {
+        q: '¿Cómo se considera una muestra de orina ante la sospecha de alteración de la misma?',
+        options: ['Se considerará positivo y se enviarán los resultados para su resolución', 'Se descarta y no se toma ninguna medida', 'Se considera automáticamente negativo', 'Se repite sin ninguna consecuencia', 'Se ignora la sospecha'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "En caso de sospecha de alteración de la muestra de orina... se considerará positivo y se enviaran los resultados para su resolución."'
+      },
+      {
+        q: '¿Quiénes acompañan al empleado al sanitario para la toma de la muestra de orina?',
+        options: ['Personal del mismo sexo', 'Cualquier persona disponible, sin distinción', 'Nadie, se realiza en total soledad', 'Un representante sindical únicamente', 'El cliente exclusivamente'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "El empleado se dirigirá al sanitario acompañado por personal (del mismo sexo) donde deberá depositar su orina en el recipiente esterilizado destinado para tal fin."'
+      }
+    ]
   }
 ];
