@@ -1294,4 +1294,807 @@ const CATEGORIES = [
         explanation: 'El procedimiento indica: "se realizará una cama de arena de unos 20 cm con bolsas de Rafia para poder apoyar la tubería correctamente."'
       },
     ]
-  },];
+  },
+  {
+    id: 'duc010',
+    name: 'OPS-PO-DUC N° 010 - Acondicionamiento de fondo de zanja y bajada de cañería',
+    color: '#8e44ad',
+    questions: [
+      {
+        q: '¿Cuál es el objetivo del procedimiento de Acondicionamiento de fondo de zanja y bajada de cañería?',
+        options: ['Definir la metodología para que todas las actividades de adecuación de fondo de zanja y bajada de cañería se desarrollen de forma segura', 'Establecer los precios de los materiales de relleno', 'Definir el cronograma de mantenimiento de los tiendetubos', 'Capacitar únicamente a los choferes de camiones', 'Regular el uso de amoladoras en obra'],
+        correct: 0,
+        explanation: 'El procedimiento establece: "Definir la metodología y los requisitos necesarios para la ejecución de tareas de Adecuación de Fondo de Zanja y Bajada de Cañería... asegurando que todas las actividades se desarrollen de forma segura."'
+      },
+      {
+        q: 'Al detectar la necesidad de retirar obstáculos del fondo de zanja, ¿qué método se prioriza y cuál se evita como último recurso?',
+        options: ['Se prioriza el ingreso de una persona a la excavación, evitando el uso de medios mecánicos', 'Se prioriza el retiro con medios mecánicos, evitando como último método que una persona ingrese a la excavación', 'Se prioriza el uso de explosivos controlados', 'Se prioriza dejar el obstáculo en el lugar sin retirarlo', 'Se prioriza el uso de agua a presión únicamente'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "se procederá a retirar los mismos con medios mecánicos (excavadora/retroexcavadora) evitando como ultimo método que la persona ingrese a la excavación en particular en los tramos con riesgos de desmoronamientos, colapsos."'
+      },
+      {
+        q: '¿Qué distancia mínima de seguridad deben mantener los operarios que disponen las bolsas de relleno respecto al margen de la excavación?',
+        options: ['Al menos 200 mm', 'Al menos 500 mm', 'Al menos 1 metro', 'Al menos 1,5 metros', 'No se especifica ninguna distancia'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Los operarios que dispongan las bolsas mantendrán una distancia de seguridad con el margen de la excavación respetando una distancia de seguridad con el mismo de por lo menos 500 mm dependiendo de la condición del terreno."'
+      },
+      {
+        q: '¿Qué distancia de seguridad deben respetar los vehículos livianos que distribuyen bolsas a lo largo de la zanja?',
+        options: ['Al menos 1 metro', 'Al menos 2 metros', 'Al menos 3 metros', 'Al menos 5 metros', 'No se especifica ninguna distancia'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Las bolsas se distribuirán a lo largo de la zanja en vehículos livianos, los cuales deberán respetar una distancia de seguridad de por lo menos 2 metros dependiendo de las condiciones del terreno."'
+      },
+      {
+        q: 'Durante el desplazamiento de la cañería suspendida, ¿qué está determinadamente prohibido?',
+        options: ['Circular por debajo de la columna en suspensión', 'Usar tacos de madera como apoyo', 'Participar con más de un equipo de izaje', 'Usar chalecos reflectivos', 'Detener la maniobra ante una anomalía'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "estará determinadamente prohibido circular por debajo de la columna en suspensión y se deberá mantener una distancia de seguridad."'
+      },
+      {
+        q: '¿Qué deben estar previamente para evitar que la columna de cañería caiga al piso o sufra tensión excesiva durante la bajada?',
+        options: ['Los tiendetubos y carros de bajada deben estar certificados y chequeados previamente', 'Los operarios deben tener más de 10 años de antigüedad', 'El clima debe ser soleado obligatoriamente', 'La zanja debe estar completamente seca', 'Debe haber un médico presente en el lugar'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Los tiendetubos con carros de bajada deberán estar certificados y chequeados previamente, para evitar la tensión excesiva de la columna o evitar que la misma se pudiera caer al piso dañando el revestimiento."'
+      },
+      {
+        q: 'Según las consideraciones de SSA, ¿qué distancia mínima de seguridad deben respetar los equipos de izaje dependiendo de las condiciones del terreno?',
+        options: ['1 metro', '2 metros', '3 metros', '5 metros', '10 metros'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Los equipos de izaje deberán respetar una distancia mínima de seguridad de 2 metros dependiendo de las condiciones del terreno."'
+      },
+      {
+        q: '¿Dónde está prohibido que los operadores queden expuestos bajo ninguna circunstancia?',
+        options: ['Entre el caño y el zanjeo', 'Dentro de la cabina del tiendetubos', 'En el camión de transporte', 'En la oficina de obra', 'En ningún lugar en particular, no se menciona'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Los operadores de la tarea bajo ninguna circunstancia deben quedar expuestos entre el caño y el zanjeo."'
+      },
+      {
+        q: '¿A quién puede delegar el supervisor de izaje la dirección de la maniobra de bajada de cañería?',
+        options: ['A cualquier operario disponible', 'Solo a otro supervisor de izaje de relevante experiencia en la materia', 'Al chofer del camión de transporte', 'No puede delegarse bajo ninguna circunstancia', 'Al técnico en seguridad únicamente'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "La dirección de esta maniobra deberá ser realizada por el supervisor de izaje, de probada experiencia y conocimiento técnico del trabajo, y solo podrá ser delegada por el supervisor a otro supervisor de izaje de relevante experiencia en la materia."'
+      },
+      {
+        q: '¿En qué condiciones no debe utilizarse el detector de fallas de revestimiento, según las condiciones de seguridad obligatorias?',
+        options: ['En presencia de música ambiental', 'En atmósferas inflamables, cerca de combustible o donde un arco o chispa pueda dar lugar a una explosión o incendio', 'Durante el horario de almuerzo', 'En presencia del supervisor', 'En días soleados'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "No utilizar este instrumento en condiciones y entornos peligrosos, por ejemplo, en cualquier atmósfera inflamable, cerca de combustible o en la que un arco o una chispa puedan dar lugar a una explosión o incendio."'
+      },
+      {
+        q: '¿Qué elemento de seguridad se debe utilizar para operar el detector de fallas de revestimiento en posiciones elevadas o inestables?',
+        options: ['Un casco reforzado únicamente', 'Un arnés de seguridad adecuado', 'Guantes de nitrilo', 'Botas dieléctricas', 'No se requiere ningún elemento adicional'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "No utilizar el instrumento en posiciones precarias, inestables o elevadas desde las que pueda caer a no ser que utilice un arnés de seguridad adecuado."'
+      },
+      {
+        q: '¿Quién debe estar excluido de operar el detector de fallas de revestimiento por razones de seguridad personal?',
+        options: ['Una persona con marcapasos implantado', 'Una persona zurda', 'Una persona con más de 40 años', 'Una persona con experiencia en soldadura', 'Una persona con casco de seguridad'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "No utilice este instrumento si tiene implantado un marcapasos."'
+      }
+    ]
+  },
+  {
+    id: 'duc011',
+    name: 'OPS-PO-DUC N° 011 - Pretapada - Tapada',
+    color: '#16a085',
+    questions: [
+      {
+        q: '¿Cuál es el objetivo del procedimiento de Pretapada - Tapada?',
+        options: ['Definir la metodología y requisitos para la ejecución de tareas de pretapada y tapada, asegurando que se desarrollen de forma segura', 'Establecer el precio de los materiales de relleno', 'Capacitar a los choferes en manejo defensivo', 'Regular el uso de amoladoras', 'Definir el cronograma de entrega del proyecto'],
+        correct: 0,
+        explanation: 'El procedimiento establece: "Definir la metodología y los requisitos necesarios para la ejecución de tareas de pretapada y tapada... asegurando que todas las actividades se desarrollen de forma segura."'
+      },
+      {
+        q: '¿Qué condición debe cumplirse antes de que el maquinista comience a trabajar según el procedimiento de Pretapada - Tapada?',
+        options: ['Debe contar con un señalero designado', 'Debe tener más de 10 años de antigüedad', 'Debe estar acompañado por el gerente de proyecto', 'Debe trabajar sin supervisión alguna', 'Debe completar primero el check list mensual'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Maquinista no podrá comenzar con los trabajos hasta contar con un señalero designado."'
+      },
+      {
+        q: '¿A qué distancia mínima del equipo debe posicionarse el señalero, dentro de la visual del operador, durante las tareas de relleno?',
+        options: ['1 metro', '2 metros', '3 metros', '5 metros', 'No se especifica distancia'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "El señalero deberá posicionarse siempre dentro de la visual del operador tomando el resguardo de no acercarse a menos de 2mts del equipo."'
+      },
+      {
+        q: '¿Qué velocidad máxima de circulación en picada se debe respetar en la pista de ductos según las condiciones de SSA?',
+        options: ['10 Km/h', '20 Km/h', '30 Km/h', '40 Km/h', '60 Km/h'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Se deberán respetar las velocidades máximas para circular en la pista de ductos (velocidad de circulación en picada 20Km/h), sectores a paso de hombre."'
+      },
+      {
+        q: '¿Con qué debe contar todo el personal en el lugar de trabajo según las condiciones de SSA de este procedimiento?',
+        options: ['Solo casco de seguridad', 'Todos los elementos de protección personal dentro del área de trabajo', 'Únicamente calzado de seguridad', 'Solo protección auditiva', 'No se exige EPP en esta tarea'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "El personal deberá usar durante todas las actividades, dentro del área de trabajo, todos los elementos de protección personal."'
+      },
+      {
+        q: '¿Qué se debe realizar antes del inicio de la actividad, destacando los riesgos más significativos de las tareas?',
+        options: ['Una charla de 5 minutos, revisando y revalidando el ATS específico', 'Una reunión mensual de resultados', 'Un examen médico a todo el personal', 'Una capacitación de un día completo', 'Nada en particular, se procede directamente'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Se realizará una charla de 5 minutos, donde se deberá resaltar los riesgos más significativos de las tareas a realizar. Se procederá a revisar y revalidar el ATS específico."'
+      },
+      {
+        q: '¿Qué debe conocer y tener a su alcance todo el personal involucrado en la tarea de pretapada y tapada?',
+        options: ['El organigrama completo de la empresa', 'El Rol de Llamadas, contando con los roles de contingencia en el lugar', 'El presupuesto del proyecto', 'El manual del fabricante de la retroexcavadora únicamente', 'Nada en particular'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Todo el personal deberá conocer y tener a su alcance el Rol de Llamadas. Se debe contar en el lugar con los roles de contingencia."'
+      },
+      {
+        q: '¿Con qué debe contar el frente de trabajo durante las tareas de pretapada y tapada, según las condiciones de SSA?',
+        options: ['Con un extintor', 'Con un generador eléctrico de respaldo', 'Con una grúa adicional', 'Con un comedor móvil', 'No se menciona ningún elemento adicional'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Se contará con extintor en el frente de trabajo."'
+      }
+    ]
+  },
+  {
+    id: 'duc012',
+    name: 'OPS-PO-DUC N° 012 - Cruce de camino primario, secundario y/o alternativo',
+    color: '#d35400',
+    questions: [
+      {
+        q: 'En el procedimiento de Cruce de Camino, ¿qué indica la señal de advertencia de "PELIGRO"?',
+        options: ['Una situación de peligro inminente que, de no evitarse, resultará en lesiones graves o la muerte', 'Una recomendación de uso de casco', 'Un aviso meramente informativo sobre el clima', 'Una situación menor sin riesgo real', 'Un recordatorio de horario de trabajo'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "PELIGRO: Indica una situación de peligro inminente, la cual, si no se evita, resultará en lesiones graves o en la muerte."'
+      },
+      {
+        q: '¿Qué indica la señal de "ADVERTENCIA" según el sistema de avisos de seguridad del procedimiento?',
+        options: ['Una situación de peligro potencial que, de no evitarse, podría resultar en lesiones graves o la muerte', 'Que la tarea ya ha finalizado', 'Que no existe ningún riesgo en el área', 'Que se debe aumentar la velocidad de circulación', 'Que el equipo está fuera de servicio'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "ADVERTENCIA: Indica una situación de peligro potencial, la cual, si no se evita, podría resultar en lesiones graves o en la muerte."'
+      },
+      {
+        q: '¿Qué velocidad máxima de circulación se señaliza en los cruces de camino, según el punto de señalización?',
+        options: ['10 Km/h', '20 Km/h', '30 Km/h', '40 Km/h', '50 Km/h'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Implementación de conos, cinta y estaca de delimitación, cartelería de desvío, velocidad máxima 20Km, hombres trabajando, etc."'
+      },
+      {
+        q: '¿A qué distancia de cada lado del ducto se debe señalizar para determinar el límite máximo de proximidad al caño en operación durante la excavación mecánica?',
+        options: ['1 metro', '2 metros', '3 metros', '4 metros', '5 metros'],
+        correct: 1,
+        explanation: 'El procedimiento (punto 5.5) indica que en situaciones similares de excavación con interferencias se señaliza "a 2 metros de cada lado del ducto con estacas y cintas, determinando así el límite máximo de proximidad al caño en operación para ejecutar la excavación con medios mecánicos" (criterio aplicado en los cruces).'
+      },
+      {
+        q: '¿Qué elemento de protección personal es obligatorio para todo el personal en el lugar de trabajo del cruce de camino?',
+        options: ['Únicamente botas de lluvia', 'El equipo completo de seguridad reglamentario: casco, anteojos, ropa ignífuga, calzado de seguridad y guantes', 'Solo un chaleco reflectivo', 'Solo protección auditiva', 'Ningún EPP es obligatorio en esta tarea'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "En el lugar el personal deberá usar durante todas las actividades, dentro del área de trabajo, el equipo completo de seguridad reglamentario: casco de seguridad, anteojos de seguridad, ropa de trabajo ignífuga, calzado de seguridad, guantes."'
+      },
+      {
+        q: '¿Qué debe hacer siempre el operador de la excavadora antes de realizar cualquier maniobra, según las consideraciones de SSA?',
+        options: ['Una inspección de 360° para chequear que no haya presencia de personas ni obstáculos', 'Encender la radio para escuchar música', 'Avisar únicamente al cliente', 'Detener el motor por 5 minutos', 'Nada en particular'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "El operador debe realizar una inspección 360° para chequear que no hay presencia de personas ni cualquier obstáculo antes de realizar cualquier maniobra."'
+      },
+      {
+        q: '¿Dónde debe ubicarse siempre el vigía para que el maquinista pueda observarlo?',
+        options: ['Detrás de la máquina, fuera de la vista del operador', 'En una posición donde el maquinista pueda observarlo', 'Dentro de la cabina del equipo', 'A más de 50 metros de distancia', 'No se especifica ninguna posición'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "El vigía siempre debe ubicarse en una posición donde el maquinista pueda observarlo."'
+      },
+      {
+        q: 'Durante la maniobra de bajada de cañería en el cruce de camino, ¿está permitido que un operario permanezca en la zanja?',
+        options: ['Sí, siempre que use casco', 'No, ningún operario podrá permanecer en la zanja mientras se ejecuta la maniobra de bajada', 'Sí, solo el supervisor puede permanecer', 'Sí, hasta un máximo de dos personas', 'Solo está permitido de noche'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Ningún operario podrá permanecer en la zanja mientras se ejecuta la maniobra de bajada."'
+      },
+      {
+        q: '¿Quién puede permanecer en el lugar de trabajo durante la ejecución del cruce de camino, según las consideraciones de SSA?',
+        options: ['Cualquier persona que transite por la zona', 'Solo el personal destinado y autorizado para realizar dicha tarea', 'Solo los visitantes del cliente', 'Todo el personal de la obra sin excepción', 'Solo el personal con más antigüedad'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "En el lugar de trabajo sólo debe permanecer el personal destinado y autorizado para realizar dicha tarea."'
+      },
+      {
+        q: 'Durante el volcado de arena para la tapada final en el cruce de camino, ¿qué rol es indispensable que acompañe al operador?',
+        options: ['Un señalero vigía que identifique al operador la distancia de la máquina a la zanja', 'Un médico de guardia', 'Un representante del cliente únicamente', 'Un segundo camión de apoyo', 'No se requiere ningún acompañante'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "siempre se deberá contar con señalero vigía que identificará al operador la distancia de la máquina a la zanja."'
+      },
+      {
+        q: 'Ante una emergencia durante el cruce de camino, ¿quién debe brindar la asistencia primaria al herido?',
+        options: ['Cualquier operario disponible, sin importar su formación', 'Personal especializado, proporcionando ayuda solo si fuere necesario', 'Únicamente el chofer del camión', 'El cliente exclusivamente', 'Nadie, se espera a los servicios de emergencia externos'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Se realizará asistencia primaria al herido (quien brinde primeros auxilios al accidentado será personal especializado, proporcionar ayuda solo si fuere necesario)."'
+      },
+      {
+        q: 'Ante una emergencia durante el cruce de camino, ¿qué deben hacer todos los operarios una vez evacuada el área?',
+        options: ['Dirigirse al Punto de Reunión', 'Continuar trabajando en otro sector', 'Retirarse a sus domicilios directamente', 'Esperar nuevas instrucciones dentro de la zanja', 'Ir a buscar las herramientas abandonadas'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Todo el personal se dirigirá al Punto de Reunión."'
+      }
+    ]
+  },
+  {
+    id: 'duc013',
+    name: 'OPS-PO-DUC N° 013 - Cruce con interferencias existentes',
+    color: '#2980b9',
+    questions: [
+      {
+        q: 'Al descubrir una cañería existente en un cruce con interferencias, ¿qué grados de la cañería deben quedar expuestos durante la excavación manual?',
+        options: ['90°', '180°', '270°', '360°', 'No es necesario exponerla completamente'],
+        correct: 3,
+        explanation: 'El procedimiento indica: "se continua con la excavación manual hasta descubrir la totalidad del caño existente en el ancho de la excavación a realizar, debiendo quedar expuesto los 360° grados."'
+      },
+      {
+        q: '¿A qué distancia de cada lado del ducto existente se señaliza para determinar el límite máximo de proximidad al ejecutar la excavación con medios mecánicos?',
+        options: ['1 metro', '2 metros', '3 metros', '4 metros', '5 metros'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Se señalizará a 2 metros de cada lado del ducto con estacas y cintas, determinando así el límite máximo de proximidad al caño en operación para ejecutar la excavación con medios mecánicos."'
+      },
+      {
+        q: '¿De qué materiales deben ser las protecciones mecánicas que se colocan sobre las interferencias descubiertas, para evitar dañar el revestimiento?',
+        options: ['Tablas lisas sin clavos ni insertos metálicos', 'Chapas metálicas con bordes filosos', 'Hormigón armado sin recubrimiento', 'Cadenas de acero expuesto', 'Ninguna protección es necesaria'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Las protecciones mecánicas serán con tablas lisas sin clavos o insertos metálicos que puedan dañar el revestimiento, en toda la longitud descubierta."'
+      },
+      {
+        q: '¿Qué ancho mínimo lateral y por debajo se debe ampliar en la segunda etapa de excavación manual respecto a la instalación existente?',
+        options: ['Un radio mínimo de 1 metro', 'Un radio mínimo de 2 metros', 'Un radio mínimo de 3 metros', 'Un radio mínimo de 4 metros', 'No se especifica un radio mínimo'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Se continuará en una segunda etapa con la excavación manual para poder ampliar en un radio mínimo de 2 metros a la instalación hacia los laterales y por debajo."'
+      },
+      {
+        q: '¿Qué luz libre mínima debe mantenerse entre el TOP del ducto a instalar y el BOP de la interferencia existente?',
+        options: ['0,5 metros', '1 metro', '1,5 metros', '2 metros', 'No se especifica ninguna distancia'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "La cañería se instalará por debajo de la interferencia existente, manteniendo una luz libre entre el TOP del ducto a instalar y el BOP de la interferencia existente de al menos de 1 m."'
+      },
+      {
+        q: '¿A qué franja de seguridad del oleoducto no se puede realizar ningún trabajo sin presencia de personal o autorización de inspección?',
+        options: ['1 metro a ambos lados', '2 metros a ambos lados', '3 metros a ambos lados', '5 metros a ambos lados', 'No se especifica ninguna franja'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "No se podrá realizar ningún trabajo dentro de la franja de seguridad del oleoducto, 2,00 metros a ambos lados del mismo, sin presencia de personal o autorización de inspección."'
+      },
+      {
+        q: '¿Qué se debe evaluar antes de ejecutar la tarea de empalme en los pozos cabeza, considerando el entorno de trabajo?',
+        options: ['La condición de los pozos cabeza teniendo en cuenta consideraciones de espacio confinado', 'El color del mameluco de los operarios', 'El precio del material de soldadura', 'La marca del equipo de soldadura', 'No se requiere ninguna evaluación adicional'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Previo a la ejecución de la tarea de empalme, se deberá evaluar la condición de los pozos cabezas teniendo en cuenta las consideraciones de trabajos dentro de un espacio confinado."'
+      },
+      {
+        q: 'Durante la maniobra de bajada de cañería en el cruce con interferencias, ¿con qué tipo de comunicación coordinan supervisor y maquinistas?',
+        options: ['Con radio tipo Handy, indicando movimientos en forma lenta', 'Únicamente con señas manuales sin radio', 'Con bocinas del vehículo', 'Con mensajes de texto', 'No se requiere comunicación formal'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "la coordinación de las tareas entre el supervisor y maquinistas será con radio tipo Handy, que indicará los movimientos coordinadamente entre los dos equipos, los mismos se efectuarán en forma lenta."'
+      },
+      {
+        q: '¿Qué elemento de protección personal es obligatorio para todo el personal en el cruce con interferencias existentes?',
+        options: ['El equipo completo de seguridad reglamentario: casco, anteojos, ropa ignífuga, calzado de seguridad y guantes', 'Solo un chaleco reflectivo', 'Únicamente botas de lluvia', 'Solo protección auditiva', 'Ningún EPP es obligatorio'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "En el lugar el personal deberá usar durante todas las actividades, dentro del área de trabajo, el equipo completo de seguridad reglamentario: casco de seguridad, anteojos de seguridad, ropa de trabajo ignífuga, calzado de seguridad, guantes."'
+      },
+      {
+        q: '¿Qué debe hacer siempre el operador de la excavadora antes de realizar cualquier maniobra en el cruce con interferencias?',
+        options: ['Una inspección 360° para chequear que no haya presencia de personas ni obstáculos', 'Avisar únicamente al cliente por escrito', 'Encender las luces del equipo durante el día', 'Detener el motor por 10 minutos', 'Nada en particular'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "El operador debe realizar una inspección 360° para chequear que no haya presencia de personas ni cualquier obstáculo antes de realizar cualquier maniobra."'
+      },
+      {
+        q: '¿Qué documentación de seguridad se debe tener en el sitio, además del permiso de trabajo y el ATS, cuando se trabaja cerca de espacios confinados?',
+        options: ['Anexos de Ingreso a Espacio Confinado, Anexo de Medición de Gases y Procedimiento de rescate en Espacios Confinados', 'Únicamente el manual del fabricante del equipo', 'Solo la factura de compra de los materiales', 'El currículum vitae del supervisor', 'Nada adicional es requerido'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Se debe contar en el sitio con toda la documentación de seguridad (permiso de trabajo, ATS, Check List, certificaciones/habilitaciones del personal y equipos, Anexos de Ingreso a Espacio Confinado, Anexo de Medición de Gases... Procedimiento de rescate en Espacios Confinados)."'
+      },
+      {
+        q: 'Ante una situación de emergencia durante el cruce con interferencias existentes, ¿qué se activa en forma inmediata?',
+        options: ['El Rol de Emergencia', 'Solo el plan de mantenimiento', 'El cronograma de obra', 'El manual de calidad', 'Nada, se continúa con la tarea'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Se activará en forma inmediata el Rol de Emergencia."'
+      }
+    ]
+  },
+  {
+    id: 'duc014',
+    name: 'OPS-PO-DUC N° 014 - Sobremonta',
+    color: '#c0392b',
+    questions: [
+      {
+        q: '¿Cuál es el objetivo del procedimiento de Sobremonta?',
+        options: ['Establecer la metodología y requisitos para ejecutar la Sobremonta en cañerías de hidrocarburos de forma segura', 'Definir el precio de las losetas de hormigón', 'Capacitar únicamente a los choferes', 'Regular el uso de amoladoras', 'Establecer el cronograma de entrega del proyecto'],
+        correct: 0,
+        explanation: 'El procedimiento establece: "Establecer la metodología y los requisitos para la ejecución de tareas de Sobremonta en cañerías destinadas al transporte de hidrocarburos... asegurando que todas las actividades se realicen de manera segura."'
+      },
+      {
+        q: '¿Qué roles se encargan de advertir a los conductores que circulan cerca del sector de trabajo en la sobremonta?',
+        options: ['Los banderilleros, colocados a cada lado de los extremos del camino', 'El gerente de proyecto únicamente', 'El personal de calidad', 'El cliente', 'No se requiere ninguna advertencia'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "colocando conos y dos banderilleros uno a cada lado de los extremos del camino donde se efectuará la tarea. Los mismos serán los encargados de advertir a los conductores antes de circular por el sector lindante a los de trabajos."'
+      },
+      {
+        q: '¿Qué coronamiento mínimo de material se debe alcanzar sobre las losetas, por sobre el nivel del terreno natural?',
+        options: ['0,3 metros', '0,5 metros', '0,8 metros', '1 metro', '1,5 metros'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "se continuará aportando material sobre las mismas, hasta alcanzar un coronamiento de 0.5 mts por sobre el nivel de terreno natural."'
+      },
+      {
+        q: '¿Qué debe verificar el Operador de la Hidrogrúa antes de confeccionar el plan de izaje para la sobremonta?',
+        options: ['El peso de la carga a movilizar, sumando el peso de los elementos auxiliares (fajas, grilletes, etc.)', 'El color del camión', 'La marca de la hidrogrúa únicamente', 'El horario de la próxima comida', 'No se requiere ninguna verificación previa'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "El Operador de la Hidrogrúa deberá verificar el peso de la carga a movilizar para confeccionar el plan de izaje correspondiente, Al peso de la carga se le suma el peso de los elementos auxiliares (fajas, grilletes, etc.)."'
+      },
+      {
+        q: '¿Qué elementos de protección personal debe utilizar todo el personal durante la tarea de sobremonta, según las condiciones de SSA?',
+        options: ['Casco, gafas, mameluco, guantes y botas', 'Únicamente protección auditiva', 'Solo guantes de nitrilo', 'Ningún EPP es obligatorio en esta tarea', 'Solo calzado de seguridad'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Todo el personal debe tener y utilizar sus elementos de protección personal (casco, gafas, mameluco, guantes y botas)."'
+      },
+      {
+        q: '¿Con qué debe contar el sector de trabajo durante la sobremonta, según las condiciones de SSA?',
+        options: ['Un botiquín de primeros auxilios', 'Una ambulancia permanente', 'Un generador eléctrico de respaldo', 'Un comedor móvil', 'No se menciona ningún elemento adicional'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Se contará con un botiquín de primeros auxilios en el sector de trabajo."'
+      },
+      {
+        q: '¿Qué debe realizarse si se trata de cañería con fluido durante la tarea de sobremonta?',
+        options: ['Contar con un Kit de control de derrames en el sitio', 'Vaciar completamente la cañería antes de iniciar', 'Suspender la tarea de forma indefinida', 'Nada en particular, no se requiere ninguna medida adicional', 'Notificar únicamente al final de la jornada'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Si se trata de cañería con fluido se deberá contar con un Kit de control de derrames en el sitio."'
+      },
+      {
+        q: '¿Qué documentación debe estar aprobada por la inspección del Cliente previo al inicio de las tareas de sobremonta?',
+        options: ['Permiso de Trabajo, ARO y ATS', 'Únicamente el manual del fabricante del equipo', 'Solo la factura de compra de materiales', 'El organigrama de la empresa', 'No se requiere documentación previa'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Se deberá contar con Permiso de Trabajo, ARO y ATS aprobado por la inspección del Cliente, previo al inicio de las tareas."'
+      }
+    ]
+  },
+  {
+    id: 'duc015',
+    name: 'OPS-PO-DUC N° 015 - Cruce con líneas eléctricas aéreas',
+    color: '#f39c12',
+    questions: [
+      {
+        q: '¿Qué se debe solicitar cuando sea posible, en presencia de líneas eléctricas, para mayor seguridad durante el cruce?',
+        options: ['El corte del servicio eléctrico mientras dure el tiempo que requieran los trabajos', 'Un aumento de la tensión de la línea', 'La instalación de un nuevo poste', 'El cambio de horario de trabajo únicamente', 'Nada en particular'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Para mayor seguridad (en el caso de ser necesario) se solicitará el corte del servicio eléctrico mientras dure el tiempo que requieran los trabajos."'
+      },
+      {
+        q: 'Para líneas eléctricas de hasta 50 KV, ¿cuál es la distancia mínima entre estas y cualquier parte del equipo o la carga en el cruce de líneas aéreas?',
+        options: ['2 metros', '3 metros', '4 metros', '5 metros', '6 metros'],
+        correct: 2,
+        explanation: 'El procedimiento indica: "Para líneas de hasta 50 KV, la distancia entre éstas y cualquier parte del equipo o la carga no deberá ser menor de 4 metros."'
+      },
+      {
+        q: '¿Cómo se debe considerar siempre una línea eléctrica hasta que se verifique lo contrario, según la nota importante del procedimiento?',
+        options: ['Como desenergizada por defecto', 'Como energizada', 'Como fuera de servicio permanentemente', 'Como propiedad del contratista', 'Como de baja prioridad'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "NOTA IMPORTANTE: Toda línea eléctrica se considera como energizada hasta tanto se verifique lo contrario."'
+      },
+      {
+        q: 'Si el equipo de izaje toca accidentalmente una línea eléctrica energizada y el operador no puede separar el equipo, ¿qué debe hacer?',
+        options: ['Bajar de la cabina de inmediato', 'Permanecer en la cabina hasta tanto se logre desenergizar la línea en contacto', 'Tocar el chasis para verificar si hay corriente', 'Hacer sonar la bocina y esperar en el suelo', 'Cortar el contacto con una herramienta metálica'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "En caso de que esto no sea posible, el operador debe permanecer en la cabina hasta tanto se logre desenergizar la línea en contacto."'
+      },
+      {
+        q: '¿Qué queda terminantemente prohibido respecto a la máquina excavadora en cercanías de líneas eléctricas aéreas?',
+        options: ['Realizar excavaciones en cercanías o cruzar por debajo de las líneas sin limitadores de altura o acercamiento', 'Usar casco de seguridad', 'Detener la actividad ante una anomalía', 'Usar chaleco reflectivo', 'Contar con un vigía'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Queda terminantemente prohibido que la máquina realice excavaciones en cercanías o que cruce por debajo de las líneas eléctricas sin los limitadores de altura o de acercamiento."'
+      },
+      {
+        q: '¿Qué identificación debe tener el vigía asignado a la evaluación del entorno durante la excavación cerca de líneas aéreas?',
+        options: ['Un chaleco reflectivo', 'Un casco de color distinto', 'Un brazalete numerado', 'No requiere identificación especial', 'Un megáfono'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "será necesaria la asistencia de un vigía, identificado con chaleco reflectivo, evaluando la posición correcta del mismo para evitar incidentes durante el carreteo."'
+      },
+      {
+        q: '¿Qué debe hacer el maquinista si encuentra un limitador de altura caído cerca de una línea eléctrica aérea?',
+        options: ['Continuar la tarea con más cuidado', 'Parar la actividad hasta que se restituyan las barreras de trabajo seguro', 'Retirar el limitador y seguir trabajando', 'Avisar solo al final de la jornada', 'Ignorarlo si no afecta la excavación'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Si encuentra un limitador caído, la obligación es parar la actividad hasta que se restituyan las barreras de trabajo seguro."'
+      },
+      {
+        q: '¿Está permitido que la máquina trabaje bajo la interferencia aérea o en proximidades invadiendo las distancias seguras?',
+        options: ['Sí, siempre que sea por poco tiempo', 'No, nunca se debe trabajar con la máquina bajo la interferencia aérea invadiendo distancias seguras en todas las direcciones', 'Sí, si el operador tiene mucha experiencia', 'Sí, únicamente de noche', 'Sí, si hay autorización verbal'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "nunca trabajar con la máquina bajo la interferencia aérea o en proximidades invadiendo las distancias seguras en todas las direcciones."'
+      },
+      {
+        q: '¿Qué elemento de protección personal adicional se menciona específicamente para la tarea de soldadura en este cruce?',
+        options: ['EPP correspondiente a la tarea de soldadura', 'Solo calzado deportivo', 'Ningún EPP adicional', 'Solo un sombrero', 'Guantes de cocina'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "casco de seguridad, anteojos de seguridad, ropa de trabajo, calzado de seguridad, guantes de seguridad, EPP correspondiente a la tarea de soldadura."'
+      },
+      {
+        q: '¿Con qué debe contar el lugar de trabajo durante el desarrollo de la actividad de cruce con líneas eléctricas aéreas, según las condiciones generales de seguridad?',
+        options: ['Con la presencia de una ambulancia', 'Con un comedor móvil', 'Con un generador eléctrico adicional', 'Con una segunda grúa de respaldo obligatoria', 'No se menciona ningún recurso médico'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Se contará con la presencia de ambulancia durante el desarrollo de la actividad."'
+      },
+      {
+        q: '¿Qué tipo de cartelería se debe colocar en correspondencia a las interferencias eléctricas aéreas?',
+        options: ['Cartelería de RIESGO ELÉCTRICO', 'Cartelería de velocidad máxima únicamente', 'Cartelería de no fumar', 'No se requiere cartelería especial', 'Cartelería de reciclaje'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Cartelería de RIESGO ELECTRICO en correspondencia a las interferencias eléctricas aéreas."'
+      },
+      {
+        q: '¿A qué velocidad debe circular el personal en la zona de trabajo del cruce con líneas eléctricas aéreas?',
+        options: ['A paso de hombre', 'A 20 km/h', 'A 40 km/h', 'A la velocidad máxima permitida en ruta', 'No se especifica ninguna velocidad'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Se verificará visualmente que el camino por el que circularán los Equipos afectados se encuentre libres de obstáculos en su recorrido. En la zona de trabajo se circulará a paso de hombre."'
+      }
+    ]
+  },
+  {
+    id: 'gen056',
+    name: 'OPS-PO-GEN N° 056 - Carga, descarga y transporte de contenedores',
+    color: '#27ae60',
+    questions: [
+      {
+        q: '¿Qué norma deben cumplir los elementos de sujeción para el enganche de contenedores en los vehículos?',
+        options: ['Norma IRAM 10.022/88', 'Norma IRAM 3923', 'Norma IRAM 3626', 'Norma ISO 14001', 'No se especifica ninguna norma'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Los vehículos deben llevar los elementos de sujeción para enganche de los contenedores que cumplan la norma IRAM 10.022/88."'
+      },
+      {
+        q: '¿Qué elementos de seguridad obligatorios debe tener el vehículo portacontenedor antes de iniciar cualquier tarea?',
+        options: ['Cinturón de seguridad, matafuegos, balizas portátiles, placas patentes, luces en buen estado', 'Solo el cinturón de seguridad', 'Únicamente las balizas portátiles', 'Ningún elemento adicional al tanque de combustible lleno', 'Solo el matafuegos'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Elementos de seguridad obligatorios: cinturón de seguridad, matafuegos, balizas portátiles, placas patentes en condiciones, luces y demás elementos en buen estado de funcionamiento."'
+      },
+      {
+        q: '¿Está permitido utilizar neumáticos reconstruidos en los ejes delanteros de los camiones portacontenedores?',
+        options: ['Sí, siempre que estén en buen estado', 'No, se prohíbe la utilización de neumáticos reconstruidos en los ejes delanteros', 'Sí, solo para distancias cortas', 'Sí, si lo autoriza el chofer', 'Sí, únicamente en caminos secundarios'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Se prohíbe la utilización de neumáticos reconstruidos en los ejes delanteros de camiones."'
+      },
+      {
+        q: '¿Qué capacitación específica debe tener el chofer del vehículo portacontenedor, además de las habilitaciones correspondientes?',
+        options: ['Curso de manejo defensivo teórico-práctico', 'Curso de buceo', 'Curso de primeros auxilios avanzados únicamente', 'Curso de idiomas', 'No se requiere ninguna capacitación adicional'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "El chofer debe estar habilitado para manejar este tipo de vehículos, con sus correspondientes habilitaciones y curso de manejo defensivo teórico-práctico."'
+      },
+      {
+        q: '¿Qué EPP básicos debe contar el chofer de vehículos portacontenedores?',
+        options: ['Mameluco, guantes, botín de seguridad, lentes', 'Solo un sombrero', 'Únicamente guantes de cocina', 'Ningún EPP es necesario para conducir', 'Solo calzado deportivo'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "El chofer deberá contar con los EPP básicos (mameluco, guantes, botín de seguridad, lentes)."'
+      },
+      {
+        q: 'Durante la carga del contenedor, ¿qué debe hacer el chofer antes de comenzar la tarea, respecto a la zona de trabajo?',
+        options: ['Señalizarla con conos, considerando distancias adecuadas para maniobras seguras', 'Dejarla sin señalizar si no hay tránsito', 'Avisar únicamente por radio sin usar conos', 'Delegar la señalización al cliente', 'No requiere señalización alguna'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Antes de comenzar con la tarea de carga, el chofer deberá señalizar la zona de trabajo mediante el uso de conos, considerando distancias adecuadas que permitan realizar maniobras seguras."'
+      },
+      {
+        q: 'Durante el izaje de un contenedor, ¿qué es fundamental mantener respecto a la línea de fuego?',
+        options: ['Mantenerse fuera de la línea de fuego', 'Pararse directamente debajo de la carga para supervisar', 'Colocarse entre el contenedor y el camión', 'No es relevante la posición del personal', 'Permanecer dentro de la cabina del camión únicamente'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "aquí es fundamental mantenerse fuera de la línea de fuego."'
+      },
+      {
+        q: 'Para residuos semisólidos, ¿hasta qué porcentaje de la capacidad del contenedor se debe evitar el llenado, para prevenir derrames?',
+        options: ['50%', '60%', '70%', '80%', '90%'],
+        correct: 2,
+        explanation: 'El procedimiento indica: "se deberá evitar el llenado del contenedor por encima del setenta por ciento (70 %) de su capacidad, con el objetivo de prevenir derrames durante el transporte."'
+      },
+      {
+        q: '¿Está permitido el transporte de contenedores suspendidos mediante el sistema de cadenas?',
+        options: ['Sí, siempre que el viaje sea corto', 'Queda terminantemente prohibido el transporte de contenedores suspendidos', 'Sí, si el chofer tiene experiencia', 'Sí, solo en rutas sin tránsito', 'Sí, si se usa doble cadena'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Queda terminantemente prohibido el transporte de contenedores suspendidos, así como también el transporte de cualquier carga que no se adapte al sistema de cadenas del equipo portacontenedor."'
+      },
+      {
+        q: 'Al apilar contenedores con residuos no completos, ¿cuántos contenedores como máximo se permite apilar?',
+        options: ['1', '2', '3', '4', 'No hay límite de apilamiento'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "se permitirá apilar un máximo de 2 (dos) contenedores, siempre y cuando cada contenedor montado sobre otro no supere la mitad (1/2) de la altura del contenedor inferior."'
+      },
+      {
+        q: '¿A qué distancia mínima de seguridad debe posicionarse el vigía, señalero o ayudante respecto de los laterales de la unidad?',
+        options: ['1 metro', '2 metros', '3 metros', '5 metros', 'No se especifica distancia'],
+        correct: 2,
+        explanation: 'El procedimiento indica: "En aquellas maniobras que se haga uso de vigía señalero o ayudante, éste deberá posicionarse a una distancia mínima de seguridad de 3 m de los laterales de la unidad."'
+      },
+      {
+        q: '¿Está permitido que el personal circule por detrás del camión, entre este y el contenedor?',
+        options: ['Sí, siempre que avise previamente', 'Está terminantemente prohibido circular por detrás, entre el camión y el contenedor', 'Sí, solo el chofer puede hacerlo', 'Sí, en caso de emergencia', 'Sí, si lo autoriza el supervisor verbalmente'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Está terminantemente prohibido circular por detrás de los mismos, entre el camión y el contenedor."'
+      },
+      {
+        q: '¿Qué elemento de protección personal se incluye en el kit antiderrame mínimo que debe portar la unidad?',
+        options: ['Gafas de seguridad, guantes resistentes a químicos, mascarilla o respirador, botas de hule y overol tipo Tyvek', 'Solo un casco adicional', 'Únicamente un chaleco reflectivo', 'Solo protección auditiva', 'No se requiere ningún EPP en el kit antiderrame'],
+        correct: 0,
+        explanation: 'El procedimiento indica que el kit antiderrame debe contener como mínimo: "Equipo de Protección Personal (EPP): Gafas de seguridad ajustadas, guantes de nitrilo, neopreno o butilo (resistentes a productos químicos), mascarilla o respirador, botas de hule y overol Tyvek o similar."'
+      },
+      {
+        q: '¿Está permitido mover la unidad portacontenedor con cargas suspendidas?',
+        options: ['Sí, a baja velocidad', 'Queda prohibido mover la unidad con cargas suspendidas', 'Sí, en distancias cortas dentro de la obra', 'Sí, si el contenedor está vacío', 'Sí, siempre que haya un vigía presente'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Queda prohibido mover la unidad con cargas suspendidas."'
+      }
+    ]
+  },
+  {
+    id: 'gen001',
+    name: 'OPS-PO-GEN N° 001 - Actividades de Técnicos en Seguridad',
+    color: '#7f8c8d',
+    questions: [
+      {
+        q: '¿Qué debe realizar el Técnico en Seguridad con todo el personal al comienzo de la jornada laboral?',
+        options: ['Una charla de seguridad referente a las tareas a desarrollarse durante el día, repasando los principales riesgos y controles operativos', 'Una evaluación de desempeño anual', 'Un examen médico completo', 'Una capacitación de un día completo sobre legislación', 'Nada en particular, se procede directamente a trabajar'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Al comienzo de la jornada laboral los técnicos deberán impartir una charla de seguridad referente a las tareas a desarrollarse durante el día, revisando los principales riesgos/aspectos ambientales y controles operativos asociados a las tareas."'
+      },
+      {
+        q: '¿Dentro de qué plazo debe cargarse en la plataforma de gestión interna un informe de incidentes/accidentes?',
+        options: ['Las primeras 12 horas de ocurrido el evento', 'Las primeras 48 horas', 'Una semana', 'Un mes', 'No se especifica ningún plazo'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Informes de Incidentes/Accidentes: durante las primeras 12 hs de ocurrido el evento debe ser cargado en plataforma de gestión interna OPS APP."'
+      },
+      {
+        q: '¿Con qué frecuencia mínima debe el Técnico en Seguridad realizar los controles operativos (check list) a equipos, herramientas y vehículos de su obra?',
+        options: ['Una vez por semana', 'Una vez por mes como mínimo', 'Una vez por trimestre', 'Una vez al año', 'Solo al inicio del proyecto'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "El técnico en Seguridad realizará los controles operativos a los equipos, herramientas y vehículos afectados a su obra como mínimo una vez por mes, según la lista de Check list adjunta a este procedimiento."'
+      },
+      {
+        q: '¿Qué elementos de protección colectiva deben listar los Técnicos en Seguridad antes del inicio de las obras?',
+        options: ['Conos de seguridad, cadenas, cinta de peligro, cartelería de seguridad, botiquines, extintores', 'Únicamente sillas de oficina', 'Solo vehículos de transporte', 'Solo combustible', 'Nada en particular'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Previo al inicio de las obras los Técnicos en Seguridad deberán listar todos los EPP que requerirán en la obra, elementos de protección colectiva (conos de seguridad; cadenas, cinta de peligro) así como cartelería de seguridad; cantidad de botiquines; elementos de primeros auxilios; extintores."'
+      },
+      {
+        q: '¿Con qué frecuencia debe monitorearse el seguimiento y medición del desempeño en conducción (tacógrafos), incluyendo a subcontratistas?',
+        options: ['Diariamente', 'Al menos una vez por semana', 'Una vez por mes', 'Una vez por trimestre', 'Solo al finalizar el proyecto'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Registro de tacógrafos/seguimiento y medición: El seguimiento y medición del desempeño en conducción deberá ser monitoreado al menos una vez por semana incluyendo a los subcontratistas."'
+      },
+      {
+        q: '¿Cuál es la responsabilidad del Técnico de Seguridad respecto a las Tarjetas de Observación MAPS?',
+        options: ['Cargarlas en plataforma de gestión interna con frecuencia semanal y dar soporte al personal operativo en su confección', 'Ignorarlas si no se completan', 'Delegarlas completamente al cliente', 'Cargarlas solo una vez al año', 'No tiene responsabilidad sobre ellas'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Tarjetas de Observación MAPS: Es responsabilidad del técnico SSA cargar las tarjetas de observación del personal operativo en plataforma de gestión interna OPS APP con frecuencia semanal. Asimismo, debe dar soporte al personal operativo en la confección de las mismas."'
+      },
+      {
+        q: '¿En qué plazo deben cargarse en la plataforma de gestión interna los informes de simulacros realizados?',
+        options: ['Dentro de las 48 horas después de haberse efectuado el ejercicio', 'Dentro de la semana siguiente', 'Dentro del mes siguiente', 'No existe un plazo definido', 'Inmediatamente, sin excepción'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Informe de simulacros: Los mismos deberán ser cargados en plataforma de gestión interna OPS APP. dentro de las 48 horas después de haberse efectuado el ejercicio."'
+      }
+    ]
+  },
+  {
+    id: 'gen004',
+    name: 'OPS-PO-GEN N° 004 - Elementos de Protección Personal',
+    color: '#e67e22',
+    questions: [
+      {
+        q: '¿Cuáles son los cuatro EPP básicos de uso obligatorio en todas las bases operativas, obradores y zonas de trabajo de OPS?',
+        options: ['Casco de seguridad, calzado de seguridad, gafas de seguridad y mameluco', 'Solo casco y guantes', 'Solo calzado y protección auditiva', 'Solo mameluco y botas', 'Casco, corbata, reloj y anteojos de sol'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "SE IDENTIFICARÁN COMO EPP BÁSICOS LOS SIGUIENTES: Casco de seguridad, Calzado de seguridad, Gafas de seguridad, Mameluco (mameluco de grafa/ mameluco ignifugo)."'
+      },
+      {
+        q: '¿En qué momento es obligatorio el uso del casco de seguridad, según el procedimiento de EPP?',
+        options: ['Solo cuando se trabaja en altura', 'En todo momento mientras se permanezca o transite por yacimientos, obras en construcción y bases operativas, independientemente de la tarea', 'Solo en horario nocturno', 'Solo si lo pide el supervisor', 'Nunca es obligatorio, es opcional'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "En todo momento, mientras se permanezca o transite por yacimientos, obras en construcción y Bases operativas independientemente de la tarea que se esté realizando."'
+      },
+      {
+        q: '¿Qué característica debe tener el calzado de seguridad utilizado en las áreas de trabajo de OPS?',
+        options: ['Debe cubrir el tobillo y contar con puntera de acero', 'Debe ser de cuero sin puntera', 'Debe ser liviano tipo zapatilla', 'No tiene requisitos específicos', 'Debe ser de tela'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "deben ser utilizados calzado de seguridad que cubran el tobillo, por tal motivo la empresa preverá botas de trabajo" en referencia al "Calzado de seguridad con puntera de acero."'
+      },
+      {
+        q: '¿Pueden intercambiarse el calzado de seguridad y los guantes de cuero vaqueta entre distintos usuarios?',
+        options: ['Sí, sin ningún problema', 'No, son de uso estrictamente personal', 'Sí, si se desinfectan antes', 'Solo entre familiares', 'Solo si son del mismo talle'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Estos elementos son de uso estrictamente personal, no pudiendo ser intercambiados entre distintos usuarios" (aplicable tanto al calzado de seguridad como a los guantes de cuero vaqueta)."'
+      },
+      {
+        q: '¿Cuándo es obligatorio el uso de anteojos de seguridad según el procedimiento?',
+        options: ['Solo en tareas administrativas de oficina', 'En tareas con riesgo de proyección de partículas, líquidos a presión o golpes en los ojos (amoladoras, taladros, cortes de cables, etc.)', 'Solo durante la noche', 'Nunca es obligatorio', 'Solo si hace mucho sol'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Para todas las tareas con riesgo de proyección de partículas, líquidos a presión o golpes en los ojos, por ejemplo, cuando se utilicen piedras de amolar, taladros, o herramientas eléctricas de uso manual."'
+      },
+      {
+        q: '¿En qué tipo de tareas se debe utilizar el mameluco ignífugo en lugar del mameluco de grafa?',
+        options: ['En sitios con peligro de explosión/incendio y en tareas de trabajos en caliente', 'En tareas administrativas de oficina', 'En tareas de limpieza general', 'En ninguna tarea en particular', 'Solo en días fríos'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Mameluco Ignifugo: Se utilizarán en sitios que posea peligros de explosión/incendios, así con en tareas de trabajos en calientes, ya que el material de este mameluco no es inflamable."'
+      },
+      {
+        q: '¿Qué se debe hacer si el mameluco ignífugo se rompe o se ensucia con algún producto inflamable?',
+        options: ['Solicitar el recambio de inmediato', 'Continuar usándolo hasta el final del turno', 'Lavarlo en casa y seguir usándolo', 'Nada, no es relevante', 'Usarlo solo en tareas administrativas'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "En caso de rotura y que ensucie con algún producto inflamable solicitar el recambio de inmediato."'
+      },
+      {
+        q: '¿Qué tipo de guantes se deben usar al manipular productos químicos que puedan dañar la piel, como hidrocarburos o soda cáustica?',
+        options: ['Guantes de PVC, acrilonitrilo o materiales similares', 'Guantes de cuero vaqueta', 'Guantes de lana', 'No se requiere ningún guante especial', 'Guantes de algodón simple'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "De PVC, acrilonitrilo o materiales similares: Siempre que se manipulen productos químicos que puedan dañar la piel, ya sean líquidos o sólidos (hidrocarburos, ácidos, soda cáustica, etc.)."'
+      },
+      {
+        q: '¿Qué tipo de guantes se deben usar en actividades de montaje con herramientas que producen vibraciones, como taladros?',
+        options: ['Guantes de alto impacto', 'Guantes de látex común', 'Guantes de tela', 'No se requiere ningún guante especial', 'Guantes de lana'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "De alto impacto: Ofrecen protección doble contra vibraciones / impactos repetitivos y riesgos de corte, se deberán utilizar en actividades de montaje, para operaciones con herramientas que producen vibraciones como taladros."'
+      },
+      {
+        q: '¿Qué se debe hacer con un arnés de seguridad que ha experimentado una caída o cuyo examen visual arroje dudas sobre su estado?',
+        options: ['Debe ser retirado de servicio en forma inmediata y entregado al departamento de seguridad laboral', 'Puede seguir utilizándose si parece estar bien', 'Se debe reparar con cinta adhesiva', 'Se presta a otro trabajador', 'Se guarda para usar en emergencias'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Todo arnés de seguridad que haya experimentado una caída o cuyo examen visual arroje dudas sobre su estado, debe ser retirado de servicio en forma inmediata y entregado al departamento de seguridad laboral."'
+      },
+      {
+        q: '¿Qué EPP es normalmente el único adecuado para los riesgos de espacios confinados no adecuadamente ventilados?',
+        options: ['El equipo de respiración autónomo/asistido', 'Solo una mascarilla de tela simple', 'Lentes de seguridad únicamente', 'Ningún equipo especial es necesario', 'Guantes de nitrilo'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Normalmente el único EPP adecuado para los tipos de riesgos de los espacios confinados es el equipo de respiración autónomo/asistido, que suministra al trabajador aire descontaminado desde una fuente independiente."'
+      },
+      {
+        q: '¿En qué nivel de ruido o tiempo de exposición es obligatorio el uso de protectores auditivos?',
+        options: ['Igual o mayor a 80 dB A', 'Igual o mayor a 40 dB A', 'Igual o mayor a 120 dB A', 'Solo si el trabajador lo solicita', 'Nunca es obligatorio'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Se utilizan en los puestos de trabajo o instalaciones donde el nivel sonoro o tiempo de exposición puede involucrar riesgo de daño al oído (igual o mayor a 80 db A)."'
+      },
+      {
+        q: '¿Qué tipo de calzado debe usarse para proteger a una persona que trabaja directamente con electricidad de alta tensión?',
+        options: ['Calzado aislante o dieléctrico', 'Calzado deportivo liviano', 'Botas de goma de lluvia comunes', 'Calzado con puntera de acero expuesta', 'Sandalias de seguridad'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Calzado aislante o dieléctrico: Calzado destinado a proteger a la persona que trabaja directamente con la electricidad, por lo que, deberán presentar una gran resistencia eléctrica."'
+      },
+      {
+        q: '¿Qué EPP de protección facial se debe usar al operar una amoladora, además de la protección ocular?',
+        options: ['Protector facial que cubra toda la cara, y protección auditiva a copa', 'Solo un sombrero de ala ancha', 'Un pasamontañas común', 'No se requiere protección facial adicional', 'Una bufanda'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "PROTECTOR FACIAL Y OCULAR: para protección de las proyecciones de partículas o de la rotura del disco de la amoladora. Debe cubrir toda la cara... PROTECCIÓN AUDITIVA: Es obligatoria la utilización de protector auditivo a copa."'
+      },
+      {
+        q: '¿Qué tipo de guantes se recomiendan para trabajos de operación con equipos de izaje, además del calzado con puntera de acero?',
+        options: ['Guantes de alto impacto', 'Guantes de cocina', 'Guantes de látex delgado', 'No se requiere ningún guante', 'Guantes de tela sin protección'],
+        correct: 0,
+        explanation: 'El procedimiento indica para operación con equipos de izajes: "Calzado de seguridad con puntera de acero. Guantes de alto impacto."'
+      },
+      {
+        q: '¿Cuándo debe ser reemplazado un elemento de protección personal, según el procedimiento?',
+        options: ['Cuando esté dañado o deteriorado y ya no brinde protección adecuada, o haya expirado su vida útil', 'Solo cuando cumple un año exacto de uso, sin importar su estado', 'Nunca se reemplaza, se repara siempre', 'Solo si lo solicita el cliente', 'Solo al cambiar de obra'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "El EPP será reemplazado en las siguientes circunstancias: Cuando haya expirado la fecha de garantía de su utilidad o vida efectiva... Cuando el EPP esté dañado o deteriorado y ya no brinde una protección adecuada."'
+      },
+      {
+        q: '¿Qué debe verificar el trabajador todos los días antes de colocarse el EPP que deja guardado en su casillero?',
+        options: ['La ausencia de animales ponzoñosos', 'El color del elemento', 'La fecha de fabricación únicamente', 'Nada en particular', 'El precio de reposición'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Si los EPP se dejan en los casilleros de obras/ base que el empleado tenga designado deberá guardarlo de manera correcta y ordenada y todos los días antes de colocárselo verificar la ausencia de animales ponzoñoso."'
+      },
+      {
+        q: '¿Qué debe hacer el empleado si aprecia un desperfecto, anomalía o daño en su EPP que implique un riesgo para su seguridad?',
+        options: ['Informar de forma inmediata a su superior directo', 'Seguir utilizándolo hasta terminar la tarea', 'Repararlo por su cuenta sin avisar', 'Ignorarlo si el daño es pequeño', 'Esperar al cambio de turno para avisar'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Informar de forma inmediata a su superior directo de cualquier desperfecto, anomalía o daño que se aprecie en el equipo de protección personal."'
+      },
+      {
+        q: '¿Qué EPP se indica específicamente para tareas de excavación según la profundidad, además del uso de barbijo ante partículas en suspensión?',
+        options: ['Arnés de seguridad, amarrado en un punto fijo', 'Guantes de cocina', 'Un casco sin barbijo', 'Ningún EPP adicional', 'Solo anteojos de sol'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Excavación: Dependiendo de la profundidad de la excavación se deberá utilizar arnés de seguridad, amarrado en un punto fijo; también el uso de barbijo en caso de partículas en suspensión."'
+      },
+      {
+        q: '¿Qué tipo de guantes se usan para proteger de posibles descargas eléctricas en tareas de alta tensión?',
+        options: ['Guantes dieléctricos, fabricados de látex o goma', 'Guantes de cuero común', 'Guantes de tela', 'Guantes de nitrilo', 'No se requiere ningún guante especial'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Guantes dieléctricos: Los guantes dieléctricos están diseñados para proteger al trabajador de posibles descargas eléctricas y se fabrican de látex o goma. Se usan en tareas relacionadas con la electricidad, sobre todo de alta tensión."'
+      },
+      {
+        q: '¿Según la Ley de Higiene y Seguridad en el Trabajo, quién es responsable de entregar los EPP y ropa de trabajo a los empleados?',
+        options: ['OPS SRL (el empleador)', 'El propio trabajador debe comprarlos', 'El sindicato', 'El cliente final de la obra', 'Nadie, es opcional'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Es responsabilidad de OPS SRL entregar los EPP y ropa de trabajo de acuerdo a la ley de Higiene y Seguridad en el Trabajo Nº 19.587/72 y Resol 299/2011."'
+      },
+      {
+        q: '¿Es obligatorio el uso de los elementos de protección personal provistos por la empresa?',
+        options: ['Sí, el uso de los mismos es obligatorio', 'No, es optativo para cada trabajador', 'Solo si el supervisor está presente', 'Solo en tareas de riesgo extremo', 'Solo para los contratistas, no para el personal propio'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Utilizar los EPP correspondientes según la actividad que realizan. El uso de los mismos es obligatorio."'
+      }
+    ]
+  },
+  {
+    id: 'gen005',
+    name: 'OPS-PO-GEN N° 005 - Aislamiento de Energía',
+    color: '#c0392b',
+    questions: [
+      {
+        q: '¿Cuál es el objetivo del procedimiento de Aislamiento de Energía?',
+        options: ['Prevenir lesiones causadas por la liberación inesperada de energía o el arranque de equipo durante intervenciones', 'Definir el cronograma de mantenimiento de vehículos', 'Establecer los precios de los candados de seguridad', 'Capacitar únicamente a los choferes', 'Regular el uso de amoladoras'],
+        correct: 0,
+        explanation: 'El procedimiento establece: "Establecer la metodología de aislamientos de energías para prevenir lesiones causadas por la liberación inesperada de energía o el arranque de equipo durante las actividades de intervención."'
+      },
+      {
+        q: '¿Qué es "Aislar" según las definiciones del procedimiento?',
+        options: ['La acción de separar, independizar o desconectar una sección a fin de interrumpir el intercambio de energía o material con la fuente de alimentación', 'La acción de limpiar un equipo luego de su uso', 'La acción de certificar un operador', 'La acción de pintar un equipo de un color distintivo', 'La acción de transportar un equipo a otra obra'],
+        correct: 0,
+        explanation: 'La definición indica: "AISLAR: Es la acción de separar, independizar o desconectar una sección (tubería, línea eléctica, etc.) a fin de interrumpir el intercambio de energía o material con la fuente de alimentación."'
+      },
+      {
+        q: '¿Quién debe verificar junto con el responsable de la instalación que se ha procedido al bloqueo y etiquetado antes de iniciar las actividades?',
+        options: ['El jefe de obra/jefe de base, conjuntamente con su equipo de colaboradores', 'Únicamente el cliente', 'El operario de menor antigüedad', 'Nadie, no se requiere esta verificación', 'Solo el departamento de calidad'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "NOTA IMPORTANTE: El jefe de obra / jefe de base, previo al inicio de las actividades SIEMPRE DEBERA conjuntamente con su equipo de colaboradores, verificar con el responsable de la instalación que se ha procedido al bloqueo y etiquetado de los puntos definidos."'
+      },
+      {
+        q: '¿En qué posición deben colocarse y verificarse los interruptores de circuitos eléctricos durante un aislamiento de energía?',
+        options: ['En posición abierto', 'En posición cerrado', 'En posición intermedia', 'No importa la posición', 'Depende del color del interruptor'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Todo interruptor de circuitos eléctricos debe colocarse y verificarse que se encuentre en posición abierto; las válvulas en cañerías deben colocarse y verificarse en posición cerrada en los aislamientos de energías."'
+      },
+      {
+        q: '¿Con cuántos candados como mínimo se debe asegurar una cadena colocada en una válvula para prevenir su activación accidental?',
+        options: ['Uno', 'Dos (uno del ejecutante y otro del comitente)', 'Tres', 'Cuatro', 'No se especifica cantidad'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "En el caso de las válvulas, a las mismas se les colocará una cadena con mínimo de dos candados (uno del ejecutante y otro del comitente)."'
+      },
+      {
+        q: '¿Quién puede retirar un candado o tarjeta de consignación una vez finalizado el trabajo?',
+        options: ['Cualquier persona presente en el lugar', 'Solo la persona que ejecutó el bloqueo, asegurando que todo el personal se ha retirado', 'El cliente exclusivamente, sin presencia de OPS', 'El personal de limpieza', 'Nadie puede retirarlo nunca'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Ningún candado o tarjeta de consignación podrá ser retirada, solo podrá retirarla la persona que ejecuto el bloqueo y una vez finalizado el trabajo, asegurando que todo el personal interviniente se ha retirado y en presencia del responsable de la instalación."'
+      },
+      {
+        q: '¿Qué se debe hacer si al equipo de trabajo se le presentan dudas sobre los bloqueos realizados?',
+        options: ['Aplicar la Política de Suspensión de Tareas de OPS y consultar con el Jefe de Obra', 'Continuar la tarea asumiendo que está bien', 'Preguntar únicamente al cliente sin detener la tarea', 'Ignorar la duda si la tarea es urgente', 'Esperar al final de la jornada para consultar'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Si al equipo de trabajo se le presentan dudas sobre los bloqueos realizados, se deberá aplicar la Política de Suspensión de Tareas de OPS y consultar con el Jefe de Obra."'
+      },
+      {
+        q: '¿Con cuántas llaves como mínimo se debe contar para cada candado utilizado en un aislamiento de energía?',
+        options: ['Una sola llave', 'Dos llaves, en poder del ejecutante y del Jefe de Obra', 'Tres llaves', 'No se requieren llaves de respaldo', 'Cuatro llaves distribuidas entre todo el equipo'],
+        correct: 1,
+        explanation: 'El procedimiento indica: "Se contará en todos los casos como mínimo con dos llaves para cada candado, las cuales estarán en poder del ejecutante y el Jefe de Obra."'
+      },
+      {
+        q: '¿Qué información básica debe contener siempre una etiqueta de advertencia de bloqueo?',
+        options: ['Nombre o número del equipo, advertencias de peligro, y nombre y ubicación del responsable del trabajo', 'Solo el logo de la empresa', 'Únicamente la fecha de fabricación del equipo', 'El precio del equipo bloqueado', 'El horario de almuerzo del personal'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Nombre o número de equipo/s, máquina/s, líneas / cañerías o tableros el cual se desenergiza. Advertencias apropiadas de peligros... Nombre y ubicación de la persona responsable del trabajo."'
+      },
+      {
+        q: 'Si un equipo está alimentado por varias energías peligrosas (bloqueo múltiple), ¿qué se debe hacer con los candados?',
+        options: ['Colocar un candado por cada equipo de trabajo y por cada fuente de energía peligrosa', 'Colocar un único candado genérico', 'No es necesario bloquear todas las energías, solo la principal', 'Usar una sola llave compartida', 'No se requiere ningún candado adicional'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Bloqueo Múltiple: Si el equipo esta alimentado por varias energías peligrosas, se colocara un candado por cada equipo de trabajo interviniente en la actividad y por cada fuente de energía peligrosa para asegurarse que todas las energías estarán bloqueadas."'
+      },
+      {
+        q: 'Cuando existe más de una energía que debe ser aislada para realizar un trabajo, ¿en qué orden se deben aislar?',
+        options: ['Primero la energía eléctrica y luego la mecánica', 'Primero la mecánica y luego la eléctrica', 'El orden no importa', 'Ambas simultáneamente sin un orden definido', 'Primero la hidráulica siempre'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "NOTA IMPORTANTE: Cuando exista más de una energía que deba ser aislada para realizar un trabajo, se deberá siempre aislar primero la energía eléctrica y luego la mecánica."'
+      },
+      {
+        q: '¿Qué debe revisarse siempre respecto a los candados antes de comenzar el trabajo?',
+        options: ['Que cuenten como mínimo con dos llaves', 'Que sean de un color específico', 'Que tengan menos de un año de antigüedad', 'Que coincidan con el logo de la empresa', 'No se requiere ninguna revisión'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "NOTA IMPORTANTE: Revise siempre que los candados cuenten como mínimo con dos llaves antes de comenzar el trabajo."'
+      },
+      {
+        q: '¿Qué puede hacer todo el personal en caso de que las condiciones de trabajo cambien durante la reunión de seguridad posterior al aislamiento de energía?',
+        options: ['Aplicar la Política de Suspensión de Tareas', 'Continuar trabajando sin informar a nadie', 'Esperar hasta el final del turno para reportarlo', 'Nada, las decisiones las toma solo el jefe de obra', 'Retirarse sin avisar'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "Se deberá dejar en claro que todo el personal podrá aplicar la Política de Suspensión de Tareas en caso de que las condiciones de trabajo cambien."'
+      },
+      {
+        q: '¿Qué está prohibido hacer con los elementos de bloqueo y señalización de un equipo, según las responsabilidades de los Operarios?',
+        options: ['No operar ningún equipo bloqueado, ni destruir los elementos de bloqueo y señalización', 'Retirarlos si molestan la visibilidad', 'Reemplazarlos por otros de su preferencia', 'Prestarlos a otra cuadrilla', 'Nada en particular, no hay restricciones'],
+        correct: 0,
+        explanation: 'El procedimiento indica como responsabilidad de los Operarios: "No operar ningún equipo que se encuentre bloqueado, ni destruir los elementos de bloqueo y señalización."'
+      },
+      {
+        q: '¿Qué debe hacer el personal de OPS SRL en caso de una contingencia durante la ejecución de los trabajos con energías aisladas?',
+        options: ['Retirarse del lugar y luego reunirse con el Cliente para planificar la metodología de trabajo antes de reanudar', 'Continuar trabajando hasta resolver la contingencia por sí mismos', 'Ignorar la contingencia si no es grave', 'Avisar solo al final de la jornada', 'Desconectar todos los candados de inmediato'],
+        correct: 0,
+        explanation: 'El procedimiento indica: "En caso de una contingencia durante la ejecución de los trabajos, el personal de OPS SRL deberá retirarse del lugar y luego reunirse con el Cliente y Planificar la metodología de trabajo para poder reanudar las actividades."'
+      }
+    ]
+  }
+];
