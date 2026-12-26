@@ -146,18 +146,19 @@ function friendlyAuthError(err){
   return map[code] || ('Ocurrió un error: ' + (err && err.message ? err.message : 'desconocido'));
 }
 
-async function registerUser(dni, name, site, workEmail, password){
+// Al registrarse solo se pide DNI, mail y contraseña: el nombre y la obra/base
+// se piden recién la primera vez que el usuario quiere jugar un desafío o una
+// partida que suma al ranking semanal (ver requireCompleteProfile en index.html).
+async function registerUser(dni, workEmail, password){
   const email = dniToEmail(dni);
   const cred = await fbAuth.createUserWithEmailAndPassword(email, password);
   const uid = cred.user.uid;
-  const siteLabel = normalizeSiteLabel(site);
-  const displayName = siteLabel ? `${name} (${siteLabel})` : name;
   const emailLower = normalizeEmail(workEmail);
   await fbDb.collection('users').doc(dni).set({
     dni,
-    name,
-    site: siteLabel,
-    displayName,
+    name: '',
+    site: '',
+    displayName: dni,
     authUid: uid,
     email: emailLower,
     createdAt: firebase.firestore.FieldValue.serverTimestamp(),
@@ -172,7 +173,19 @@ async function registerUser(dni, name, site, workEmail, password){
     byCategory: {},
     history: []
   });
-  return { uid, dni, displayName, email: emailLower };
+  return { uid, dni, displayName: dni, email: emailLower };
+}
+
+// Completa (o cambia) el nombre y la obra/base de un usuario ya registrado,
+// aplicando la misma autocorrección ortográfica que antes se usaba al
+// registrarse. Se usa tanto para pedir estos datos la primera vez que hacen
+// falta (antes de un desafío o de jugar para el ranking) como para que el
+// usuario los cambie después desde "Editar perfil".
+async function completeProfile(dni, name, site){
+  const siteLabel = normalizeSiteLabel(site);
+  const displayName = siteLabel ? `${name} (${siteLabel})` : name;
+  await fbDb.collection('users').doc(dni).update({ name, site: siteLabel, displayName });
+  return { displayName, siteLabel };
 }
 
 async function loginUser(dni, password){

@@ -1437,14 +1437,6 @@
         </div>
       </div>
       <div class="field">
-        <label for="regName">Nombre y Apellido</label>
-        <input type="text" id="regName" maxlength="40" placeholder="Para mostrar en el ranking" style="width:100%; padding:12px;">
-      </div>
-      <div class="field">
-        <label for="regSite">Obra o Base</label>
-        <input type="text" id="regSite" maxlength="30" placeholder="Ej: Obra 768 o Base 5" style="width:100%; padding:12px;">
-      </div>
-      <div class="field">
         <label for="regEmail">Mail del trabajo</label>
         <input type="email" id="regEmail" maxlength="80" placeholder="tu.mail@ejemplo.com" style="width:100%; padding:12px;">
       </div>
@@ -1471,12 +1463,10 @@
       <span style="display:flex; gap:8px; flex-wrap:wrap;">
         <button class="iconbtn" id="btnStats">📊 Mis estadísticas</button>
         <button class="iconbtn hidden" id="btnAdmin">🛠️ Admin</button>
-        <label class="iconbtn home-photo-btn hidden" id="homePhotoBtn" for="profilePhotoInput" title="Cambiar foto de perfil">
+        <button class="iconbtn home-photo-btn hidden" id="homePhotoBtn" title="Editar perfil">
           <span class="home-photo-avatar" id="homePhotoAvatar">🧑</span>
-          📷 Editar foto
-        </label>
-        <input type="file" id="profilePhotoInput" accept="image/*" class="hidden">
-        <span class="home-photo-hint hidden" id="homePhotoHint"></span>
+          ✏️ Editar perfil
+        </button>
         <button class="iconbtn" id="btnLogout">Cerrar sesión</button>
       </span>
     </div>
@@ -1718,6 +1708,33 @@
     </div>
   </div>
 
+  <!-- EDITAR PERFIL (foto, nombre y obra/base) -->
+  <div class="card hidden" id="screenEditProfile">
+    <div class="qtop">
+      <h2 style="margin:0;" id="editProfileTitle">Editar perfil</h2>
+      <button class="iconbtn" id="btnEditProfileClose">✕ Cerrar</button>
+    </div>
+    <p class="search-hint hidden" id="editProfileIntro">Antes de seguir, decinos tu nombre y de qué obra o base sos. Lo vas a ver junto a tu nombre en el ranking y en los desafíos.</p>
+    <div class="profile-photo-row">
+      <div class="profile-photo-avatar" id="editProfileAvatar">🧑</div>
+      <div>
+        <label class="profile-photo-btn" for="profilePhotoInput">📷 Cambiar foto</label>
+        <input type="file" id="profilePhotoInput" accept="image/*" class="hidden">
+        <div class="profile-photo-hint" id="editProfilePhotoHint">Se guarda una versión chica de la foto.</div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="editProfileName">Nombre y Apellido</label>
+      <input type="text" id="editProfileName" maxlength="40" placeholder="Para mostrar en el ranking" style="width:100%; padding:12px;">
+    </div>
+    <div class="field">
+      <label for="editProfileSite">Obra o Base</label>
+      <input type="text" id="editProfileSite" maxlength="30" placeholder="Ej: Obra 768 o Base 5" style="width:100%; padding:12px;">
+    </div>
+    <div class="formerror" id="editProfileError"></div>
+    <button class="primary" id="btnSaveProfile" style="width:100%;">✅ Guardar cambios</button>
+  </div>
+
   <!-- RANKING -->
   <div class="card hidden" id="screenRanking">
     <div class="qtop">
@@ -1794,7 +1811,9 @@ let session = {
   dni: null,
   displayName: null,
   isGuest: false,
-  photoBase64: null
+  photoBase64: null,
+  name: null,
+  site: null
 };
 
 let selectedCatIds = new Set(CATEGORIES.map(c => c.id));
@@ -1833,6 +1852,7 @@ const screens = {
   ranking: document.getElementById('screenRanking'),
   admin: document.getElementById('screenAdmin'),
   stats: document.getElementById('screenStats'),
+  editProfile: document.getElementById('screenEditProfile'),
 };
 
 /* ================= MODO CLARO / OSCURO ================= */
@@ -1917,9 +1937,9 @@ async function init(){
   document.getElementById('homeCatsCount').textContent =
     `${CATEGORIES.length} procedimientos disponibles`;
 
-  document.getElementById('optPlay').addEventListener('click', startRandomRankingGame);
+  document.getElementById('optPlay').addEventListener('click', () => requireCompleteProfile(startRandomRankingGame));
   document.getElementById('optSearch').addEventListener('click', openSearch);
-  document.getElementById('optChallenge').addEventListener('click', openChallengeStart);
+  document.getElementById('optChallenge').addEventListener('click', () => requireCompleteProfile(openChallengeStart));
   document.getElementById('optTraining').addEventListener('click', openPicker);
   document.getElementById('btnChallengeStartBack').addEventListener('click', () => showScreen('home'));
   document.getElementById('btnNewChallengeToggle').addEventListener('click', () => {
@@ -1964,6 +1984,9 @@ async function init(){
   document.getElementById('btnPlayAgain').addEventListener('click', () => { showScreen('home'); });
   document.getElementById('btnGoHome').addEventListener('click', () => { showScreen('home'); });
   document.getElementById('profilePhotoInput').addEventListener('change', handleProfilePhotoChange);
+  document.getElementById('homePhotoBtn').addEventListener('click', () => openEditProfile(null));
+  document.getElementById('btnEditProfileClose').addEventListener('click', () => showScreen('home'));
+  document.getElementById('btnSaveProfile').addEventListener('click', handleSaveProfile);
   document.getElementById('btnThemeToggle').addEventListener('click', toggleTheme);
   initTheme();
   document.getElementById('btnRanking').addEventListener('click', openRanking);
@@ -2039,6 +2062,8 @@ async function init(){
       if(dni && profile){
         session.dni = dni;
         session.displayName = profile.displayName || dni;
+        session.name = profile.name || null;
+        session.site = profile.site || null;
         session.isGuest = false;
         localStorage.setItem(LS_KEY_SESSION_DNI, dni);
         document.getElementById('userbarName').textContent = session.displayName;
@@ -2079,8 +2104,13 @@ function setUserbarAvatar(photoBase64){
 
 function setHomePhotoAvatar(photoBase64){
   const box = document.getElementById('homePhotoAvatar');
-  if(!box) return;
-  box.innerHTML = photoBase64 ? `<img src="${photoBase64}" alt="">` : '🧑';
+  if(box) box.innerHTML = photoBase64 ? `<img src="${photoBase64}" alt="">` : '🧑';
+  setEditProfileAvatar(photoBase64);
+}
+
+function setEditProfileAvatar(photoBase64){
+  const box = document.getElementById('editProfileAvatar');
+  if(box) box.innerHTML = photoBase64 ? `<img src="${photoBase64}" alt="">` : '🧑';
 }
 
 // Achica y comprime la foto elegida antes de guardarla (para que el
@@ -2113,29 +2143,80 @@ function compressImageFile(file){
   });
 }
 
-let _homePhotoHintTimer = null;
-function showHomePhotoHint(msg){
-  const hint = document.getElementById('homePhotoHint');
-  if(!hint) return;
-  clearTimeout(_homePhotoHintTimer);
-  hint.textContent = msg;
-  hint.classList.remove('hidden');
-  _homePhotoHintTimer = setTimeout(() => { hint.classList.add('hidden'); }, 3500);
-}
-
 async function handleProfilePhotoChange(e){
   const file = e.target.files && e.target.files[0];
   e.target.value = '';
   if(!file || session.isGuest || !session.dni) return;
-  showHomePhotoHint('Subiendo...');
+  const hint = document.getElementById('editProfilePhotoHint');
+  hint.textContent = 'Subiendo...';
   try{
     const dataUrl = await compressImageFile(file);
     await savePhotoBase64(session.dni, dataUrl);
     setUserbarAvatar(dataUrl);
-    showHomePhotoHint('¡Listo! Ya se actualizó tu foto.');
+    hint.textContent = '¡Listo! Ya se actualizó tu foto.';
   }catch(err){
     console.error('No se pudo guardar la foto de perfil', err);
-    showHomePhotoHint('No se pudo guardar la foto. Probá con otra imagen.');
+    hint.textContent = 'No se pudo guardar la foto. Probá con otra imagen.';
+  }
+}
+
+/* ================= EDITAR PERFIL (nombre / obra-base) ================= */
+// Se abre tanto cuando el usuario toca "Editar perfil" desde el inicio (sin
+// pendingAction: solo guarda y vuelve al inicio) como cuando todavía le falta
+// el nombre o la obra/base y quiere jugar un desafío o una partida que suma
+// al ranking semanal (con pendingAction: al guardar, sigue con esa acción).
+let _editProfilePendingAction = null;
+
+function openEditProfile(pendingAction){
+  _editProfilePendingAction = pendingAction || null;
+  const isGate = !!pendingAction;
+  document.getElementById('editProfileIntro').classList.toggle('hidden', !isGate);
+  document.getElementById('editProfileTitle').textContent = isGate ? 'Completá tu perfil' : 'Editar perfil';
+  document.getElementById('btnSaveProfile').textContent = isGate ? '✅ Guardar y continuar' : '✅ Guardar cambios';
+  document.getElementById('editProfileName').value = session.name || '';
+  document.getElementById('editProfileSite').value = session.site || '';
+  document.getElementById('editProfileError').textContent = '';
+  document.getElementById('editProfilePhotoHint').textContent = 'Se guarda una versión chica de la foto.';
+  setEditProfileAvatar(session.photoBase64);
+  showScreen('editProfile');
+}
+
+// Antes de dejar jugar un desafío o una partida que suma al ranking semanal,
+// nos aseguramos de tener el nombre y la obra/base del jugador. Si ya los
+// tiene, sigue derecho; si no, le pedimos que los complete y recién ahí
+// continúa con lo que quería hacer.
+function requireCompleteProfile(afterFn){
+  if(session.isGuest || !session.dni){ afterFn(); return; }
+  if(session.name && session.site){ afterFn(); return; }
+  openEditProfile(afterFn);
+}
+
+async function handleSaveProfile(){
+  const name = document.getElementById('editProfileName').value.trim();
+  const site = document.getElementById('editProfileSite').value.trim();
+  const errBox = document.getElementById('editProfileError');
+  errBox.textContent = '';
+  if(!name){ errBox.textContent = 'Ingresá tu nombre y apellido.'; return; }
+  if(!site){ errBox.textContent = 'Decinos de qué obra o base sos (ej: Obra 768 o Base 5).'; return; }
+
+  const btn = document.getElementById('btnSaveProfile');
+  const wasGate = !!_editProfilePendingAction;
+  btn.disabled = true; btn.textContent = 'Guardando...';
+  try{
+    const { displayName, siteLabel } = await completeProfile(session.dni, name, site);
+    session.name = name;
+    session.site = siteLabel;
+    session.displayName = displayName;
+    document.getElementById('userbarName').textContent = displayName;
+    const action = _editProfilePendingAction;
+    _editProfilePendingAction = null;
+    if(action){ action(); } else { showScreen('home'); }
+  }catch(e){
+    console.error('No se pudo guardar el perfil', e);
+    errBox.textContent = 'No se pudo guardar. Probá de nuevo.';
+  }finally{
+    btn.disabled = false;
+    btn.textContent = wasGate ? '✅ Guardar y continuar' : '✅ Guardar cambios';
   }
 }
 
@@ -2182,6 +2263,8 @@ async function handleVerifyLinkLanding(){
 function handleGuestLogin(){
   session.dni = null;
   session.displayName = 'Invitado';
+  session.name = null;
+  session.site = null;
   session.isGuest = true;
   document.getElementById('userbarName').textContent = 'Invitado';
   setUserbarAvatar(null);
@@ -2224,6 +2307,8 @@ async function handleLogin(){
     }
     session.dni = d;
     session.displayName = displayName;
+    session.name = (profile && profile.name) || null;
+    session.site = (profile && profile.site) || null;
     session.isGuest = false;
     localStorage.setItem(LS_KEY_SESSION_DNI, d);
     document.getElementById('userbarName').textContent = displayName;
@@ -2244,8 +2329,6 @@ async function handleLogin(){
 
 async function handleRegister(){
   const dni = document.getElementById('regDni').value.trim();
-  const name = document.getElementById('regName').value.trim();
-  const site = document.getElementById('regSite').value.trim();
   const email = document.getElementById('regEmail').value.trim();
   const pass = document.getElementById('regPass').value;
   const pass2 = document.getElementById('regPass2').value;
@@ -2253,8 +2336,6 @@ async function handleRegister(){
   errBox.textContent = '';
 
   if(!validDni(dni)){ errBox.textContent = 'El DNI debe tener 8 dígitos, sin puntos ni espacios.'; return; }
-  if(!name){ errBox.textContent = 'Ingresá tu nombre y apellido.'; return; }
-  if(!site){ errBox.textContent = 'Decinos de qué obra o base sos (ej: Obra 768 o Base 5).'; return; }
   if(!isValidEmailFormat(email)){ errBox.textContent = 'Ingresá un mail válido.'; return; }
   if(pass.length < 6){ errBox.textContent = 'La contraseña debe tener al menos 6 caracteres.'; return; }
   if(pass !== pass2){ errBox.textContent = 'Las contraseñas no coinciden.'; return; }
@@ -2266,12 +2347,10 @@ async function handleRegister(){
       errBox.textContent = 'Ese mail ya está verificado en otra cuenta. Si es tuyo, iniciá sesión con tu DNI.';
       return;
     }
-    const { dni: d } = await registerUser(dni, name, site, email, pass);
+    const { dni: d } = await registerUser(dni, email, pass);
     await sendVerificationEmail(d, email);
     await logoutUser();
     document.getElementById('regDni').value = '';
-    document.getElementById('regName').value = '';
-    document.getElementById('regSite').value = '';
     document.getElementById('regEmail').value = '';
     document.getElementById('regPass').value = '';
     document.getElementById('regPass2').value = '';
@@ -2957,6 +3036,44 @@ function playWheelSpinSound(durationMs){
   }
 }
 
+// Un tono simple (nota + envolvente de volumen), para armar los sonidos de
+// respuesta correcta/incorrecta pegando dos o tres de estos seguidos.
+function playTone(ctx, time, freq, dur, type, peakGain){
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, time);
+  gain.gain.setValueAtTime(0, time);
+  gain.gain.linearRampToValueAtTime(peakGain, time + 0.015);
+  gain.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(time);
+  osc.stop(time + dur + 0.02);
+}
+
+// Respuesta correcta en el desafío: un "ding-ding-ding!" alegre y ascendente,
+// al estilo del sonido de acierto de Preguntados.
+function playCorrectAnswerSound(){
+  const ctx = getWheelAudioCtx();
+  if(!ctx) return;
+  if(ctx.state === 'suspended') ctx.resume().catch(() => {});
+  const now = ctx.currentTime + 0.02;
+  [523.25, 659.25, 783.99].forEach((freq, i) => { // Do - Mi - Sol
+    playTone(ctx, now + i * 0.1, freq, 0.22, 'triangle', 0.22);
+  });
+}
+
+// Respuesta incorrecta: un "buzz" corto y grave, descendente.
+function playWrongAnswerSound(){
+  const ctx = getWheelAudioCtx();
+  if(!ctx) return;
+  if(ctx.state === 'suspended') ctx.resume().catch(() => {});
+  const now = ctx.currentTime + 0.02;
+  playTone(ctx, now, 220, 0.3, 'sawtooth', 0.18);
+  playTone(ctx, now + 0.14, 165, 0.35, 'sawtooth', 0.18);
+}
+
 function spinWheelToIndex(idx){
   const n = LIFE_RULES.length;
   const step = 360 / n;
@@ -3126,6 +3243,7 @@ function startDuelTimer(onTimeUp){
 
 async function handleDuelAnswer(qdata, btnEl, isCorrect, isBonus){
   clearInterval(_duelTimer);
+  if(isCorrect) playCorrectAnswerSound(); else playWrongAnswerSound();
   const optsWrap = document.getElementById('duelOptions');
   if(optsWrap && [...optsWrap.children].some(b => b.disabled)) return; // ya se respondió (o se acabó el tiempo)
   [...(optsWrap ? optsWrap.children : [])].forEach(b => {
