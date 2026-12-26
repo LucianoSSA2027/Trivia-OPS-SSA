@@ -151,6 +151,16 @@ async function saveTrainingResult(dni, result){
   });
 }
 
+// Solo para administradores: les permite resetear su propio tiempo de espera
+// de "jugar y sumar al ranking" (las 12 horas) cuando necesitan probar la app
+// varias veces seguidas, sin tener que esperar.
+async function adminResetRankingCooldown(dni){
+  const ref = fbDb.collection('users').doc(dni);
+  const doc = await ref.get();
+  if(!doc.exists) return;
+  await ref.update({ 'stats.lastPlayed': firebase.firestore.FieldValue.delete() });
+}
+
 // Restablecimiento "de verdad" de contraseña, para administradores.
 // Llama a una función serverless (api/admin-reset-password.js) que usa el SDK de
 // administrador de Firebase (requiere una clave de servicio configurada en Vercel)

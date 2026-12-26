@@ -85,6 +85,23 @@ async function countActiveChallenges(dni){
   return ids.size;
 }
 
+// Solo para administradores: libera (cancela) todos sus desafíos activos,
+// propios o en los que lo desafiaron, para poder seguir probando sin chocar
+// con el límite de 5 a la vez.
+async function adminResetMyActiveChallenges(dni){
+  const [asP1, asP2] = await Promise.all([
+    challengesCol().where('challengerDni', '==', dni).where('status', '==', 'active').get(),
+    challengesCol().where('challengedDni', '==', dni).where('status', '==', 'active').get()
+  ]);
+  const ids = new Set();
+  asP1.forEach(d => ids.add(d.id));
+  asP2.forEach(d => ids.add(d.id));
+  await Promise.all(Array.from(ids).map(id =>
+    challengesCol().doc(id).update({ status: 'cancelled' })
+  ));
+  return ids.size;
+}
+
 async function listMyChallenges(dni){
   // activos o recién terminados donde participa el jugador (como challenger o challenged)
   const [asP1, asP2] = await Promise.all([

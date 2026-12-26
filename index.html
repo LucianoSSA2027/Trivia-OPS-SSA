@@ -1416,6 +1416,15 @@
       <div class="formerror" id="adminResetMsg"></div>
       <div class="admin-reset-result" id="adminResetResult"></div>
     </div>
+    <div class="admin-reset-box">
+      <h3>🧪 Pruebas: resetear mis propios límites</h3>
+      <p class="search-hint" style="margin-top:0;">Para poder seguir probando la app sin esperar los tiempos normales.</p>
+      <div class="row" style="flex-wrap:wrap; gap:8px;">
+        <button class="iconbtn" id="btnAdminResetCooldown">⏳ Resetear mi espera del ranking (12h)</button>
+        <button class="iconbtn" id="btnAdminResetChallenges">⚔️ Liberar mis desafíos activos</button>
+      </div>
+      <div class="formerror" id="adminTestResetMsg"></div>
+    </div>
     <div id="adminList">
       <input type="text" id="adminSearch" placeholder="Buscar procedimiento..." style="margin-bottom:12px;">
       <div class="picker-count" id="adminSummary"></div>
@@ -1604,6 +1613,8 @@ function init(){
   });
   document.getElementById('adminSearch').addEventListener('input', () => renderAdminList());
   document.getElementById('btnAdminReset').addEventListener('click', handleAdminReset);
+  document.getElementById('btnAdminResetCooldown').addEventListener('click', handleAdminResetCooldown);
+  document.getElementById('btnAdminResetChallenges').addEventListener('click', handleAdminResetChallenges);
 
   document.getElementById('btnGoRegister').addEventListener('click', () => switchAuthTab('register'));
   document.getElementById('btnBackLogin').addEventListener('click', () => switchAuthTab('login'));
@@ -1880,6 +1891,42 @@ async function handleAdminReset(){
   }finally{
     btn.disabled = false;
     btn.textContent = original;
+  }
+}
+
+async function handleAdminResetCooldown(){
+  const msg = document.getElementById('adminTestResetMsg');
+  const btn = document.getElementById('btnAdminResetCooldown');
+  msg.textContent = '';
+  btn.disabled = true;
+  try{
+    await adminResetRankingCooldown(session.dni);
+    msg.style.color = 'var(--green)';
+    msg.textContent = 'Listo: ya podés jugar y sumar al ranking de nuevo sin esperar.';
+  }catch(e){
+    msg.style.color = '';
+    msg.textContent = e.message || 'No se pudo resetear la espera.';
+  }finally{
+    btn.disabled = false;
+  }
+}
+
+async function handleAdminResetChallenges(){
+  const msg = document.getElementById('adminTestResetMsg');
+  const btn = document.getElementById('btnAdminResetChallenges');
+  msg.textContent = '';
+  btn.disabled = true;
+  try{
+    const n = await adminResetMyActiveChallenges(session.dni);
+    msg.style.color = 'var(--green)';
+    msg.textContent = n > 0
+      ? `Listo: se liberaron ${n} desafío(s) activo(s). Ya podés armar nuevos.`
+      : 'No tenías desafíos activos para liberar.';
+  }catch(e){
+    msg.style.color = '';
+    msg.textContent = e.message || 'No se pudieron liberar los desafíos.';
+  }finally{
+    btn.disabled = false;
   }
 }
 
