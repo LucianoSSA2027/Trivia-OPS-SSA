@@ -989,7 +989,7 @@
     margin-bottom:14px;
   }
   .duel-score .ds-num{
-    font-size:3.4rem;
+    font-size:3.9rem;
     font-weight:900;
     color:#1b2a33;
     text-shadow:0 2px 0 rgba(255,255,255,0.6);
@@ -1022,12 +1022,12 @@
     gap:20px;
   }
   .duel-arena .duel-player{
-    flex:0 0 230px;
+    flex:0 0 260px;
   }
   .duel-arena .duel-center{
     flex:1 1 auto;
     min-width:0;
-    max-width:460px;
+    max-width:560px;
     display:flex;
     flex-direction:column;
     align-items:center;
@@ -1039,8 +1039,8 @@
 
   .duel-player{ text-align:center; position:relative; }
   .duel-player .dp-name{
-    font-weight:800; font-size:1.25rem; margin-bottom:10px; color:#1b2a33;
-    background:#fff; display:inline-block; padding:8px 18px; border-radius:16px;
+    font-weight:800; font-size:1.4rem; margin-bottom:12px; color:#1b2a33;
+    background:#fff; display:inline-block; padding:9px 20px; border-radius:18px;
     box-shadow:0 2px 6px rgba(0,0,0,0.15);
   }
   .duel-player.turn .dp-name{ background:var(--accent); color:#1b1306; }
@@ -1049,36 +1049,36 @@
   /* Ruleta: bien grande, que domine el centro de la pantalla */
   .wheel-outer{
     position:relative;
-    width:380px; height:380px;
+    width:480px; height:480px;
     max-width:100%;
     margin:6px auto 14px auto;
   }
   .wheel-dial{
     position:absolute; inset:0;
     border-radius:50%;
-    border:9px solid #fff;
-    box-shadow:0 12px 30px rgba(0,0,0,0.32), inset 0 0 0 2px rgba(0,0,0,0.08);
+    border:10px solid #fff;
+    box-shadow:0 14px 36px rgba(0,0,0,0.35), inset 0 0 0 2px rgba(0,0,0,0.08);
     transition:transform 3.2s cubic-bezier(0.17,0.84,0.44,1);
   }
   .wheel-pointer{
-    position:absolute; left:50%; top:-20px; transform:translateX(-50%);
+    position:absolute; left:50%; top:-24px; transform:translateX(-50%);
     width:0; height:0;
-    border-left:18px solid transparent;
-    border-right:18px solid transparent;
-    border-top:26px solid #fff;
+    border-left:22px solid transparent;
+    border-right:22px solid transparent;
+    border-top:32px solid #fff;
     filter:drop-shadow(0 2px 2px rgba(0,0,0,0.3));
     z-index:4;
   }
   .wheel-center{
     position:absolute; left:50%; top:50%;
     transform:translate(-50%,-50%);
-    width:118px; height:118px;
+    width:148px; height:148px;
     border-radius:50%;
     background:#fff;
     color:#1b2a33;
     display:flex; align-items:center; justify-content:center;
-    font-weight:900; font-size:1.3rem; text-align:center; line-height:1.2;
-    box-shadow:0 6px 16px rgba(0,0,0,0.32);
+    font-weight:900; font-size:1.6rem; text-align:center; line-height:1.2;
+    box-shadow:0 8px 20px rgba(0,0,0,0.34);
     z-index:2;
     cursor:pointer;
     border:none;
@@ -1086,19 +1086,19 @@
   .wheel-center:disabled{ opacity:0.6; cursor:default; }
   .wheel-pick{
     position:absolute;
-    width:68px; height:68px;
+    width:86px; height:86px;
     border-radius:50%;
     padding:0;
     display:flex; align-items:center; justify-content:center;
-    border:4px solid rgba(255,255,255,0.95);
-    box-shadow:0 3px 10px rgba(0,0,0,0.4);
+    border:none;
+    background:transparent;
+    filter:drop-shadow(0 3px 6px rgba(0,0,0,0.35));
     z-index:3;
     cursor:pointer;
     transition:transform 0.15s;
-    background:#fff;
-    overflow:hidden;
+    overflow:visible;
   }
-  .wheel-pick img{ width:100%; height:100%; object-fit:cover; border-radius:50%; }
+  .wheel-pick img{ width:100%; height:100%; object-fit:contain; }
   .wheel-pick:hover{ transform:scale(1.14); }
   .wheel-pick.disabled{ opacity:0.35; filter:grayscale(1); cursor:default; }
   .wheel-pick.disabled:hover{ transform:none; }
@@ -1139,12 +1139,12 @@
     display:flex;
     justify-content:center;
     flex-wrap:wrap;
-    gap:9px;
-    margin:10px auto 0 auto;
-    max-width:300px; /* fuerza 4 insignias por fila arriba, 5 abajo */
+    gap:10px;
+    margin:12px auto 0 auto;
+    max-width:320px; /* fuerza 4 insignias por fila arriba, 5 abajo */
   }
   .rules-grid-mini .rb-circle{
-    width:58px; height:58px;
+    width:64px; height:64px;
     border-radius:50%;
     overflow:hidden;
     border:3px solid #fff;
@@ -2467,18 +2467,33 @@ function renderMiniRulesHTML(wonIds){
   }).join('') + `</div>`;
 }
 
+// Colores bien vivos y saturados para los gajos de la ruleta (estilo
+// Preguntados): distintos de rules.js/LIFE_RULES.color, que son los colores
+// institucionales (más apagados) usados en otras pantallas (menús, ranking).
+const WHEEL_VIVID_COLORS = {
+  seguridad_vial: '#1fc462',
+  permiso_trabajo: '#e7c81a',
+  espacios_confinados: '#f97316',
+  excavaciones: '#ef4444',
+  linea_fuego: '#e8368f',
+  cargas_suspendidas: '#8b5cf6',
+  aislamiento_energia: '#2e7bf0',
+  trabajos_altura: '#06b6d4',
+  adicciones: '#ec4899'
+};
+
 // Ruleta circular de las 9 Reglas para Salvar Vidas: se gira antes de CADA
 // pregunta normal. Cae en una al azar y la pregunta sale del tema de esa regla.
 function renderWheelHTML(){
   const n = LIFE_RULES.length;
   const step = 360 / n;
-  const stops = LIFE_RULES.map((r, i) => `${r.color} ${i*step}deg ${(i+1)*step}deg`).join(', ');
-  const radius = 134; // escala con .wheel-outer (380px) y .wheel-pick (68px)
+  const stops = LIFE_RULES.map((r, i) => `${WHEEL_VIVID_COLORS[r.id] || r.color} ${i*step}deg ${(i+1)*step}deg`).join(', ');
+  const radius = 170; // escala con .wheel-outer (480px) y .wheel-pick (86px)
   const picks = LIFE_RULES.map((r, i) => {
     const angleDeg = i * step + step / 2;
     const rad = angleDeg * Math.PI / 180;
-    const x = 190 + radius * Math.sin(rad) - 34;
-    const y = 190 - radius * Math.cos(rad) - 34;
+    const x = 240 + radius * Math.sin(rad) - 43;
+    const y = 240 - radius * Math.cos(rad) - 43;
     return `<div class="wheel-pick" style="left:${x}px; top:${y}px;" title="${escapeXml(r.name)}"><img src="${r.icon}" alt=""></div>`;
   }).join('');
   return `<div class="wheel-outer">
