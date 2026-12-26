@@ -976,13 +976,12 @@
      centro de juego en vez de quedar perdidos arriba, chiquitos). */
   .duel-arena{
     display:flex;
-    align-items:flex-start;
+    align-items:center;
     justify-content:center;
-    gap:28px;
+    gap:20px;
   }
   .duel-arena .duel-player{
-    flex:0 0 200px;
-    padding-top:18px;
+    flex:0 0 230px;
   }
   .duel-arena .duel-center{
     flex:1 1 auto;
@@ -994,7 +993,7 @@
   }
   @media (max-width:760px){
     .duel-arena{ flex-direction:column; align-items:center; }
-    .duel-arena .duel-player{ flex:0 0 auto; padding-top:0; }
+    .duel-arena .duel-player{ flex:0 0 auto; }
   }
 
   .duel-player{ text-align:center; position:relative; }
@@ -1099,17 +1098,17 @@
     display:flex;
     justify-content:center;
     flex-wrap:wrap;
-    gap:7px;
-    margin:4px auto 0 auto;
-    max-width:210px; /* fuerza 4 insignias por fila arriba, 5 abajo */
+    gap:9px;
+    margin:10px auto 0 auto;
+    max-width:300px; /* fuerza 4 insignias por fila arriba, 5 abajo */
   }
   .rules-grid-mini .rb-circle{
-    width:42px; height:42px;
+    width:58px; height:58px;
     border-radius:50%;
     overflow:hidden;
     border:3px solid #fff;
-    box-shadow:0 2px 5px rgba(0,0,0,0.25);
-    background:#fff;
+    box-shadow:0 3px 7px rgba(0,0,0,0.28);
+    background:#e9eef0;
   }
   .rules-grid-mini .rb-circle img{ width:100%; height:100%; object-fit:cover; }
   .rules-grid-mini:not(.won-only) .rb-circle img{}
@@ -2293,9 +2292,12 @@ let _duelBonusQData = null; // pregunta de bonus ya elegida (se cachea para no c
 let _duelSpinRuleId = null; // tema que tocó la ruleta para la pregunta normal en curso
 let _duelSpinQData = null; // pregunta normal ya elegida para ese giro (se cachea igual)
 let _wheelRotation = 0; // grados acumulados, para que cada giro sume vueltas visualmente
+let _duelTimer = null; // interval del cronómetro de 1 minuto por pregunta
+const DUEL_TIME_TOTAL = 60; // segundos por pregunta en el desafío (siempre con tiempo)
 
 function closeDuel(){
   if(_duelUnsub){ _duelUnsub(); _duelUnsub = null; }
+  clearInterval(_duelTimer);
   _duelChallengeId = null;
   _duelLastChallenge = null;
   _duelChosenRule = null;
@@ -2311,6 +2313,7 @@ function openDuel(challengeId){
   _duelBonusQData = null;
   _duelSpinRuleId = null;
   _duelSpinQData = null;
+  clearInterval(_duelTimer);
   showScreen('duel');
   document.getElementById('duelBody').innerHTML = '<div class="picker-empty">Cargando desafío...</div>';
   if(_duelUnsub) _duelUnsub();
@@ -2385,6 +2388,7 @@ function spinWheelToIndex(idx){
 function renderDuel(challenge){
   if(!challenge || challenge.id !== _duelChallengeId) return;
   _duelLastChallenge = challenge;
+  clearInterval(_duelTimer); // se reinicia más abajo solo si corresponde mostrar una pregunta
 
   document.getElementById('duelP1').querySelector('.dp-name').textContent = challenge.player1.name;
   document.getElementById('duelP2').querySelector('.dp-name').textContent = challenge.player2.name;
@@ -2479,6 +2483,7 @@ function renderDuel(challenge){
     html += `<div class="catbadge" style="background:${ruleInfo.color}; margin-bottom:4px;">🎡 ${escapeXml(ruleInfo.name)}</div>`;
   }
   html += `<div class="duel-subtitle">${escapeXml(qdata.catName)}</div>`;
+  html += `<div class="timerbar" id="duelTimerbarWrap"><div class="timerbar-fill" id="duelTimerFill"></div></div>`;
   html += `<div class="qtext">${escapeXml(qdata.q)}</div><div class="options" id="duelOptions"></div><div class="explain" id="duelExplain"></div>`;
   body.innerHTML = html;
 
@@ -2491,11 +2496,38 @@ function renderDuel(challenge){
     btn.addEventListener('click', () => handleDuelAnswer(qdata, btn, opt.isCorrect, isBonus));
     optsWrap.appendChild(btn);
   });
+
+  // Cada pregunta del desafío va siempre con tiempo: 1 minuto. Si se acaba,
+  // cuenta como respuesta incorrecta (se pierde el turno).
+  startDuelTimer(() => handleDuelAnswer(qdata, null, false, isBonus));
+}
+
+function startDuelTimer(onTimeUp){
+  clearInterval(_duelTimer);
+  let timeLeft = DUEL_TIME_TOTAL;
+  const fill = document.getElementById('duelTimerFill');
+  if(!fill) return;
+  fill.style.transition = 'none';
+  fill.style.width = '100%';
+  void fill.offsetWidth;
+  fill.style.transition = 'width 1s linear';
+
+  _duelTimer = setInterval(() => {
+    timeLeft -= 1;
+    const pct = Math.max(0, (timeLeft / DUEL_TIME_TOTAL) * 100);
+    fill.style.width = pct + '%';
+    if(timeLeft <= 0){
+      clearInterval(_duelTimer);
+      onTimeUp();
+    }
+  }, 1000);
 }
 
 async function handleDuelAnswer(qdata, btnEl, isCorrect, isBonus){
+  clearInterval(_duelTimer);
   const optsWrap = document.getElementById('duelOptions');
-  [...optsWrap.children].forEach(b => {
+  if(optsWrap && [...optsWrap.children].some(b => b.disabled)) return; // ya se respondió (o se acabó el tiempo)
+  [...(optsWrap ? optsWrap.children : [])].forEach(b => {
     b.disabled = true;
     if(b.textContent === qdata.options[qdata.correct]) b.classList.add('correct');
     else if(b === btnEl && !isCorrect) b.classList.add('wrong');
