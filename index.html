@@ -845,6 +845,83 @@
   }
   .cr-yourturn{ background:rgba(46,204,113,0.2); color:var(--green); }
   .cr-waiting{ background:rgba(159,176,187,0.18); color:var(--muted); }
+  .cr-newmatch{ background:rgba(255,176,32,0.25); color:var(--accent); }
+
+  .hub-section-title{ margin:18px 0 6px 0; font-size:0.98rem; }
+  .friend-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    background:#0c161d;
+    border:1px solid #2a3c48;
+    border-radius:10px;
+    padding:9px 12px;
+    margin-bottom:8px;
+  }
+  .friend-row .fr-name{ font-weight:600; font-size:0.9rem; }
+  .friend-row button{ padding:6px 12px; font-size:0.78rem; }
+  .challenge-hub-banner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    background:rgba(255,176,32,0.14);
+    border:1px solid var(--accent);
+    border-radius:12px;
+    padding:10px 14px;
+    margin-bottom:14px;
+    cursor:pointer;
+    font-weight:700;
+    font-size:0.88rem;
+  }
+  .challenge-hub-banner .chb-chip{
+    background:var(--accent);
+    color:#1b1306;
+    border-radius:10px;
+    padding:2px 9px;
+    font-size:0.75rem;
+  }
+
+  /* ---------- Ruleta de Reglas para Salvar Vidas ---------- */
+  .wheel-outer{
+    position:relative;
+    width:260px; height:260px;
+    margin:14px auto 18px auto;
+  }
+  .wheel-dial{
+    position:absolute; inset:0;
+    border-radius:50%;
+    border:5px solid #0c161d;
+    box-shadow:0 6px 20px rgba(0,0,0,0.45), inset 0 0 0 2px rgba(255,255,255,0.08);
+  }
+  .wheel-center{
+    position:absolute; left:50%; top:50%;
+    transform:translate(-50%,-50%);
+    width:72px; height:72px;
+    border-radius:50%;
+    background:#0c161d;
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:0.62rem; text-align:center; line-height:1.2;
+    border:3px solid var(--accent);
+    z-index:2;
+  }
+  .wheel-pick{
+    position:absolute;
+    width:44px; height:44px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    border:3px solid rgba(255,255,255,0.9);
+    box-shadow:0 2px 8px rgba(0,0,0,0.5);
+    z-index:3;
+    cursor:pointer;
+    transition:transform 0.15s;
+  }
+  .wheel-pick svg{ width:22px; height:22px; }
+  .wheel-pick:hover{ transform:scale(1.12); }
+  .wheel-pick.disabled{ opacity:0.3; filter:grayscale(1); cursor:default; }
+  .wheel-pick.disabled:hover{ transform:none; }
 
   .rules-grid{
     display:grid;
@@ -1016,8 +1093,7 @@
         <button class="iconbtn" id="btnLogout">Cerrar sesión</button>
       </span>
     </div>
-    <div class="hidden" id="pendingChallengeBanner"></div>
-    <div class="hidden" id="myChallengesBanner"></div>
+    <div class="hidden" id="challengeHubBanner"></div>
     <h2 style="margin-top:16px;">¿Qué querés hacer?</h2>
     <div class="picker-count" id="homeCatsCount"></div>
     <div class="menu-options">
@@ -1060,19 +1136,34 @@
     <div id="searchResults"></div>
   </div>
 
-  <!-- DESAFIAR: elegir rival -->
+  <!-- DESAFIAR: hub de partidas, nuevo desafío y amigos -->
   <div class="card hidden" id="screenChallengeStart">
     <div class="qtop">
-      <h2 style="margin:0;">Desafiar a otro jugador</h2>
+      <h2 style="margin:0;">⚔️ Desafíos</h2>
       <button class="iconbtn" id="btnChallengeStartBack">✕ Volver</button>
     </div>
     <p class="search-hint">Se juega con todos los procedimientos. El que desafía arranca primero. Gana quien junte las 9 Reglas para Salvar Vidas.</p>
-    <div class="field">
-      <label for="challengeDni">DNI del jugador que querés desafiar</label>
-      <input type="text" id="challengeDni" inputmode="numeric" maxlength="8" placeholder="Ej: 30123456">
+
+    <button class="primary" id="btnNewChallengeToggle">➕ Nuevo desafío por DNI</button>
+    <div class="hidden" id="newChallengeForm" style="margin-top:10px;">
+      <div class="field">
+        <label for="challengeDni">DNI del jugador que querés desafiar</label>
+        <input type="text" id="challengeDni" inputmode="numeric" maxlength="8" placeholder="Ej: 30123456">
+      </div>
+      <div class="formerror" id="challengeStartError"></div>
+      <button class="primary" id="btnSendChallenge">Enviar desafío</button>
     </div>
-    <div class="formerror" id="challengeStartError"></div>
-    <button class="primary" id="btnSendChallenge">Enviar desafío</button>
+
+    <h3 class="hub-section-title">🕹️ Seguir jugando</h3>
+    <div id="challengeMatchesList"><div class="picker-empty">Todavía no tenés desafíos. ¡Mandá uno!</div></div>
+
+    <h3 class="hub-section-title">👥 Mis amigos</h3>
+    <div class="namebox">
+      <input type="text" id="friendDni" inputmode="numeric" maxlength="8" placeholder="DNI de tu compañero">
+      <button class="iconbtn" id="btnAddFriend">+ Agregar</button>
+    </div>
+    <div class="formerror" id="friendError"></div>
+    <div id="friendsList"></div>
   </div>
 
   <!-- DUELO -->
@@ -1233,6 +1324,7 @@
 <script src="data.js"></script>
 <script src="search.js"></script>
 <script src="rules.js"></script>
+<script src="rule-category-map.js"></script>
 <script src="challenge.js"></script>
 <script>
 /* ================= STATE ================= */
@@ -1305,7 +1397,11 @@ function init(){
   document.getElementById('optSearch').addEventListener('click', openSearch);
   document.getElementById('optChallenge').addEventListener('click', openChallengeStart);
   document.getElementById('btnChallengeStartBack').addEventListener('click', () => showScreen('home'));
-  document.getElementById('btnSendChallenge').addEventListener('click', handleSendChallenge);
+  document.getElementById('btnNewChallengeToggle').addEventListener('click', () => {
+    document.getElementById('newChallengeForm').classList.toggle('hidden');
+  });
+  document.getElementById('btnSendChallenge').addEventListener('click', () => handleSendChallenge());
+  document.getElementById('btnAddFriend').addEventListener('click', handleAddFriend);
   document.getElementById('btnDuelBack').addEventListener('click', closeDuel);
   document.getElementById('btnSearchBack').addEventListener('click', () => showScreen('home'));
   document.getElementById('btnSearchGo').addEventListener('click', runSearch);
@@ -1761,11 +1857,15 @@ function renderSearchResults(results, query){
 function openChallengeStart(){
   document.getElementById('challengeDni').value = '';
   document.getElementById('challengeStartError').textContent = '';
+  document.getElementById('friendDni').value = '';
+  document.getElementById('friendError').textContent = '';
+  document.getElementById('newChallengeForm').classList.add('hidden');
   showScreen('challengeStart');
+  renderChallengeHub();
 }
 
-async function handleSendChallenge(){
-  const dni = document.getElementById('challengeDni').value.trim();
+async function handleSendChallenge(dniOverride){
+  const dni = dniOverride || document.getElementById('challengeDni').value.trim();
   const errBox = document.getElementById('challengeStartError');
   errBox.textContent = '';
   if(session.isGuest || !session.dni){
@@ -1775,9 +1875,9 @@ async function handleSendChallenge(){
   const btn = document.getElementById('btnSendChallenge');
   btn.disabled = true; btn.textContent = 'Enviando...';
   try{
-    await createChallenge(session.dni, session.displayName, dni);
-    showScreen('home');
-    alert('¡Desafío enviado! Te avisamos acá cuando lo acepte.');
+    const id = await createChallenge(session.dni, session.displayName, dni);
+    // Arranca jugando ya mismo: no hace falta esperar a que el rival acepte.
+    openDuel(id);
   }catch(e){
     errBox.textContent = e.message || 'No se pudo enviar el desafío.';
   }finally{
@@ -1785,58 +1885,51 @@ async function handleSendChallenge(){
   }
 }
 
-async function refreshHomeChallenges(){
-  const pendingBox = document.getElementById('pendingChallengeBanner');
-  const mineBox = document.getElementById('myChallengesBanner');
-  pendingBox.classList.add('hidden'); pendingBox.innerHTML = '';
-  mineBox.classList.add('hidden'); mineBox.innerHTML = '';
+async function handleAddFriend(){
+  const dni = document.getElementById('friendDni').value.trim();
+  const errBox = document.getElementById('friendError');
+  errBox.textContent = '';
+  const btn = document.getElementById('btnAddFriend');
+  btn.disabled = true;
   try{
-    const [pending, mine] = await Promise.all([
-      listPendingChallenges(session.dni),
-      listMyChallenges(session.dni)
+    await addFriend(session.dni, dni);
+    document.getElementById('friendDni').value = '';
+    await renderChallengeHub();
+  }catch(e){
+    errBox.textContent = e.message || 'No se pudo agregar al compañero.';
+  }finally{
+    btn.disabled = false;
+  }
+}
+
+async function renderChallengeHub(){
+  const matchesBox = document.getElementById('challengeMatchesList');
+  const friendsBox = document.getElementById('friendsList');
+  try{
+    const [mine, friends] = await Promise.all([
+      listMyChallenges(session.dni),
+      listFriends(session.dni)
     ]);
 
-    if(pending.length > 0){
-      pendingBox.classList.remove('hidden');
-      pendingBox.innerHTML = pending.map(ch => `
-        <div class="challenge-banner">
-          <div class="cb-title">⚔️ ${escapeXml(ch.challengerName)} te desafió a un duelo</div>
-          <div class="cb-row">
-            <button class="primary" data-accept="${ch.id}">Aceptar</button>
-            <button class="secondary" data-decline="${ch.id}" style="margin-top:0;">Rechazar</button>
-          </div>
-        </div>
-      `).join('');
-      pendingBox.querySelectorAll('[data-accept]').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          btn.disabled = true;
-          try{
-            await acceptChallenge(btn.dataset.accept);
-            openDuel(btn.dataset.accept);
-          }catch(e){ alert('No se pudo aceptar el desafío.'); btn.disabled = false; }
-        });
-      });
-      pendingBox.querySelectorAll('[data-decline]').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          btn.disabled = true;
-          try{ await declineChallenge(btn.dataset.decline); refreshHomeChallenges(); }
-          catch(e){ btn.disabled = false; }
-        });
-      });
-    }
+    const active = mine.filter(c => c.status === 'active')
+      .sort((a, b) => (b.createdAt ? 1 : 0) - (a.createdAt ? 1 : 0));
+    const finished = mine.filter(c => c.status === 'finished').slice(0, 6);
 
-    const active = mine.filter(c => c.status === 'active');
-    const finished = mine.filter(c => c.status === 'finished').slice(0, 5);
-    if(active.length > 0 || finished.length > 0){
-      mineBox.classList.remove('hidden');
-      let html = '<h3 style="margin:14px 0 6px 0; font-size:0.95rem;">⚔️ Mis desafíos</h3><div class="challenge-list">';
+    if(active.length === 0 && finished.length === 0){
+      matchesBox.innerHTML = '<div class="picker-empty">Todavía no tenés desafíos. ¡Mandá uno!</div>';
+    } else {
+      let html = '<div class="challenge-list">';
       active.forEach(ch => {
         const mySlot = slotForDni(ch, session.dni);
         const rivalName = mySlot === 'player1' ? ch.player2.name : ch.player1.name;
         const yourTurn = ch.currentTurn === session.dni;
+        const isNew = mySlot === 'player2' && !(ch.answers || []).some(a => a.playerDni === session.dni);
+        let badge = yourTurn ? 'Tu turno' : 'Esperando al rival';
+        let cls = yourTurn ? 'cr-yourturn' : 'cr-waiting';
+        if(isNew){ badge = '⚔️ ¡Nuevo desafío!'; cls = 'cr-newmatch'; }
         html += `<div class="challenge-row" data-open="${ch.id}">
           <span>vs ${escapeXml(rivalName)}</span>
-          <span class="cr-badge ${yourTurn ? 'cr-yourturn' : 'cr-waiting'}">${yourTurn ? 'Tu turno' : 'Esperando al rival'}</span>
+          <span class="cr-badge ${cls}">${badge}</span>
         </div>`;
       });
       finished.forEach(ch => {
@@ -1849,10 +1942,40 @@ async function refreshHomeChallenges(){
         </div>`;
       });
       html += '</div>';
-      mineBox.innerHTML = html;
-      mineBox.querySelectorAll('[data-open]').forEach(row => {
+      matchesBox.innerHTML = html;
+      matchesBox.querySelectorAll('[data-open]').forEach(row => {
         row.addEventListener('click', () => openDuel(row.dataset.open));
       });
+    }
+
+    if(friends.length === 0){
+      friendsBox.innerHTML = '<div class="picker-empty">Todavía no agregaste compañeros.</div>';
+    } else {
+      friendsBox.innerHTML = friends.map(f => `
+        <div class="friend-row">
+          <span class="fr-name">${escapeXml(f.name)}</span>
+          <button class="primary" data-challenge-friend="${escapeXml(f.dni)}">⚔️ Desafiar</button>
+        </div>
+      `).join('');
+      friendsBox.querySelectorAll('[data-challenge-friend]').forEach(btn => {
+        btn.addEventListener('click', () => handleSendChallenge(btn.dataset.challengeFriend));
+      });
+    }
+  }catch(e){
+    console.error('No se pudo cargar el panel de desafíos', e);
+  }
+}
+
+async function refreshHomeChallenges(){
+  const box = document.getElementById('challengeHubBanner');
+  box.classList.add('hidden'); box.innerHTML = '';
+  try{
+    const mine = await listMyChallenges(session.dni);
+    const yourTurnCount = mine.filter(c => c.status === 'active' && c.currentTurn === session.dni).length;
+    if(yourTurnCount > 0){
+      box.classList.remove('hidden');
+      box.innerHTML = `<span>⚔️ Tenés desafíos esperando tu jugada</span><span class="chb-chip">${yourTurnCount}</span>`;
+      box.onclick = openChallengeStart;
     }
   }catch(e){
     console.error('No se pudieron cargar los desafíos', e);
@@ -1862,17 +1985,20 @@ async function refreshHomeChallenges(){
 let _duelUnsub = null;
 let _duelChallengeId = null;
 let _duelChosenRule = null; // elegida localmente, hasta responder la pregunta de bonus
+let _duelBonusQData = null; // pregunta de bonus ya elegida (se cachea para no cambiar en cada re-render)
 
 function closeDuel(){
   if(_duelUnsub){ _duelUnsub(); _duelUnsub = null; }
   _duelChallengeId = null;
   _duelChosenRule = null;
+  _duelBonusQData = null;
   showScreen('home');
 }
 
 function openDuel(challengeId){
   _duelChallengeId = challengeId;
   _duelChosenRule = null;
+  _duelBonusQData = null;
   showScreen('duel');
   document.getElementById('duelBody').innerHTML = '<div class="picker-empty">Cargando desafío...</div>';
   if(_duelUnsub) _duelUnsub();
@@ -1897,20 +2023,35 @@ function renderRuleBadgesHTML(wonIds, opts){
   }).join('');
 }
 
+// Ruleta circular de las 9 Reglas para Salvar Vidas, para elegir cuál intentar
+// después de 4 respuestas correctas seguidas (estilo "Elige un personaje" de
+// Preguntados, pero con forma de ruleta y los colores/temas de nuestras reglas).
+function renderRuleWheelHTML(wonIds){
+  wonIds = wonIds || [];
+  const n = LIFE_RULES.length;
+  const step = 360 / n;
+  const stops = LIFE_RULES.map((r, i) => `${r.color} ${i*step}deg ${(i+1)*step}deg`).join(', ');
+  const radius = 92;
+  const picks = LIFE_RULES.map((r, i) => {
+    const won = wonIds.includes(r.id);
+    const angleDeg = i * step + step / 2;
+    const rad = angleDeg * Math.PI / 180;
+    const x = 130 + radius * Math.sin(rad) - 22;
+    const y = 130 - radius * Math.cos(rad) - 22;
+    const cls = ['wheel-pick']; if(won) cls.push('disabled');
+    const attr = won ? 'disabled' : `data-pick-rule="${r.id}"`;
+    return `<button type="button" class="${cls.join(' ')}" ${attr}
+      style="left:${x}px; top:${y}px; background:${won ? '#2a3c48' : r.color};" title="${escapeXml(r.name)}">${r.icon}</button>`;
+  }).join('');
+  return `<div class="wheel-outer">
+    <div class="wheel-dial" style="background:conic-gradient(${stops});"></div>
+    <div class="wheel-center">ELEGÍ<br>TU REGLA</div>
+    ${picks}
+  </div>`;
+}
+
 function renderDuel(challenge){
   if(!challenge || challenge.id !== _duelChallengeId) return;
-
-  if(challenge.status === 'declined'){
-    document.getElementById('duelBody').innerHTML = '<div class="picker-empty">El rival rechazó este desafío.</div>';
-    document.getElementById('duelRulesP1').innerHTML = '';
-    document.getElementById('duelRulesP2').innerHTML = '';
-    document.getElementById('duelLog').innerHTML = '';
-    return;
-  }
-  if(challenge.status === 'pending'){
-    document.getElementById('duelBody').innerHTML = '<div class="picker-empty">Esperando a que el rival acepte el desafío...</div>';
-    return;
-  }
 
   document.getElementById('duelP1').querySelector('.dp-name').textContent =
     `${challenge.player1.name} (${(challenge.player1.rulesWon||[]).length}/9)`;
@@ -1952,30 +2093,31 @@ function renderDuel(challenge){
 
   if(challenge.pendingRuleChoice && !_duelChosenRule){
     body.innerHTML = `
-      <div style="font-weight:700; margin-bottom:8px;">¡4 respuestas seguidas! Elegí por cuál Regla para Salvar Vidas vas a jugar:</div>
-      <div class="rules-grid" id="duelPicker"></div>
+      <div style="font-weight:700; margin-bottom:4px; text-align:center;">¡4 respuestas seguidas! 🎉</div>
+      <div style="color:var(--muted); font-size:0.85rem; text-align:center;">Girá y elegí por cuál Regla para Salvar Vidas vas a jugar:</div>
+      ${renderRuleWheelHTML(me.rulesWon)}
     `;
-    document.getElementById('duelPicker').innerHTML = renderRuleBadgesHTML(me.rulesWon, { pickable: true });
-    document.getElementById('duelPicker').querySelectorAll('[data-pick-rule]').forEach(el => {
+    body.querySelectorAll('[data-pick-rule]').forEach(el => {
       el.addEventListener('click', () => {
         _duelChosenRule = el.dataset.pickRule;
+        _duelBonusQData = pickBonusQuestion(_duelChosenRule);
         renderDuel(challenge);
       });
     });
     return;
   }
 
-  const qdata = resolveQueueRef(challenge.queue[challenge.currentIndex]);
+  const isBonus = !!_duelChosenRule;
+  const qdata = isBonus ? _duelBonusQData : resolveQueueRef(challenge.queue[challenge.currentIndex]);
   if(!qdata){
     body.innerHTML = '<div class="picker-empty">Cargando siguiente pregunta...</div>';
     return;
   }
-  const isBonus = !!_duelChosenRule;
   const ruleInfo = isBonus ? getLifeRuleById(_duelChosenRule) : null;
 
   let html = '';
   if(isBonus){
-    html += `<div class="catbadge" style="background:${ruleInfo.color}; margin-bottom:10px;">Pregunta por la regla: ${escapeXml(ruleInfo.name)}</div>`;
+    html += `<div class="catbadge" style="background:${ruleInfo.color}; margin-bottom:10px;">🏅 Jugás por: ${escapeXml(ruleInfo.name)}</div>`;
   } else {
     html += `<div class="catbadge" style="background:${qdata.catColor}; margin-bottom:10px;">${escapeXml(qdata.catName)}</div>`;
   }
@@ -2007,6 +2149,7 @@ async function handleDuelAnswer(qdata, btnEl, isCorrect, isBonus){
 
   const ruleId = _duelChosenRule;
   _duelChosenRule = null;
+  _duelBonusQData = null;
   try{
     await submitChallengeAnswer(_duelChallengeId, session.dni, isCorrect, isBonus, ruleId);
   }catch(e){

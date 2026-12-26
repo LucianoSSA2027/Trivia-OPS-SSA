@@ -43,6 +43,23 @@ function resolveQueueRef(ref){
   };
 }
 
+// Elige una pregunta "de bonus" relacionada al tema de la regla de vida elegida
+// (ver rule-category-map.js). Se elige en el momento, del lado del cliente: no
+// hace falta que viaje por la cola compartida porque solo la juega quien eligió
+// la regla. Si por algún motivo no hay mapeo cargado, cae en una pregunta cualquiera.
+function pickBonusQuestion(ruleId){
+  let catIds = (typeof RULE_CATEGORY_MAP !== 'undefined' && RULE_CATEGORY_MAP[ruleId]) || [];
+  let pool = CATEGORIES.filter(c => catIds.includes(c.id));
+  if(pool.length === 0) pool = CATEGORIES; // respaldo, no debería pasar
+  const cat = pool[Math.floor(Math.random() * pool.length)];
+  const qIdx = Math.floor(Math.random() * cat.questions.length);
+  const q = cat.questions[qIdx];
+  return {
+    catId: cat.id, catName: cat.name, catColor: cat.color,
+    q: q.q, options: q.options, correct: q.correct, explanation: q.explanation
+  };
+}
+
 function challengesCol(){
   return fbDb.collection('challenges');
 }
@@ -65,7 +82,9 @@ async function createChallenge(challengerDni, challengerName, challengedDniRaw){
   const doc = {
     challengerDni, challengerName,
     challengedDni, challengedName: rivalProfile.displayName || challengedDni,
-    status: 'pending',
+    // Arranca activo de una: el que desafía ya puede jugar su turno de inmediato,
+    // no hace falta esperar a que el rival "acepte" (se pierde tiempo si no).
+    status: 'active',
     createdAt: firebase.firestore.FieldValue.serverTimestamp(),
     currentTurn: challengerDni,
     currentIndex: 0,
@@ -82,16 +101,6 @@ async function createChallenge(challengerDni, challengerName, challengedDniRaw){
   return ref.id;
 }
 
-async function listPendingChallenges(dni){
-  const snap = await challengesCol()
-    .where('challengedDni', '==', dni)
-    .where('status', '==', 'pending')
-    .get();
-  const list = [];
-  snap.forEach(d => list.push({ id: d.id, ...d.data() }));
-  return list;
-}
-
 async function listMyChallenges(dni){
   // activos o recién terminados donde participa el jugador (como challenger o challenged)
   const [asP1, asP2] = await Promise.all([
@@ -104,14 +113,37 @@ async function listMyChallenges(dni){
   return Array.from(map.values());
 }
 
-async function acceptChallenge(challengeId){
-  const ref = challengesCol().doc(challengeId);
-  await ref.update({ status: 'active' });
+// ----- Amigos (para desafiar rápido sin tipear el DNI cada vez) -----
+function friendsCol(dni){
+  return fbDb.collection('users').doc(dni).collection('friends');
 }
 
-async function declineChallenge(challengeId){
-  const ref = challengesCol().doc(challengeId);
-  await ref.update({ status: 'declined' });
+async function addFriend(myDni, friendDniRaw){
+  const friendDni = (friendDniRaw || '').trim();
+  if(!/^[0-9]{7,8}$/.test(friendDni)){
+    throw new Error('Ingresá un DNI válido (7 u 8 dígitos).');
+  }
+  if(friendDni === myDni){
+    throw new Error('No podés agregarte a vos mismo.');
+  }
+  const profile = await getUserProfile(friendDni);
+  if(!profile){
+    throw new Error('No existe ningún jugador registrado con ese DNI.');
+  }
+  await friendsCol(myDni).doc(friendDni).set({
+    dni: friendDni,
+    name: profile.displayName || friendDni,
+    addedAt: firebase.firestore.FieldValue.serverTimestamp()
+  });
+  return { dni: friendDni, name: profile.displayName || friendDni };
+}
+
+async function listFriends(myDni){
+  const snap = await friendsCol(myDni).get();
+  const list = [];
+  snap.forEach(d => list.push(d.data()));
+  list.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+  return list;
 }
 
 async function getChallenge(challengeId){
