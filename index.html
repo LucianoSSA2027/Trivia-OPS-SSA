@@ -1058,7 +1058,7 @@
     border-radius:50%;
     border:9px solid #fff;
     box-shadow:0 12px 30px rgba(0,0,0,0.32), inset 0 0 0 2px rgba(0,0,0,0.08);
-    transition:transform 2.2s cubic-bezier(0.17,0.84,0.44,1);
+    transition:transform 3.2s cubic-bezier(0.17,0.84,0.44,1);
   }
   .wheel-pointer{
     position:absolute; left:50%; top:-20px; transform:translateX(-50%);
@@ -1409,7 +1409,6 @@
         </div>
       </div>
     </div>
-    <div class="duel-log" id="duelLog"></div>
   </div>
 
   <!-- PICKER (selección de procedimientos) -->
@@ -2499,7 +2498,7 @@ function spinWheelToIndex(idx){
   const desiredMod = ((360 - wedgeCenter) % 360 + 360) % 360;
   let delta = desiredMod - currentMod;
   if(delta < 0) delta += 360;
-  _wheelRotation += 360 * 4 + delta; // unas vueltas extra, para que se vea bien
+  _wheelRotation += 360 * 2 + delta; // pocas vueltas, para que se alcancen a ver las reglas que van pasando
   const dial = document.getElementById('wheelDial');
   if(dial) dial.style.transform = `rotate(${_wheelRotation}deg)`;
 }
@@ -2517,8 +2516,6 @@ function renderDuel(challenge){
   document.getElementById('duelScoreP2').textContent = (challenge.player2.rulesWon || []).length;
   document.getElementById('duelRulesP1').innerHTML = renderMiniRulesHTML(challenge.player1.rulesWon);
   document.getElementById('duelRulesP2').innerHTML = renderMiniRulesHTML(challenge.player2.rulesWon);
-
-  renderDuelLog(challenge);
 
   const body = document.getElementById('duelBody');
 
@@ -2667,20 +2664,6 @@ async function handleDuelAnswer(qdata, btnEl, isCorrect, isBonus){
     console.error('No se pudo registrar la respuesta', e);
     alert('No se pudo registrar tu respuesta (revisá tu conexión). Probá de nuevo.');
   }
-}
-
-function renderDuelLog(challenge){
-  const log = document.getElementById('duelLog');
-  const answers = challenge.answers || [];
-  if(answers.length === 0){ log.innerHTML = ''; return; }
-  const last = answers.slice(-8).reverse();
-  log.innerHTML = last.map(a => {
-    const name = (a.playerDni === challenge.player1.dni) ? challenge.player1.name : challenge.player2.name;
-    const cls = a.correct ? 'dl-ok' : 'dl-bad';
-    const ruleDef = a.ruleId ? getLifeRuleById(a.ruleId) : null;
-    const tag = a.isBonus ? ` (regla: ${escapeXml(ruleDef ? ruleDef.name : '?')})` : '';
-    return `<div class="${cls}">${a.correct ? '✔' : '✘'} ${escapeXml(name)}${tag}</div>`;
-  }).join('');
 }
 
 /* ================= PICKER (selección de procedimientos) ================= */
