@@ -213,6 +213,16 @@
   .picker-row .pname{ flex:1; font-size:0.9rem; line-height:1.3; }
   .picker-row .pcount{ color:var(--muted); font-size:0.75rem; flex:0 0 auto; }
   .picker-empty{ color:var(--muted); text-align:center; padding:20px 0; }
+  .search-list-row{
+    background:#0c161d;
+    border:1px solid #2a3c48;
+    border-radius:10px;
+    padding:12px 14px;
+    cursor:pointer;
+    font-size:0.92rem;
+    line-height:1.35;
+  }
+  .search-list-row:hover{ border-color:var(--accent); color:var(--accent); }
   button.primary{
     width:100%;
     background: linear-gradient(135deg, var(--accent), #ff8c20);
@@ -1289,16 +1299,26 @@
   <!-- BUSCADOR (consulta de procedimientos, texto completo) -->
   <div class="card hidden" id="screenSearch">
     <div class="qtop">
-      <h2 style="margin:0;">Consultar procedimientos</h2>
+      <h2 style="margin:0;" id="searchTitle">Consultar un procedimiento</h2>
       <button class="iconbtn" id="btnSearchBack">✕ Volver</button>
     </div>
-    <p class="search-hint">No hace falta que sepas de qué procedimiento es. Escribí tu consulta como se te ocurra, por ejemplo: <i>"a qué altura es trabajo en altura"</i> o <i>"cada cuánto se calibra el alcoholímetro"</i>.</p>
-    <div class="namebox">
-      <input type="text" id="searchInput" placeholder="Escribí tu consulta...">
-      <button class="iconbtn" id="btnSearchGo">Buscar</button>
+
+    <!-- Paso 1: elegir el procedimiento de una lista (por nombre) -->
+    <div id="searchListView">
+      <p class="search-hint">Elegí el procedimiento que querés leer. Podés filtrar la lista escribiendo parte de su nombre.</p>
+      <input type="text" id="searchListFilter" placeholder="Filtrar por nombre (ej: excavación, altura, izaje)...">
+      <div class="picker-count" id="searchListCount"></div>
+      <div class="picker-list" id="searchListResults" style="max-height:480px;"></div>
     </div>
-    <div class="search-status" id="searchStatus"></div>
-    <div id="searchResults"></div>
+
+    <!-- Paso 2: leer el procedimiento elegido, con buscador de palabras clave adentro -->
+    <div class="hidden" id="searchDetailView">
+      <button class="iconbtn" id="btnSearchDetailBack" style="margin-bottom:10px;">← Elegir otro procedimiento</button>
+      <h3 id="searchDetailTitle" style="margin:0 0 10px 0;"></h3>
+      <input type="text" id="searchInput" placeholder="Buscar una palabra clave dentro de este procedimiento...">
+      <div class="search-status" id="searchStatus"></div>
+      <div id="searchResults"></div>
+    </div>
   </div>
 
   <!-- DESAFIAR: hub de partidas, nuevo desafío y amigos -->
@@ -1650,10 +1670,9 @@ function init(){
   document.getElementById('btnAddFriend').addEventListener('click', handleAddFriend);
   document.getElementById('btnDuelBack').addEventListener('click', closeDuel);
   document.getElementById('btnSearchBack').addEventListener('click', () => showScreen('home'));
-  document.getElementById('btnSearchGo').addEventListener('click', runSearch);
-  document.getElementById('searchInput').addEventListener('keydown', (e) => {
-    if(e.key === 'Enter') runSearch();
-  });
+  document.getElementById('searchListFilter').addEventListener('input', renderSearchList);
+  document.getElementById('btnSearchDetailBack').addEventListener('click', showSearchListView);
+  document.getElementById('searchInput').addEventListener('input', runSearch);
   document.getElementById('btnPickerBack').addEventListener('click', () => showScreen('home'));
   document.getElementById('btnPlay').addEventListener('click', startGame);
   document.getElementById('timedOffBtn').addEventListener('click', () => setTimedModeUI(false));
@@ -2096,55 +2115,121 @@ async function openStats(){
   });
 }
 
-/* ================= BUSCADOR (consulta de procedimientos) ================= */
+/* ================= BUSCADOR (consulta de procedimientos) =================
+   Rediseñado a pedido: antes se buscaba por consulta libre contra TODOS los
+   procedimientos a la vez, pero una palabra muy común (ej. "trabajo") hacía
+   que ganaran procedimientos que no tenían nada que ver, tapando al que la
+   persona realmente buscaba. Ahora es más simple y predecible: primero elegís
+   el procedimiento exacto de una lista (filtrable por nombre), y una vez
+   adentro, buscás palabras clave SOLO dentro de ese procedimiento. */
 let _searchCorpusCache = null;
+let _searchCurrentId = null;
 
-function openSearch(){
+async function openSearch(){
   showScreen('search');
-  document.getElementById('searchStatus').textContent = '';
-  document.getElementById('searchResults').innerHTML = '';
-  document.getElementById('searchInput').focus();
-}
-
-async function runSearch(){
-  const q = document.getElementById('searchInput').value.trim();
-  const status = document.getElementById('searchStatus');
-  const wrap = document.getElementById('searchResults');
-  if(!q){ status.textContent = 'Escribí algo para buscar.'; wrap.innerHTML = ''; return; }
-
-  wrap.innerHTML = '';
+  document.getElementById('searchListFilter').value = '';
+  document.getElementById('searchListCount').textContent = 'Cargando procedimientos...';
+  document.getElementById('searchListResults').innerHTML = '';
+  showSearchListView();
   try{
-    if(!_searchCorpusCache){
-      status.textContent = 'Cargando procedimientos (puede tardar unos segundos la primera vez)...';
-      _searchCorpusCache = await loadProceduresCorpus();
-    }
-    status.textContent = 'Buscando...';
-    const results = searchProcedures(_searchCorpusCache, q, { maxResults: 6, maxFragmentsPerResult: 2 });
-    status.textContent = results.length
-      ? `Encontramos contenido relacionado en ${results.length} procedimiento${results.length===1?'':'s'}:`
-      : 'No encontramos nada relacionado en los procedimientos. Probá con otras palabras.';
-    renderSearchResults(results, q);
+    if(!_searchCorpusCache) _searchCorpusCache = await loadProceduresCorpus();
+    renderSearchList();
   }catch(e){
-    status.textContent = 'No se pudo cargar el buscador (revisá tu conexión a internet) e intentá de nuevo.';
+    document.getElementById('searchListCount').textContent = 'No se pudieron cargar los procedimientos (revisá tu conexión a internet).';
   }
 }
 
-function renderSearchResults(results, query){
+function showSearchListView(){
+  _searchCurrentId = null;
+  document.getElementById('searchDetailView').classList.add('hidden');
+  document.getElementById('searchListView').classList.remove('hidden');
+  document.getElementById('searchTitle').textContent = 'Consultar un procedimiento';
+}
+
+function renderSearchList(){
+  const wrap = document.getElementById('searchListResults');
+  const countBox = document.getElementById('searchListCount');
+  if(!_searchCorpusCache){ wrap.innerHTML = ''; return; }
+
+  const filterRaw = document.getElementById('searchListFilter').value.trim();
+  const filterNorm = normalizeText(filterRaw);
+
+  const entries = Object.keys(_searchCorpusCache)
+    .map(id => ({ id, name: _searchCorpusCache[id].name }))
+    .filter(e => !filterNorm || normalizeText(e.name).includes(filterNorm))
+    .sort((a, b) => a.name.localeCompare(b.name));
+
+  countBox.textContent = `${entries.length} procedimiento${entries.length===1?'':'s'}${filterRaw ? ' que coinciden' : ' disponibles'}`;
+
+  wrap.innerHTML = '';
+  if(entries.length === 0){
+    wrap.innerHTML = '<div class="picker-empty">No encontramos ningún procedimiento con ese nombre.</div>';
+    return;
+  }
+  entries.forEach(e => {
+    const row = document.createElement('div');
+    row.className = 'search-list-row';
+    row.textContent = e.name;
+    row.addEventListener('click', () => openProcedureDetail(e.id));
+    wrap.appendChild(row);
+  });
+}
+
+function openProcedureDetail(id){
+  const proc = _searchCorpusCache[id];
+  if(!proc) return;
+  _searchCurrentId = id;
+  document.getElementById('searchTitle').textContent = 'Consultar un procedimiento';
+  document.getElementById('searchDetailTitle').textContent = proc.name;
+  document.getElementById('searchListView').classList.add('hidden');
+  document.getElementById('searchDetailView').classList.remove('hidden');
+  document.getElementById('searchInput').value = '';
+  document.getElementById('searchStatus').textContent = '';
+  renderProcedureText('');
+  document.getElementById('searchInput').focus();
+}
+
+function runSearch(){
+  const q = document.getElementById('searchInput').value.trim();
+  renderProcedureText(q);
+}
+
+function renderProcedureText(query){
+  const proc = _searchCorpusCache[_searchCurrentId];
+  const status = document.getElementById('searchStatus');
   const wrap = document.getElementById('searchResults');
   wrap.innerHTML = '';
-  results.forEach(r => {
-    const catDef = CATEGORIES.find(c => c.id === r.id);
-    const color = catDef ? catDef.color : '#5a6672';
+  if(!proc) return;
+
+  const paras = splitParagraphs(proc.text);
+
+  if(!query){
+    status.textContent = `Texto completo (${paras.length} párrafos). Escribí una palabra arriba para buscarla acá adentro.`;
+    paras.forEach(p => {
+      const box = document.createElement('div');
+      box.className = 'search-fragment';
+      box.textContent = p;
+      wrap.appendChild(box);
+    });
+    return;
+  }
+
+  const { keywords, phrase } = extractKeywords(query);
+  if(keywords.length === 0){
+    status.textContent = 'Escribí al menos una palabra para buscar.';
+    return;
+  }
+  const matches = paras.filter(p => scoreText(normalizeText(p), keywords, phrase) > 0);
+
+  if(matches.length === 0){
+    status.textContent = 'No encontramos esa palabra en este procedimiento. Probá con otro término.';
+    return;
+  }
+  status.textContent = `Encontramos ${matches.length} párrafo${matches.length===1?'':'s'} con esa palabra:`;
+  matches.forEach(p => {
     const box = document.createElement('div');
-    box.className = 'search-result';
-    const fragsHtml = r.fragments.map(f => {
-      const trimmed = trimToContext(f, query, 500);
-      return `<div class="search-fragment">${highlightFragment(trimmed, query)}</div>`;
-    }).join('');
-    box.innerHTML = `
-      <div class="sr-title"><span class="dot" style="background:${color}"></span>${escapeXml(r.name)}</div>
-      ${fragsHtml}
-    `;
+    box.className = 'search-fragment';
+    box.innerHTML = highlightFragment(p, query);
     wrap.appendChild(box);
   });
 }
