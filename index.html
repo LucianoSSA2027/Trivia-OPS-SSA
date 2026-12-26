@@ -106,6 +106,63 @@
     font-size:0.9rem;
   }
 
+  .hidden-real-input{ display:none; }
+  .timed-mode-box{
+    margin:10px 0 18px 0;
+    padding:14px;
+    border-radius:12px;
+    background:var(--panel2);
+    border:1px solid #2a3c48;
+  }
+  .timed-mode-label{ font-weight:700; margin-bottom:10px; }
+  .timed-toggle-row{ display:flex; gap:8px; }
+  .timed-toggle-btn{
+    flex:1;
+    padding:12px 8px;
+    border-radius:10px;
+    border:2px solid #2a3c48;
+    background:var(--panel);
+    color:var(--muted);
+    font-weight:700;
+    font-size:0.95rem;
+    cursor:pointer;
+    transition:border-color .15s, color .15s, background .15s;
+  }
+  .timed-toggle-btn.is-active{
+    border-color:var(--green);
+    color:var(--green);
+    background:rgba(46,204,113,0.12);
+  }
+  .timed-toggle-btn.is-active.timed-on{
+    border-color:var(--accent);
+    color:var(--accent);
+    background:rgba(255,176,32,0.12);
+  }
+  .timed-seconds-row{ display:flex; gap:8px; margin-top:10px; }
+  .timed-sec-btn{
+    flex:1;
+    padding:10px 6px;
+    border-radius:10px;
+    border:2px solid #2a3c48;
+    background:var(--panel);
+    color:var(--muted);
+    font-weight:700;
+    font-size:0.9rem;
+    cursor:pointer;
+    transition:border-color .15s, color .15s, background .15s;
+  }
+  .timed-sec-btn.is-active{
+    border-color:var(--accent);
+    color:var(--accent);
+    background:rgba(255,176,32,0.12);
+  }
+  .timed-note{
+    text-align:center;
+    margin-top:10px;
+    color:var(--muted);
+    font-size:0.9rem;
+  }
+
   /* ---------- Picker ---------- */
   .picker-toolbar{
     display:flex;
@@ -1236,7 +1293,7 @@
     <p class="search-hint">Se juega con todos los procedimientos. El que desafía arranca primero. Gana quien junte las 9 Reglas para Salvar Vidas.</p>
     <div class="picker-count" id="challengeSlots"></div>
 
-    <button class="primary" id="btnNewChallengeToggle">➕ Nuevo desafío por DNI</button>
+    <button class="primary" id="btnNewChallengeToggle">➕ Desafiar a nuevo jugador</button>
     <div class="hidden" id="newChallengeForm" style="margin-top:10px;">
       <div class="field">
         <label for="challengeDni">DNI del jugador que querés desafiar</label>
@@ -1308,18 +1365,22 @@
         <option value="20">20</option>
       </select>
     </div>
-    <div class="rounds-select" id="timedModeWrap">
-      <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
-        <input type="checkbox" id="timedModeCheckbox">
-        ⏱️ Jugar con tiempo por pregunta
-      </label>
-      <select id="timePerQSelect" disabled>
-        <option value="10">10 seg</option>
-        <option value="15">15 seg</option>
-        <option value="20" selected>20 seg</option>
+    <div class="timed-mode-box" id="timedModeWrap">
+      <div class="timed-mode-label">⏱️ ¿Jugar con tiempo por pregunta?</div>
+      <div class="timed-toggle-row">
+        <button type="button" class="timed-toggle-btn" id="timedOffBtn">🚫 Sin tiempo</button>
+        <button type="button" class="timed-toggle-btn" id="timedOnBtn">⏱️ Con tiempo</button>
+      </div>
+      <div class="timed-seconds-row hidden" id="timedSecondsRow">
+        <button type="button" class="timed-sec-btn" data-sec="30">30 seg</button>
+        <button type="button" class="timed-sec-btn" data-sec="60">1 min</button>
+        <button type="button" class="timed-sec-btn" data-sec="120">2 min</button>
+      </div>
+      <input type="checkbox" id="timedModeCheckbox" class="hidden-real-input">
+      <select id="timePerQSelect" class="hidden-real-input">
         <option value="30">30 seg</option>
-        <option value="45">45 seg</option>
-        <option value="60">60 seg</option>
+        <option value="60" selected>1 min</option>
+        <option value="120">2 min</option>
       </select>
     </div>
     <button class="primary" id="btnPlay">Jugar</button>
@@ -1335,6 +1396,7 @@
       <div class="next-q-ic">📝</div>
     </div>
     <button class="primary" id="btnSpin">Contestar pregunta</button>
+    <div class="timed-note hidden" id="wheelTimedNote"></div>
     <button class="secondary hidden" id="btnFinishTrainingWheel" style="margin-top:10px;">🏁 Finalizar entrenamiento</button>
   </div>
 
@@ -1575,8 +1637,10 @@ function init(){
   });
   document.getElementById('btnPickerBack').addEventListener('click', () => showScreen('home'));
   document.getElementById('btnPlay').addEventListener('click', startGame);
-  document.getElementById('timedModeCheckbox').addEventListener('change', (e) => {
-    document.getElementById('timePerQSelect').disabled = !e.target.checked;
+  document.getElementById('timedOffBtn').addEventListener('click', () => setTimedModeUI(false));
+  document.getElementById('timedOnBtn').addEventListener('click', () => setTimedModeUI(true));
+  document.querySelectorAll('.timed-sec-btn').forEach(btn => {
+    btn.addEventListener('click', () => setTimedModeUI(true, parseInt(btn.dataset.sec, 10)));
   });
   document.getElementById('btnSelectAll').addEventListener('click', () => {
     CATEGORIES.forEach(c => selectedCatIds.add(c.id));
@@ -2449,6 +2513,36 @@ function renderDuelLog(challenge){
 }
 
 /* ================= PICKER (selección de procedimientos) ================= */
+// Toggle visual claro de "sin tiempo" / "con tiempo" + los 3 tiempos posibles
+// (30 seg, 1 min, 2 min). Maneja los inputs reales (ocultos) que lee startGame().
+function setTimedModeUI(isTimed, seconds){
+  const checkbox = document.getElementById('timedModeCheckbox');
+  const select = document.getElementById('timePerQSelect');
+  const offBtn = document.getElementById('timedOffBtn');
+  const onBtn = document.getElementById('timedOnBtn');
+  const secondsRow = document.getElementById('timedSecondsRow');
+
+  if(seconds) select.value = String(seconds);
+  checkbox.checked = isTimed;
+
+  offBtn.classList.toggle('is-active', !isTimed);
+  onBtn.classList.toggle('is-active', isTimed);
+  onBtn.classList.toggle('timed-on', true);
+  secondsRow.classList.toggle('hidden', !isTimed);
+
+  document.querySelectorAll('.timed-sec-btn').forEach(btn => {
+    btn.classList.toggle('is-active', isTimed && btn.dataset.sec === select.value);
+  });
+}
+
+function formatTimePerQ(totalSeconds){
+  if(totalSeconds >= 60){
+    const min = totalSeconds / 60;
+    return min === 1 ? '1 minuto' : `${min} minutos`;
+  }
+  return `${totalSeconds} segundos`;
+}
+
 // Se usa solo para "Entrenamiento personal": ahí sí elegís vos los procedimientos.
 function openPicker(){
   state.mode = 'training';
@@ -2458,9 +2552,8 @@ function openPicker(){
   document.getElementById('btnPlay').textContent = 'Entrenar';
   document.getElementById('roundsSelectWrap').classList.add('hidden');
   document.getElementById('timedModeWrap').classList.remove('hidden');
-  document.getElementById('timedModeCheckbox').checked = false;
-  document.getElementById('timePerQSelect').disabled = true;
-  document.getElementById('timePerQSelect').value = '20';
+  selectedCatIds = new Set(); // en entrenamiento arranca vacío: elige la persona
+  setTimedModeUI(false);
   renderPickerList();
   showScreen('picker');
 }
@@ -2601,6 +2694,16 @@ function startGame(){
   document.getElementById('qTotalWrap2').classList.toggle('hidden', isTraining);
   document.getElementById('btnFinishTrainingWheel').classList.toggle('hidden', !isTraining);
   document.getElementById('btnFinishTrainingQ').classList.toggle('hidden', !isTraining);
+  document.getElementById('btnSpin').textContent = isTraining ? 'Iniciar entrenamiento' : 'Contestar pregunta';
+  const timedNote = document.getElementById('wheelTimedNote');
+  if(isTraining){
+    timedNote.classList.remove('hidden');
+    timedNote.textContent = state.timedMode
+      ? `⏱️ Vas a tener ${formatTimePerQ(state.TIME_TOTAL)} para responder cada pregunta.`
+      : '📖 Sin límite de tiempo: respondé con la calma que necesites.';
+  } else {
+    timedNote.classList.add('hidden');
+  }
   updateScoreDisplays();
 
   showScreen('wheel');
