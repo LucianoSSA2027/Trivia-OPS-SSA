@@ -175,3 +175,91 @@ function highlightFragment(text, query){
   out += escapeXmlSearch(text.slice(cursor));
   return out;
 }
+
+/* =========================================================================
+   Vista previa de un procedimiento (texto completo, legible) + búsqueda de
+   palabras clave DENTRO de ese procedimiento (como un Ctrl+F de PDF).
+   El texto de procedures_fulltext.json viene extraído tal cual del PDF
+   original, que repite en cada página un bloque de encabezado ("SISTEMA DE
+   GESTIÓN INTEGRADO DE... Página N de M") y, al principio, una tabla de
+   historial de revisiones: esto es lo que hacía que la vista previa se
+   viera como "párrafos sueltos". cleanProcedureText() lo saca.
+   ========================================================================= */
+function cleanProcedureText(raw){
+  let t = raw;
+  // El encabezado de página se repite siempre con el mismo patrón: el
+  // nombre del sistema de gestión, seguido (más o menos cerca) de
+  // "Página N de M". Lo saca dondequiera que aparezca, pero sin tocar una
+  // mención normal de esas palabras dentro del texto (esas no tienen un
+  // "Página N de M" cerca).
+  t = t.replace(/SISTEMA DE GESTI[ÓO]N INTEGRADO DE[\s\S]{0,900}?P[áa]gina\s*\d+\s*de\s*\d+/gi, '');
+  // Tabla de "ESTADO DEL DOCUMENTO" (historial de revisiones), al principio.
+  t = t.replace(/ESTADO DEL DOCUMENTO[\s\S]{0,8000}?COPIA NO CONTROLADA/gi, '');
+  t = t.replace(/En caso de carecer este documento del sello rojo[^\n]*COPIA NO CONTROLADA/gi, '');
+  t = t.replace(/\x0c/g, '\n'); // salto de página del PDF
+  t = t.replace(/[ \t]{2,}/g, ' '); // separación de columnas del PDF
+  t = t.replace(/\n[ \t]+/g, '\n');
+  t = t.replace(/\n{3,}/g, '\n\n');
+  return t.trim();
+}
+
+// Separa el texto ya limpio en bloques: títulos numerados ("1. OBJETIVO",
+// "5.1 General"), listas con viñetas y párrafos normales, para que se lea
+// como un documento de verdad y no como texto corrido sin estructura.
+function parseProcedureBlocks(cleanText){
+  const lines = cleanText.split('\n');
+  const blocks = [];
+  let paraBuf = [];
+  let bulletBuf = [];
+  function flushPara(){
+    if(paraBuf.length){
+      blocks.push({ type: 'p', text: paraBuf.join(' ').replace(/\s+/g, ' ').trim() });
+      paraBuf = [];
+    }
+  }
+  function flushBullets(){
+    if(bulletBuf.length){
+      blocks.push({ type: 'ul', items: bulletBuf.slice() });
+      bulletBuf = [];
+    }
+  }
+  const headingRe = /^(\d+(?:\.\d+){0,2}\.?)\s+(.{1,50})$/;
+  const bulletRe = /^[•\-‣❑▪·]\s*(.+)$/;
+  lines.forEach(rawLine => {
+    const line = rawLine.trim();
+    if(!line){ flushPara(); flushBullets(); return; }
+    const bm = line.match(bulletRe);
+    if(bm){
+      flushPara();
+      bulletBuf.push(bm[1].trim());
+      return;
+    }
+    const hm = line.match(headingRe);
+    if(hm){
+      const rest = hm[2].trim();
+      const wordCount = rest.split(/\s+/).length;
+      if(wordCount <= 6 && /^[A-ZÁÉÍÓÚÑ0-9]/.test(rest)){
+        flushPara();
+        flushBullets();
+        blocks.push({ type: 'h', number: hm[1], text: rest });
+        return;
+      }
+    }
+    flushBullets();
+    paraBuf.push(line);
+  });
+  flushPara();
+  flushBullets();
+  return blocks;
+}
+
+// Arma el HTML final de los bloques. Si query no está vacío, resalta (con
+// <mark>) cada aparición de esas palabras, en TODO el documento, sin sacar
+// ningún párrafo (al revés de antes): el texto completo se ve siempre.
+function renderProcedureBlocksHTML(blocks, query){
+  return blocks.map(b => {
+    if(b.type === 'h') return `<h4 class="proc-heading">${highlightFragment(b.number + ' ' + b.text, query)}</h4>`;
+    if(b.type === 'ul') return '<ul class="proc-list">' + b.items.map(i => `<li>${highlightFragment(i, query)}</li>`).join('') + '</ul>';
+    return `<p class="proc-p">${highlightFragment(b.text, query)}</p>`;
+  }).join('');
+}
