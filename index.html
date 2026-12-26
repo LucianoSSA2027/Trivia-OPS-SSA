@@ -755,6 +755,20 @@
   .menu-card .menu-ic{ font-size:2.6rem; flex:0 0 auto; }
   .menu-card .menu-title{ font-weight:800; font-size:1.3rem; }
   .menu-card .menu-sub{ color:var(--muted); font-size:0.92rem; line-height:1.45; }
+  .menu-badge{
+    display:inline-block;
+    margin-top:10px;
+    padding:4px 10px;
+    border-radius:10px;
+    font-size:0.78rem;
+    font-weight:700;
+    background:#1c2b36;
+    border:1px solid #2a3c48;
+    color:var(--muted);
+  }
+  .menu-badge.mb-wait{ color:var(--accent); border-color:var(--accent); }
+  .menu-badge.mb-ready{ color:var(--green); border-color:var(--green); }
+  .menu-badge.mb-full{ color:var(--red); border-color:var(--red); }
 
   /* ---------- Buscador de procedimientos ---------- */
   .search-hint{ color:var(--muted); font-size:0.85rem; line-height:1.5; margin:8px 0 14px 0; }
@@ -1177,6 +1191,7 @@
         <div class="menu-txt">
           <div class="menu-title">Jugar y sumar al ranking</div>
           <div class="menu-sub">15 preguntas al azar entre todos los procedimientos. +1 por correcta, -1 por incorrecta. Una vez cada 12 horas.</div>
+          <div class="menu-badge hidden" id="playCooldownBadge"></div>
         </div>
       </div>
       <div class="menu-card" id="optChallenge">
@@ -1184,6 +1199,7 @@
         <div class="menu-txt">
           <div class="menu-title">Desafiar a otro jugador</div>
           <div class="menu-sub">Retá a un compañero por su DNI y compitan cabeza a cabeza. Hasta 5 desafíos activos a la vez.</div>
+          <div class="menu-badge hidden" id="challengeSlotsBadge"></div>
         </div>
       </div>
       <div class="menu-card" id="optTraining">
@@ -1486,6 +1502,44 @@ function showScreen(name){
   document.body.classList.toggle('auth-mode', name === 'auth');
   if(name === 'home' && session.dni && !session.isGuest){
     refreshHomeChallenges();
+    refreshHomeBadges();
+  }
+}
+
+// Chiquito "cuánto falta" / "cuántos desafíos te quedan" en las tarjetas del
+// menú principal, para que el jugador no tenga que entrar a averiguarlo.
+async function refreshHomeBadges(){
+  const playBadge = document.getElementById('playCooldownBadge');
+  const slotsBadge = document.getElementById('challengeSlotsBadge');
+  try{
+    const [profile, activeCount] = await Promise.all([
+      getUserProfile(session.dni),
+      countActiveChallenges(session.dni)
+    ]);
+
+    const lastPlayed = profile && profile.stats && profile.stats.lastPlayed;
+    const lastMs = lastPlayed ? (lastPlayed.toDate ? lastPlayed.toDate().getTime() : (lastPlayed.seconds ? lastPlayed.seconds * 1000 : 0)) : 0;
+    const waitMs = RANKING_COOLDOWN_MS - (Date.now() - lastMs);
+    playBadge.classList.remove('hidden');
+    if(lastMs && waitMs > 0){
+      playBadge.textContent = `⏳ Disponible en ${formatCooldown(waitMs)}`;
+      playBadge.className = 'menu-badge mb-wait';
+    } else {
+      playBadge.textContent = '✅ Disponible ahora';
+      playBadge.className = 'menu-badge mb-ready';
+    }
+
+    const slotsLeft = Math.max(0, 5 - activeCount);
+    slotsBadge.classList.remove('hidden');
+    if(slotsLeft > 0){
+      slotsBadge.textContent = `⚔️ ${slotsLeft}/5 desafíos disponibles`;
+      slotsBadge.className = 'menu-badge mb-ready';
+    } else {
+      slotsBadge.textContent = '⚔️ 0/5 — terminá un desafío para abrir lugar';
+      slotsBadge.className = 'menu-badge mb-full';
+    }
+  }catch(e){
+    console.error('No se pudieron cargar los indicadores del inicio', e);
   }
 }
 
