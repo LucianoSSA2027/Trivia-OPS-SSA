@@ -913,6 +913,13 @@
     padding:3px 12px;
     box-shadow:0 2px 4px rgba(0,0,0,0.15);
   }
+  /* El fondo del escenario de duelo es claro, así que el texto adentro tiene
+     que ser oscuro (si no, se hereda el texto claro del tema general y queda
+     casi invisible, como pasaba con la pregunta). */
+  .duel-stage{ color:#1b2a33; }
+  .duel-stage .qtext{ color:#17242c; }
+  .duel-stage .picker-empty{ color:#4a5c66; }
+  .duel-subtitle{ color:#5b7280; font-size:0.75rem; margin-bottom:8px; }
 
   .duel-players{
     display:flex;
@@ -920,7 +927,11 @@
     gap:10px;
     margin-bottom:10px;
   }
-  .duel-player{ flex:1; text-align:center; }
+  .duel-player{ flex:1; text-align:center; position:relative; }
+  .duel-player:first-child::after{
+    content:''; position:absolute; right:0; top:4px; bottom:4px; width:1px;
+    background:rgba(27,42,51,0.18);
+  }
   .duel-player .dp-name{
     font-weight:800; font-size:0.82rem; margin-bottom:2px; color:#1b2a33;
     background:#fff; display:inline-block; padding:3px 10px; border-radius:12px;
@@ -1022,7 +1033,8 @@
     justify-content:center;
     flex-wrap:wrap;
     gap:4px;
-    margin-top:4px;
+    margin:4px auto 0 auto;
+    max-width:136px; /* fuerza 4 insignias por fila arriba, 5 abajo */
   }
   .rules-grid-mini .rb-circle{
     width:26px; height:26px;
@@ -2147,9 +2159,10 @@ function renderWheelHTML(){
   }).join('');
   return `<div class="wheel-outer">
     <div class="wheel-pointer"></div>
-    <div class="wheel-dial" id="wheelDial" style="background:conic-gradient(${stops}); transform:rotate(${_wheelRotation}deg);"></div>
+    <div class="wheel-dial" id="wheelDial" style="background:conic-gradient(${stops}); transform:rotate(${_wheelRotation}deg);">
+      ${picks}
+    </div>
     <button type="button" class="wheel-center" id="wheelSpinBtn">GIRAR</button>
-    ${picks}
   </div>`;
 }
 
@@ -2262,7 +2275,7 @@ function renderDuel(challenge){
   } else {
     html += `<div class="catbadge" style="background:${ruleInfo.color}; margin-bottom:4px;">🎡 ${escapeXml(ruleInfo.name)}</div>`;
   }
-  html += `<div style="color:var(--muted); font-size:0.75rem; margin-bottom:8px;">${escapeXml(qdata.catName)}</div>`;
+  html += `<div class="duel-subtitle">${escapeXml(qdata.catName)}</div>`;
   html += `<div class="qtext">${escapeXml(qdata.q)}</div><div class="options" id="duelOptions"></div><div class="explain" id="duelExplain"></div>`;
   body.innerHTML = html;
 
