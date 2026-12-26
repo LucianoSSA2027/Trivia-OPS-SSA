@@ -47,6 +47,14 @@ async function createChallenge(challengerDni, challengerName, challengedDniRaw){
     throw new Error('No existe ningún jugador registrado con ese DNI.');
   }
 
+  // Máximo 5 desafíos ACTIVOS (sin terminar) a la vez por jugador, contando
+  // tanto los que armó como los que le armaron a él. Si uno termina, libera
+  // lugar para uno nuevo (no es un contador que resetea a medianoche).
+  const activeCount = await countActiveChallenges(challengerDni);
+  if(activeCount >= 5){
+    throw new Error('Ya tenés 5 desafíos activos a la vez (el máximo). Terminá alguno para poder armar uno nuevo.');
+  }
+
   const doc = {
     challengerDni, challengerName,
     challengedDni, challengedName: rivalProfile.displayName || challengedDni,
@@ -64,6 +72,17 @@ async function createChallenge(challengerDni, challengerName, challengedDniRaw){
   };
   const ref = await challengesCol().add(doc);
   return ref.id;
+}
+
+async function countActiveChallenges(dni){
+  const [asP1, asP2] = await Promise.all([
+    challengesCol().where('challengerDni', '==', dni).where('status', '==', 'active').get(),
+    challengesCol().where('challengedDni', '==', dni).where('status', '==', 'active').get()
+  ]);
+  const ids = new Set();
+  asP1.forEach(d => ids.add(d.id));
+  asP2.forEach(d => ids.add(d.id));
+  return ids.size;
 }
 
 async function listMyChallenges(dni){

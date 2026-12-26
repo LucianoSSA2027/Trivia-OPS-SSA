@@ -40,15 +40,11 @@
     gap:16px;
     transition:max-width .15s;
   }
-  /* En pantallas grandes (computadora) la app usa más ancho en vez de quedar
-     un recuadro chico en el medio; el menú principal (home-wide) pide aún
-     más ancho para que las tarjetas grandes tengan lugar. */
-  @media (min-width:700px){ .app{ max-width:760px; } }
-  @media (min-width:1000px){ .app{ max-width:900px; } }
-  .app.home-wide{ max-width:560px; }
-  @media (min-width:700px){ .app.home-wide{ max-width:900px; } }
-  @media (min-width:1000px){ .app.home-wide{ max-width:1180px; } }
-  }
+  /* En pantallas grandes (computadora) TODAS las pantallas de la app usan
+     más ancho, no solo el menú principal: nada de recuadro chico perdido en
+     medio de la pantalla. */
+  @media (min-width:700px){ .app{ max-width:900px; } }
+  @media (min-width:1000px){ .app{ max-width:1180px; } }
   header{
     display:flex;
     align-items:center;
@@ -131,6 +127,7 @@
     font-size:0.85rem;
     margin:4px 0 10px 0;
   }
+  .picker-count.slots-full{ color:var(--red); font-weight:700; }
   .picker-list{
     max-height:320px;
     overflow-y:auto;
@@ -454,59 +451,25 @@
   }
   .dot{ width:10px; height:10px; border-radius:50%; }
 
-  /* ---------- Wheel ---------- */
+  /* ---------- Pantalla intermedia "Contestar pregunta" (sin ruleta: la
+     ruleta giratoria quedó solo para el Desafío 1 vs 1) ---------- */
   .wheel-screen{
     display:flex;
     flex-direction:column;
     align-items:center;
-    gap:18px;
+    gap:22px;
+    padding-top:36px;
+    padding-bottom:36px;
   }
-  .wheel-wrap{
-    position:relative;
-    width:280px;
-    height:280px;
-    margin-top:4px;
-  }
-  .pointer{
-    position:absolute;
-    top:-14px;
-    left:50%;
-    transform:translateX(-50%);
-    width:0; height:0;
-    border-left:14px solid transparent;
-    border-right:14px solid transparent;
-    border-top:22px solid var(--accent);
-    z-index:5;
-    filter: drop-shadow(0 2px 2px rgba(0,0,0,0.4));
-  }
-  svg#wheel{
-    width:100%;
-    height:100%;
+  .wheel-screen .qtop{ width:100%; margin-bottom:10px; }
+  .next-q-wrap{
+    width:140px; height:140px;
     border-radius:50%;
-    transition: transform 4s cubic-bezier(.17,.67,.21,1);
-    box-shadow: 0 0 0 8px #0c161d, 0 10px 30px rgba(0,0,0,0.5);
-  }
-  .wheel-hub{
-    position:absolute;
-    top:50%; left:50%;
-    transform:translate(-50%,-50%);
-    width:56px; height:56px;
     background:var(--panel2);
     border:3px solid var(--accent);
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:1.4rem;
-    z-index:4;
+    display:flex; align-items:center; justify-content:center;
   }
-  .scoreline{
-    display:flex;
-    gap:18px;
-    color:var(--muted);
-    font-size:0.9rem;
-  }
-  .scoreline b{ color:var(--text); }
+  .next-q-ic{ font-size:3.4rem; }
 
   /* ---------- Question ---------- */
   .qtop{
@@ -1096,9 +1059,7 @@
     text-shadow:0 1px 4px rgba(0,0,0,0.65), 0 0 10px rgba(0,0,0,0.35);
   }
 
-  @media (max-width:420px){
-    .wheel-wrap{ width:240px; height:240px; }
-  }
+
 </style>
 </head>
 <body>
@@ -1215,14 +1176,14 @@
         <div class="menu-ic">🎮</div>
         <div class="menu-txt">
           <div class="menu-title">Jugar y sumar al ranking</div>
-          <div class="menu-sub">Procedimientos al azar entre todos los disponibles. +1 por cada correcta, -1 por cada incorrecta.</div>
+          <div class="menu-sub">15 preguntas al azar entre todos los procedimientos. +1 por correcta, -1 por incorrecta. Una vez cada 12 horas.</div>
         </div>
       </div>
       <div class="menu-card" id="optChallenge">
         <div class="menu-ic">⚔️</div>
         <div class="menu-txt">
           <div class="menu-title">Desafiar a otro jugador</div>
-          <div class="menu-sub">Retá a un compañero por su DNI y compitan cabeza a cabeza.</div>
+          <div class="menu-sub">Retá a un compañero por su DNI y compitan cabeza a cabeza. Hasta 5 desafíos activos a la vez.</div>
         </div>
       </div>
       <div class="menu-card" id="optTraining">
@@ -1257,6 +1218,7 @@
       <button class="iconbtn" id="btnChallengeStartBack">✕ Volver</button>
     </div>
     <p class="search-hint">Se juega con todos los procedimientos. El que desafía arranca primero. Gana quien junte las 9 Reglas para Salvar Vidas.</p>
+    <div class="picker-count" id="challengeSlots"></div>
 
     <button class="primary" id="btnNewChallengeToggle">➕ Nuevo desafío por DNI</button>
     <div class="hidden" id="newChallengeForm" style="margin-top:10px;">
@@ -1321,7 +1283,7 @@
     </div>
     <div class="picker-count" id="pickerSelectedCount"></div>
     <div class="picker-list" id="pickerList"></div>
-    <div class="rounds-select">
+    <div class="rounds-select" id="roundsSelectWrap">
       Preguntas por partida:
       <select id="roundsSelect">
         <option value="8">8</option>
@@ -1335,29 +1297,30 @@
 
   <!-- WHEEL -->
   <div class="card wheel-screen hidden" id="screenWheel">
-    <div class="scoreline">
-      <span>Pregunta <b id="qIndex">1</b>/<span id="qTotal">10</span></span>
-      <span>Puntaje: <b id="scoreNow">0</b></span>
+    <div class="qtop">
+      <span>Pregunta <b id="qIndex">1</b><span id="qTotalWrap">/<span id="qTotal">10</span></span> · Puntaje: <b id="scoreNow">0</b></span>
+      <button class="iconbtn" id="btnWheelExit">✕ Salir</button>
     </div>
-    <div class="wheel-wrap">
-      <div class="pointer"></div>
-      <svg id="wheel" viewBox="0 0 200 200"></svg>
-      <div class="wheel-hub">🎯</div>
+    <div class="next-q-wrap">
+      <div class="next-q-ic">📝</div>
     </div>
-    <button class="primary" id="btnSpin">Girar la ruleta</button>
+    <button class="primary" id="btnSpin">Contestar pregunta</button>
+    <button class="secondary hidden" id="btnFinishTrainingWheel" style="margin-top:10px;">🏁 Finalizar entrenamiento</button>
   </div>
 
   <!-- QUESTION -->
   <div class="card hidden" id="screenQuestion">
     <div class="qtop">
       <span class="catbadge" id="qCatBadge"></span>
-      <span class="progress"><span id="qIndex2">1</span>/<span id="qTotal2">10</span> · <b id="scoreNow2">0</b> pts</span>
+      <span class="progress"><span id="qIndex2">1</span><span id="qTotalWrap2">/<span id="qTotal2">10</span></span> · <b id="scoreNow2">0</b> pts</span>
+      <button class="iconbtn" id="btnQuestionExit">✕ Salir</button>
     </div>
     <div class="timerbar"><div class="timerbar-fill" id="timerFill"></div></div>
     <div class="qtext" id="qText"></div>
     <div class="options" id="qOptions"></div>
     <div class="explain" id="qExplain"></div>
     <button class="primary hidden" id="btnNext" style="margin-top:16px;">Siguiente</button>
+    <button class="secondary hidden" id="btnFinishTrainingQ" style="margin-top:10px;">🏁 Finalizar entrenamiento</button>
   </div>
 
   <!-- SUMMARY -->
@@ -1507,7 +1470,6 @@ function showScreen(name){
   Object.values(screens).forEach(s => s.classList.add('hidden'));
   screens[name].classList.remove('hidden');
   document.body.classList.toggle('auth-mode', name === 'auth');
-  document.querySelector('.app').classList.toggle('home-wide', name === 'home');
   if(name === 'home' && session.dni && !session.isGuest){
     refreshHomeChallenges();
   }
@@ -1548,6 +1510,13 @@ function init(){
 
   document.getElementById('btnSpin').addEventListener('click', spinWheel);
   document.getElementById('btnNext').addEventListener('click', nextRound);
+  document.getElementById('btnFinishTrainingWheel').addEventListener('click', finishGame);
+  document.getElementById('btnFinishTrainingQ').addEventListener('click', () => {
+    clearInterval(state.timer);
+    finishGame();
+  });
+  document.getElementById('btnWheelExit').addEventListener('click', exitGameNoSave);
+  document.getElementById('btnQuestionExit').addEventListener('click', exitGameNoSave);
   document.getElementById('btnPlayAgain').addEventListener('click', () => { showScreen('home'); });
   document.getElementById('btnGoHome').addEventListener('click', () => { showScreen('home'); });
   document.getElementById('btnRanking').addEventListener('click', openRanking);
@@ -2041,6 +2010,12 @@ async function renderChallengeHub(){
       .sort((a, b) => (b.createdAt ? 1 : 0) - (a.createdAt ? 1 : 0));
     const finished = mine.filter(c => c.status === 'finished').slice(0, 6);
 
+    const slotsBox = document.getElementById('challengeSlots');
+    const atLimit = active.length >= 5;
+    slotsBox.textContent = `${active.length}/5 desafíos activos${atLimit ? ' — terminá uno para armar otro' : ''}`;
+    slotsBox.classList.toggle('slots-full', atLimit);
+    document.getElementById('btnSendChallenge').disabled = atLimit;
+
     if(active.length === 0 && finished.length === 0){
       matchesBox.innerHTML = '<div class="picker-empty">Todavía no tenés desafíos. ¡Mandá uno!</div>';
     } else {
@@ -2361,19 +2336,46 @@ function openPicker(){
   state.mode = 'training';
   document.getElementById('pickerTitle').textContent = '🧠 Entrenamiento personal';
   document.getElementById('pickerHint').textContent =
-    'Elegí los procedimientos que querés repasar. Estas respuestas no suman al ranking, pero sí quedan guardadas en tus estadísticas para que sepas qué reforzar.';
+    'Elegí los procedimientos que querés repasar. Respondé las que quieras y terminá cuando te canses: no suma al ranking, pero sí queda guardado en tus estadísticas para que sepas qué reforzar.';
   document.getElementById('btnPlay').textContent = 'Entrenar';
+  document.getElementById('roundsSelectWrap').classList.add('hidden');
   renderPickerList();
   showScreen('picker');
 }
 
 // "Jugar y sumar al ranking": sin elegir nada, se arma con procedimientos al
 // azar entre todos los disponibles y arranca directo.
-function startRandomRankingGame(){
+const RANKING_COOLDOWN_MS = 12 * 60 * 60 * 1000; // 12 horas
+const RANKING_ROUNDS = 15; // fijo: no se elige, siempre 15 preguntas por partida
+
+function formatCooldown(ms){
+  const totalMin = Math.max(1, Math.ceil(ms / 60000));
+  const h = Math.floor(totalMin / 60);
+  const m = totalMin % 60;
+  if(h <= 0) return `${m} min`;
+  if(m === 0) return `${h} h`;
+  return `${h} h ${m} min`;
+}
+
+async function startRandomRankingGame(){
+  if(session.dni && !session.isGuest){
+    try{
+      const profile = await getUserProfile(session.dni);
+      const lastPlayed = profile && profile.stats && profile.stats.lastPlayed;
+      const lastMs = lastPlayed ? (lastPlayed.toDate ? lastPlayed.toDate().getTime() : (lastPlayed.seconds ? lastPlayed.seconds * 1000 : 0)) : 0;
+      const waitMs = RANKING_COOLDOWN_MS - (Date.now() - lastMs);
+      if(lastMs && waitMs > 0){
+        alert(`Ya jugaste tu partida para el ranking. Podés volver a jugar en ${formatCooldown(waitMs)}.`);
+        return;
+      }
+    }catch(e){
+      console.error('No se pudo verificar el límite de juego (se deja jugar igual)', e);
+    }
+  }
   state.mode = 'ranking';
-  const n = Math.min(8, CATEGORIES.length);
-  selectedCatIds = new Set(shuffle(CATEGORIES.map(c => c.id)).slice(0, n));
-  document.getElementById('roundsSelect').value = '10';
+  // Sin ruleta: se usan todos los procedimientos disponibles, al azar.
+  selectedCatIds = new Set(CATEGORIES.map(c => c.id));
+  document.getElementById('roundsSelect').value = String(RANKING_ROUNDS);
   startGame();
 }
 
@@ -2391,11 +2393,12 @@ function renderPickerList(){
       const row = document.createElement('div');
       row.className = 'picker-row';
       const checked = selectedCatIds.has(c.id) ? 'checked' : '';
+      const isAdmin = session.dni && ADMIN_DNIS.includes(session.dni);
       row.innerHTML = `
         <input type="checkbox" ${checked} data-cid="${c.id}">
         <span class="dot" style="background:${c.color}"></span>
         <span class="pname">${escapeXml(c.name)}</span>
-        <span class="pcount">${c.questions.length}p</span>
+        ${isAdmin ? `<span class="pcount">${c.questions.length}p</span>` : ''}
       `;
       const cb = row.querySelector('input');
       const toggle = () => {
@@ -2420,35 +2423,6 @@ function updatePickerCount(){
   document.getElementById('btnPlay').disabled = (n === 0);
 }
 
-/* ================= WHEEL SVG ================= */
-function buildWheelSVG(cats){
-  const svg = document.getElementById('wheel');
-  const n = cats.length;
-  const cx = 100, cy = 100, r = 98;
-  const slice = 360 / n;
-  let html = '';
-  cats.forEach((c, i) => {
-    const startAngle = i * slice;
-    const endAngle = startAngle + slice;
-    const largeArc = slice > 180 ? 1 : 0;
-    const p1 = polar(cx, cy, r, startAngle);
-    const p2 = polar(cx, cy, r, endAngle);
-    html += `<path d="M${cx},${cy} L${p1.x},${p1.y} A${r},${r} 0 ${largeArc} 1 ${p2.x},${p2.y} Z" fill="${c.color}" stroke="#0c161d" stroke-width="1"/>`;
-    const midAngle = startAngle + slice/2;
-    const labelPos = polar(cx, cy, r*0.62, midAngle);
-    let labelRot = (midAngle + 90) % 360;
-    while(labelRot > 90) labelRot -= 180;
-    while(labelRot < -90) labelRot += 180;
-    html += `<text x="${labelPos.x}" y="${labelPos.y}" fill="#0c161d" font-size="9.5" font-weight="700" text-anchor="middle" transform="rotate(${labelRot}, ${labelPos.x}, ${labelPos.y})">${escapeXml(c.name)}</text>`;
-  });
-  svg.innerHTML = html;
-  svg.dataset.sliceDeg = slice;
-  svg.dataset.rotation = 0;
-}
-function polar(cx, cy, r, angleDeg){
-  const a = (angleDeg - 90) * Math.PI / 180;
-  return { x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) };
-}
 function escapeXml(s){
   return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 }
@@ -2469,7 +2443,10 @@ function startGame(){
 
   activeCategories = CATEGORIES.filter(c => selectedCatIds.has(c.id));
 
-  state.totalQuestions = parseInt(document.getElementById('roundsSelect').value, 10);
+  const isTraining = state.mode === 'training';
+  // En entrenamiento personal no hay un número fijo de preguntas: el jugador
+  // sigue hasta que quiere y corta con "Finalizar entrenamiento".
+  state.totalQuestions = isTraining ? Infinity : parseInt(document.getElementById('roundsSelect').value, 10);
   state.qIndex = 0;
   state.score = 0;
   state.correct = 0;
@@ -2487,49 +2464,33 @@ function startGame(){
   document.getElementById('qTotal').textContent = state.totalQuestions;
   document.getElementById('qTotal2').textContent = state.totalQuestions;
   document.getElementById('qIndex').textContent = state.qIndex + 1;
+  // En entrenamiento no hay "total" fijo: se oculta el "/10" y se muestra el
+  // botón para cortar la partida cuando el jugador quiera.
+  document.getElementById('qTotalWrap').classList.toggle('hidden', isTraining);
+  document.getElementById('qTotalWrap2').classList.toggle('hidden', isTraining);
+  document.getElementById('btnFinishTrainingWheel').classList.toggle('hidden', !isTraining);
+  document.getElementById('btnFinishTrainingQ').classList.toggle('hidden', !isTraining);
   updateScoreDisplays();
 
-  buildWheelSVG(activeCategories);
   showScreen('wheel');
-  resetWheelVisual();
-}
-
-function resetWheelVisual(){
-  const svg = document.getElementById('wheel');
-  svg.style.transition = 'none';
-  svg.style.transform = 'rotate(0deg)';
-  svg.dataset.rotation = 0;
-  // force reflow so next spin re-enables transition
-  void svg.offsetWidth;
-  svg.style.transition = '';
   document.getElementById('btnSpin').disabled = false;
-  document.getElementById('btnSpin').textContent = 'Girar la ruleta';
 }
 
+// La ruleta giratoria quedó solo para "Desafiar a otro jugador". Acá (jugar
+// al ranking y entrenamiento personal) se va directo a una pregunta al azar.
 function spinWheel(){
   document.getElementById('btnSpin').disabled = true;
-  const n = activeCategories.length;
-  const slice = 360 / n;
-  const targetIndex = Math.floor(Math.random() * n);
-  // We want the pointer (top, fixed) to land in the middle of targetIndex slice.
-  // Slice i spans [i*slice, (i+1)*slice) starting at top (0deg) going clockwise.
-  // After rotating svg by R clockwise, slice i's middle moves to (i*slice + slice/2 + R).
-  // We want that to equal 360*k (pointing at top, i.e. 0/360).
-  const currentRotation = parseFloat(document.getElementById('wheel').dataset.rotation) || 0;
-  const extraSpins = 5 + Math.floor(Math.random()*2); // 5-6 full turns
-  const sliceMid = targetIndex * slice + slice/2;
-  // final rotation R such that (sliceMid + R) mod 360 == 0  => R = 360 - sliceMid (mod 360)
-  let R = (360 - sliceMid) % 360;
-  const finalRotation = currentRotation - (currentRotation % 360) + extraSpins*360 + R;
+  const idx = Math.floor(Math.random() * activeCategories.length);
+  state.currentCat = activeCategories[idx];
+  launchQuestion();
+}
 
-  const svg = document.getElementById('wheel');
-  svg.style.transform = `rotate(${finalRotation}deg)`;
-  svg.dataset.rotation = finalRotation;
-
-  setTimeout(() => {
-    state.currentCat = activeCategories[targetIndex];
-    launchQuestion();
-  }, 4100);
+// Salir de una partida (ranking o entrenamiento) sin guardar nada: solo
+// vuelve al inicio. Para entrenamiento, "Finalizar entrenamiento" es la
+// salida que SÍ guarda estadísticas; esta es solo para abandonar.
+function exitGameNoSave(){
+  clearInterval(state.timer);
+  showScreen('home');
 }
 
 function launchQuestion(){
