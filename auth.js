@@ -146,18 +146,20 @@ function friendlyAuthError(err){
   return map[code] || ('Ocurrió un error: ' + (err && err.message ? err.message : 'desconocido'));
 }
 
-async function registerUser(dni, name, site, password){
+async function registerUser(dni, name, site, workEmail, password){
   const email = dniToEmail(dni);
   const cred = await fbAuth.createUserWithEmailAndPassword(email, password);
   const uid = cred.user.uid;
   const siteLabel = normalizeSiteLabel(site);
   const displayName = siteLabel ? `${name} (${siteLabel})` : name;
+  const emailLower = normalizeEmail(workEmail);
   await fbDb.collection('users').doc(dni).set({
     dni,
     name,
     site: siteLabel,
     displayName,
     authUid: uid,
+    email: emailLower,
     createdAt: firebase.firestore.FieldValue.serverTimestamp(),
     stats: {
       gamesPlayed: 0,
@@ -170,7 +172,7 @@ async function registerUser(dni, name, site, password){
     byCategory: {},
     history: []
   });
-  return { uid, dni, displayName };
+  return { uid, dni, displayName, email: emailLower };
 }
 
 async function loginUser(dni, password){
@@ -178,7 +180,7 @@ async function loginUser(dni, password){
   const cred = await fbAuth.signInWithEmailAndPassword(email, password);
   const doc = await fbDb.collection('users').doc(dni).get();
   const data = doc.exists ? doc.data() : { dni, displayName: dni };
-  return { uid: cred.user.uid, dni, displayName: data.displayName || dni };
+  return { uid: cred.user.uid, dni, displayName: data.displayName || dni, profile: data };
 }
 
 function logoutUser(){
@@ -188,6 +190,81 @@ function logoutUser(){
 async function getUserProfile(dni){
   const snap = await fbDb.collection('users').doc(dni).get();
   return snap.exists ? snap.data() : null;
+}
+
+// ===== Verificación de mail (para que una persona no se cree varias cuentas) =====
+// Se usa el link de verificación GRATIS que manda el propio Firebase
+// ("Email link / passwordless sign-in"): no hace falta contratar ningún
+// servicio de mail. Al abrir ese link se confirma que la persona controla
+// ese mail, y se guarda un documento único en verified_emails/{mail} (la
+// regla de Firestore impide que se pueda "pisar" uno ya existente), que es
+// lo que de verdad garantiza que un mismo mail no sirva para dos cuentas.
+function normalizeEmail(email){
+  return (email || '').trim().toLowerCase();
+}
+
+function isValidEmailFormat(email){
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email || '');
+}
+
+async function isEmailTaken(email){
+  const emailLower = normalizeEmail(email);
+  if(!emailLower) return false;
+  const doc = await fbDb.collection('verified_emails').doc(emailLower).get();
+  return doc.exists;
+}
+
+async function isEmailVerifiedFor(dni, email){
+  const emailLower = normalizeEmail(email);
+  if(!emailLower) return true; // cuenta vieja, de antes de pedir mail: no se le exige
+  const doc = await fbDb.collection('verified_emails').doc(emailLower).get();
+  return doc.exists && doc.data().dni === dni;
+}
+
+function verifyActionUrl(dni){
+  return `${window.location.origin}${window.location.pathname}?verifyDni=${encodeURIComponent(dni)}`;
+}
+
+async function sendVerificationEmail(dni, email){
+  const emailLower = normalizeEmail(email);
+  const actionCodeSettings = {
+    url: verifyActionUrl(dni),
+    handleCodeInApp: true
+  };
+  await fbAuth.sendSignInLinkToEmail(emailLower, actionCodeSettings);
+  try{
+    localStorage.setItem('ssa_verify_email_' + dni, emailLower);
+  }catch(e){}
+}
+
+// Se llama al abrir el link que llegó al mail. email: si no se pudo recuperar
+// del localStorage (por ejemplo, se abrió el link en otro dispositivo), se le
+// pide a la persona que lo vuelva a escribir.
+async function completeEmailVerification(dni, email){
+  const emailLower = normalizeEmail(email);
+  const cred = await fbAuth.signInWithEmailLink(emailLower, window.location.href);
+  try{
+    // Si ya existía (alguien más lo verificó primero, o se abrió el link dos
+    // veces), la regla de Firestore rechaza el create: no pasa nada, ya
+    // estaba verificado para su dueño original.
+    await fbDb.collection('verified_emails').doc(emailLower).set({
+      dni,
+      email: emailLower,
+      verifiedAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+  }finally{
+    // Esta sesión quedó logueada como el usuario "del mail" (un usuario de
+    // Firebase Auth distinto al de DNI+contraseña): se cierra enseguida para
+    // no confundirla con la sesión real de la app.
+    await fbAuth.signOut();
+  }
+  try{ localStorage.removeItem('ssa_verify_email_' + dni); }catch(e){}
+  return true;
+}
+
+// ===== Foto de perfil (guardada chica, directo en Firestore) =====
+async function savePhotoBase64(dni, dataUrl){
+  await fbDb.collection('users').doc(dni).update({ photoBase64: dataUrl });
 }
 
 async function saveGameResult(dni, result){
@@ -337,6 +414,7 @@ async function fetchWeeklyRanking(weekKey, limit){
     list.push({
       dni: d.dni,
       displayName: d.displayName || d.dni,
+      photoBase64: d.photoBase64 || null,
       weeklyScore: stats.weeklyScore || 0,
       gamesPlayed: stats.gamesPlayed || 0,
       totalCorrect: stats.totalCorrect || 0,

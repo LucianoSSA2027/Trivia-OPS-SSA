@@ -319,6 +319,21 @@
     margin-bottom:14px;
     line-height:1.4;
   }
+  .banner.banner-ok{
+    background:rgba(46,204,113,0.15);
+    border:1px solid var(--green);
+    color:#d7ffe6;
+  }
+  .banner .link-btn{
+    background:none;
+    border:none;
+    color:inherit;
+    text-decoration:underline;
+    font-weight:700;
+    cursor:pointer;
+    padding:0;
+    font-size:inherit;
+  }
 
   /* ---------- Auth (genérico) ---------- */
   .field{
@@ -713,6 +728,47 @@
   .statrow:last-child{ border-bottom:none; }
 
   /* ---------- Mis estadísticas ---------- */
+  .profile-photo-row{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:16px;
+    padding-bottom:16px;
+    border-bottom:1px solid var(--border-soft);
+  }
+  .profile-photo-avatar{
+    width:64px; height:64px;
+    border-radius:50%;
+    background:var(--panel2);
+    border:2px solid var(--border);
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.8rem;
+    overflow:hidden;
+    flex:0 0 auto;
+  }
+  .profile-photo-avatar img{ width:100%; height:100%; object-fit:cover; }
+  .profile-photo-btn{
+    display:inline-block;
+    background:var(--panel2);
+    border:1px solid var(--border);
+    color:var(--text);
+    border-radius:10px;
+    padding:8px 14px;
+    font-size:0.85rem;
+    font-weight:600;
+    cursor:pointer;
+  }
+  .profile-photo-btn:hover{ background:var(--border-soft); }
+  .profile-photo-hint{ color:var(--muted); font-size:0.76rem; margin-top:6px; }
+  .mini-avatar{
+    width:22px; height:22px;
+    border-radius:50%;
+    object-fit:cover;
+    vertical-align:middle;
+    margin-right:6px;
+    flex:0 0 auto;
+  }
+
   .stats-cards{
     display:grid;
     grid-template-columns:repeat(3, 1fr);
@@ -1366,6 +1422,10 @@
         <input type="text" id="regSite" maxlength="30" placeholder="Ej: Obra 768 o Base 5" style="width:100%; padding:12px;">
       </div>
       <div class="field">
+        <label for="regEmail">Mail del trabajo</label>
+        <input type="email" id="regEmail" maxlength="80" placeholder="tu.mail@ejemplo.com" style="width:100%; padding:12px;">
+      </div>
+      <div class="field">
         <label for="regPass">Contraseña</label>
         <input type="password" id="regPass" placeholder="Mínimo 6 caracteres" style="width:100%; padding:12px;">
       </div>
@@ -1384,7 +1444,7 @@
   <!-- HOME -->
   <div class="card home hidden" id="screenHome">
     <div class="userbar">
-      <span>Jugando como <b id="userbarName"></b></span>
+      <span><img class="mini-avatar hidden" id="userbarAvatar" alt="">Jugando como <b id="userbarName"></b></span>
       <span style="display:flex; gap:8px; flex-wrap:wrap;">
         <button class="iconbtn" id="btnStats">📊 Mis estadísticas</button>
         <button class="iconbtn hidden" id="btnAdmin">🛠️ Admin</button>
@@ -1610,6 +1670,14 @@
       <h2 style="margin:0;">Mis estadísticas</h2>
       <button class="iconbtn" id="btnCloseStats">✕ Cerrar</button>
     </div>
+    <div class="profile-photo-row">
+      <div class="profile-photo-avatar" id="profilePhotoAvatar">🧑</div>
+      <div>
+        <label class="profile-photo-btn" for="profilePhotoInput">📷 Cambiar foto de perfil</label>
+        <input type="file" id="profilePhotoInput" accept="image/*" class="hidden">
+        <div class="profile-photo-hint" id="profilePhotoHint">Se guarda una versión chica de la foto.</div>
+      </div>
+    </div>
     <div id="statsBody">
       <div class="stats-cards">
         <div class="stats-card"><div class="v" id="statPlayed">0</div><div class="l">Partidas</div></div>
@@ -1823,7 +1891,7 @@ async function refreshHomeBadges(){
 }
 
 /* ================= INIT ================= */
-function init(){
+async function init(){
   document.getElementById('homeCatsCount').textContent =
     `${CATEGORIES.length} procedimientos disponibles`;
 
@@ -1873,6 +1941,7 @@ function init(){
   document.getElementById('btnQuestionExit').addEventListener('click', exitGameNoSave);
   document.getElementById('btnPlayAgain').addEventListener('click', () => { showScreen('home'); });
   document.getElementById('btnGoHome').addEventListener('click', () => { showScreen('home'); });
+  document.getElementById('profilePhotoInput').addEventListener('change', handleProfilePhotoChange);
   document.getElementById('btnThemeToggle').addEventListener('click', toggleTheme);
   initTheme();
   document.getElementById('btnRanking').addEventListener('click', openRanking);
@@ -1919,6 +1988,11 @@ function init(){
     return;
   }
 
+  if(fbAuth.isSignInWithEmailLink(window.location.href)){
+    await handleVerifyLinkLanding();
+    window.history.replaceState({}, document.title, window.location.pathname);
+  }
+
   fbAuth.onAuthStateChanged(async (user) => {
     if(user){
       const savedDni = localStorage.getItem(LS_KEY_SESSION_DNI);
@@ -1946,6 +2020,7 @@ function init(){
         session.isGuest = false;
         localStorage.setItem(LS_KEY_SESSION_DNI, dni);
         document.getElementById('userbarName').textContent = session.displayName;
+        setUserbarAvatar(profile.photoBase64);
         document.getElementById('btnRanking').classList.remove('hidden');
         document.getElementById('btnStats').classList.remove('hidden');
         updateAdminVisibility();
@@ -1965,10 +2040,76 @@ function init(){
   });
 }
 
+/* ================= FOTO DE PERFIL ================= */
+function setUserbarAvatar(photoBase64){
+  const img = document.getElementById('userbarAvatar');
+  if(photoBase64){
+    img.src = photoBase64;
+    img.classList.remove('hidden');
+  } else {
+    img.src = '';
+    img.classList.add('hidden');
+  }
+}
+
+function setStatsAvatar(photoBase64){
+  const box = document.getElementById('profilePhotoAvatar');
+  box.innerHTML = photoBase64 ? `<img src="${photoBase64}" alt="">` : '🧑';
+}
+
+// Achica y comprime la foto elegida antes de guardarla (para que el
+// documento de Firestore quede chico): la deja como mucho en 200x200 y la
+// recomprime como JPEG de calidad media.
+function compressImageFile(file){
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('No se pudo leer la imagen.'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('El archivo no es una imagen válida.'));
+      img.onload = () => {
+        const maxSide = 200;
+        let { width, height } = img;
+        if(width > height){
+          if(width > maxSide){ height = Math.round(height * maxSide / width); width = maxSide; }
+        } else {
+          if(height > maxSide){ width = Math.round(width * maxSide / height); height = maxSide; }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width; canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL('image/jpeg', 0.75));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handleProfilePhotoChange(e){
+  const file = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if(!file || session.isGuest || !session.dni) return;
+  const hint = document.getElementById('profilePhotoHint');
+  hint.textContent = 'Subiendo...';
+  try{
+    const dataUrl = await compressImageFile(file);
+    await savePhotoBase64(session.dni, dataUrl);
+    setStatsAvatar(dataUrl);
+    setUserbarAvatar(dataUrl);
+    hint.textContent = '¡Listo! Ya se actualizó tu foto.';
+  }catch(err){
+    console.error('No se pudo guardar la foto de perfil', err);
+    hint.textContent = 'No se pudo guardar la foto. Probá con otra imagen.';
+  }
+}
+
 /* ================= AUTH ================= */
-function showAuthBanner(msg){
+function showAuthBanner(msg, kind){
   const b = document.getElementById('authBanner');
-  b.textContent = msg;
+  b.innerHTML = msg;
+  b.classList.toggle('banner-ok', kind === 'ok');
   b.classList.remove('hidden');
 }
 
@@ -1979,11 +2120,37 @@ function switchAuthTab(which){
   document.getElementById('authBanner').classList.add('hidden');
 }
 
+// Se ejecuta cuando la app se abre desde el link de verificación que llegó
+// al mail. Si el link se abre en otro dispositivo/navegador (no tenemos
+// guardado el mail que usó al registrarse), se le pregunta.
+async function handleVerifyLinkLanding(){
+  const params = new URLSearchParams(window.location.search);
+  const dni = params.get('verifyDni');
+  if(!dni) return;
+  let email = null;
+  try{ email = localStorage.getItem('ssa_verify_email_' + dni); }catch(e){}
+  if(!email){
+    email = window.prompt('Para confirmar tu cuenta, escribí de nuevo el mail que usaste al registrarte:');
+    if(!email) return;
+  }
+  try{
+    await completeEmailVerification(dni, email);
+    showScreen('auth');
+    switchAuthTab('login');
+    showAuthBanner('✅ ¡Mail verificado! Ya podés iniciar sesión con tu DNI y contraseña.', 'ok');
+  }catch(e){
+    showScreen('auth');
+    switchAuthTab('login');
+    showAuthBanner('No se pudo verificar el mail (' + friendlyAuthError(e) + '). Si el problema sigue, pedí que te reenvíen el link.');
+  }
+}
+
 function handleGuestLogin(){
   session.dni = null;
   session.displayName = 'Invitado';
   session.isGuest = true;
   document.getElementById('userbarName').textContent = 'Invitado';
+  setUserbarAvatar(null);
   document.getElementById('btnRanking').classList.add('hidden');
   document.getElementById('btnStats').classList.add('hidden');
   document.getElementById('btnAdmin').classList.add('hidden');
@@ -2006,12 +2173,26 @@ async function handleLogin(){
   const btn = document.getElementById('btnLogin');
   btn.disabled = true; btn.textContent = 'Ingresando...';
   try{
-    const { dni: d, displayName } = await loginUser(dni, pass);
+    const { dni: d, displayName, profile } = await loginUser(dni, pass);
+    if(profile && profile.email && !(await isEmailVerifiedFor(d, profile.email))){
+      await logoutUser();
+      errBox.innerHTML = 'Todavía no verificaste tu mail. Revisá tu casilla (y la carpeta de spam) y abrí el link que te mandamos. <button type="button" class="link-btn" id="btnResendVerify">Reenviar mail de verificación</button>';
+      document.getElementById('btnResendVerify').addEventListener('click', async () => {
+        try{
+          await sendVerificationEmail(d, profile.email);
+          errBox.textContent = 'Listo, te lo volvimos a mandar. Revisá tu casilla.';
+        }catch(e){
+          errBox.textContent = 'No se pudo reenviar el mail. Probá de nuevo en un rato.';
+        }
+      });
+      return;
+    }
     session.dni = d;
     session.displayName = displayName;
     session.isGuest = false;
     localStorage.setItem(LS_KEY_SESSION_DNI, d);
     document.getElementById('userbarName').textContent = displayName;
+    setUserbarAvatar(profile && profile.photoBase64);
     document.getElementById('btnRanking').classList.remove('hidden');
     document.getElementById('btnStats').classList.remove('hidden');
     updateAdminVisibility();
@@ -2029,6 +2210,7 @@ async function handleRegister(){
   const dni = document.getElementById('regDni').value.trim();
   const name = document.getElementById('regName').value.trim();
   const site = document.getElementById('regSite').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
   const pass = document.getElementById('regPass').value;
   const pass2 = document.getElementById('regPass2').value;
   const errBox = document.getElementById('regError');
@@ -2037,27 +2219,28 @@ async function handleRegister(){
   if(!validDni(dni)){ errBox.textContent = 'El DNI debe tener 8 dígitos, sin puntos ni espacios.'; return; }
   if(!name){ errBox.textContent = 'Ingresá tu nombre y apellido.'; return; }
   if(!site){ errBox.textContent = 'Decinos de qué obra o base sos (ej: Obra 768 o Base 5).'; return; }
+  if(!isValidEmailFormat(email)){ errBox.textContent = 'Ingresá un mail válido.'; return; }
   if(pass.length < 6){ errBox.textContent = 'La contraseña debe tener al menos 6 caracteres.'; return; }
   if(pass !== pass2){ errBox.textContent = 'Las contraseñas no coinciden.'; return; }
 
   const btn = document.getElementById('btnRegister');
   btn.disabled = true; btn.textContent = 'Creando cuenta...';
   try{
-    const { dni: d, displayName } = await registerUser(dni, name, site, pass);
-    session.dni = d;
-    session.displayName = displayName;
-    session.isGuest = false;
-    localStorage.setItem(LS_KEY_SESSION_DNI, d);
-    document.getElementById('userbarName').textContent = displayName;
-    document.getElementById('btnRanking').classList.remove('hidden');
-    document.getElementById('btnStats').classList.remove('hidden');
-    updateAdminVisibility();
+    if(await isEmailTaken(email)){
+      errBox.textContent = 'Ese mail ya está verificado en otra cuenta. Si es tuyo, iniciá sesión con tu DNI.';
+      return;
+    }
+    const { dni: d } = await registerUser(dni, name, site, email, pass);
+    await sendVerificationEmail(d, email);
+    await logoutUser();
     document.getElementById('regDni').value = '';
     document.getElementById('regName').value = '';
     document.getElementById('regSite').value = '';
+    document.getElementById('regEmail').value = '';
     document.getElementById('regPass').value = '';
     document.getElementById('regPass2').value = '';
-    showScreen('home');
+    switchAuthTab('login');
+    showAuthBanner(`✅ ¡Cuenta creada! Te mandamos un mail a ${escapeXml(email)} para verificarla. Abrí el link que te llegue y después volvé acá a iniciar sesión con tu DNI y contraseña.`, 'ok');
   }catch(e){
     errBox.textContent = friendlyAuthError(e);
   }finally{
@@ -2225,6 +2408,8 @@ async function openStats(){
   }catch(e){
     console.error('No se pudieron cargar las estadísticas', e);
   }
+
+  setStatsAvatar(profile && profile.photoBase64);
 
   const stats = (profile && profile.stats) || { gamesPlayed:0, totalScore:0, bestScore:0, totalCorrect:0, totalWrong:0 };
   const byCategory = (profile && profile.byCategory) || {};
@@ -3368,7 +3553,8 @@ async function openRanking(){
       list.forEach((r, i) => {
         const youMark = (r.dni === session.dni) ? ' (vos)' : '';
         const medal = i === 0 ? '🥇 ' : (i === 1 ? '🥈 ' : (i === 2 ? '🥉 ' : ''));
-        html += `<tr><td>${medal}${i+1}</td><td>${escapeXml(r.displayName)}${escapeXml(youMark)}</td><td>${r.weeklyScore}</td><td>${r.gamesPlayed}</td><td>${r.totalCorrect}/${r.totalCorrect + r.totalWrong}</td></tr>`;
+        const avatarImg = r.photoBase64 ? `<img class="mini-avatar" src="${r.photoBase64}" alt="">` : '';
+        html += `<tr><td>${medal}${i+1}</td><td>${avatarImg}${escapeXml(r.displayName)}${escapeXml(youMark)}</td><td>${r.weeklyScore}</td><td>${r.gamesPlayed}</td><td>${r.totalCorrect}/${r.totalCorrect + r.totalWrong}</td></tr>`;
       });
       html += '</tbody></table>';
       body.innerHTML = html;
