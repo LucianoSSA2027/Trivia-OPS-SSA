@@ -21,11 +21,31 @@ function pickQuestionForRule(ruleId){
   let catIds = (typeof RULE_CATEGORY_MAP !== 'undefined' && RULE_CATEGORY_MAP[ruleId]) || [];
   let pool = CATEGORIES.filter(c => catIds.includes(c.id));
   if(pool.length === 0) pool = CATEGORIES; // respaldo, no debería pasar
+  const excluded = (typeof _excludedQuestionIds !== 'undefined' && _excludedQuestionIds) || new Set();
+
+  // Intentamos armar la pregunta evitando las que el administrador excluyó
+  // (reportadas como "no es de seguridad"). Si por mala suerte un procedimiento
+  // se queda sin preguntas disponibles, probamos otro antes de rendirnos.
+  for(let attempt = 0; attempt < 10; attempt++){
+    const cat = pool[Math.floor(Math.random() * pool.length)];
+    const available = cat.questions
+      .map((q, i) => ({ q, qid: questionId(cat.id, q.q) }))
+      .filter(item => !excluded.has(item.qid));
+    if(available.length === 0) continue;
+    const picked = available[Math.floor(Math.random() * available.length)];
+    return {
+      catId: cat.id, catName: cat.name, catColor: cat.color,
+      qid: picked.qid,
+      q: picked.q.q, options: picked.q.options, correct: picked.q.correct, explanation: picked.q.explanation
+    };
+  }
+  // Respaldo final (no debería llegar acá salvo que se excluya prácticamente todo).
   const cat = pool[Math.floor(Math.random() * pool.length)];
   const qIdx = Math.floor(Math.random() * cat.questions.length);
   const q = cat.questions[qIdx];
   return {
     catId: cat.id, catName: cat.name, catColor: cat.color,
+    qid: questionId(cat.id, q.q),
     q: q.q, options: q.options, correct: q.correct, explanation: q.explanation
   };
 }

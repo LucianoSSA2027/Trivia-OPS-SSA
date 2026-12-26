@@ -955,6 +955,10 @@
   .admin-report-q{ margin-bottom:4px; }
   .admin-report-cat{ color:var(--muted); font-size:0.8rem; margin-bottom:4px; }
   .admin-report-comment{ font-style:italic; color:var(--text); margin-bottom:8px; }
+  .admin-report-actions{ display:flex; gap:8px; flex-wrap:wrap; }
+  .admin-report-delete{ border-color:#c0392b; color:#c0392b; }
+  .admin-report-keep{ border-color:#2e7d32; color:#2e7d32; }
+  .admin-report-err{ margin-top:6px; margin-bottom:0; }
   .admin-reset-result{
     margin-top:10px;
     background:var(--deep);
@@ -1865,6 +1869,22 @@ let session = {
 let selectedCatIds = new Set(CATEGORIES.map(c => c.id));
 let activeCategories = [];
 
+// Preguntas que el administrador eliminó porque un jugador reportó que no
+// eran de seguridad (ver panel de Admin → "Preguntas reportadas"). Se carga
+// una vez al abrir la app y se usa para no volver a mostrarlas, tanto en
+// "Jugar y sumar al ranking"/"Entrenamiento" (acá abajo) como en los
+// desafíos 1 vs 1 (challenge.js). Si falla la carga (sin conexión, etc.) se
+// sigue jugando con todas las preguntas.
+let _excludedQuestionIds = new Set();
+async function loadExcludedQuestionIds(){
+  try{
+    const ids = await fetchExcludedQuestionIds();
+    _excludedQuestionIds = new Set(ids);
+  }catch(e){
+    console.error('No se pudo cargar la lista de preguntas excluidas', e);
+  }
+}
+
 let state = {
   playerName: '',
   mode: 'ranking', // 'ranking' (al azar, suma al ranking) | 'training' (elegís vos, no suma al ranking)
@@ -2078,6 +2098,7 @@ async function init(){
     showScreen('auth');
     return;
   }
+  loadExcludedQuestionIds();
 
   if(fbAuth.isSignInWithEmailLink(window.location.href)){
     await handleVerifyLinkLanding();
@@ -2457,18 +2478,46 @@ async function loadAdminReports(){
         ${r.catName ? `<div class="admin-report-cat">Procedimiento: ${escapeXml(r.catName)}</div>` : ''}
         ${r.correctAnswer ? `<div class="admin-report-cat">Respuesta marcada como correcta: ${escapeXml(r.correctAnswer)}</div>` : ''}
         ${r.comment ? `<div class="admin-report-comment">💬 "${escapeXml(r.comment)}"</div>` : ''}
-        <button type="button" class="iconbtn" data-report-id="${r.id}">✅ Marcar revisada</button>
+        <div class="admin-report-actions">
+          <button type="button" class="iconbtn admin-report-delete">🗑️ Eliminar pregunta (no es de seguridad)</button>
+          <button type="button" class="iconbtn admin-report-keep">✅ Mantener respuesta (sí es de seguridad)</button>
+        </div>
+        <div class="formerror admin-report-err"></div>
       `;
-      row.querySelector('button').addEventListener('click', async (e) => {
-        const btn = e.target;
-        btn.disabled = true; btn.textContent = 'Marcando...';
+      const deleteBtn = row.querySelector('.admin-report-delete');
+      const keepBtn = row.querySelector('.admin-report-keep');
+      const rowErr = row.querySelector('.admin-report-err');
+      const finishRow = () => {
+        row.remove();
+        if(!wrap.children.length) wrap.innerHTML = '<div class="picker-empty">No hay preguntas reportadas pendientes. 🎉</div>';
+      };
+      deleteBtn.addEventListener('click', async () => {
+        rowErr.textContent = '';
+        deleteBtn.disabled = true; keepBtn.disabled = true; deleteBtn.textContent = 'Eliminando...';
         try{
-          await markQuestionReportReviewed(r.id);
-          row.remove();
-          if(!wrap.children.length) wrap.innerHTML = '<div class="picker-empty">No hay preguntas reportadas pendientes. 🎉</div>';
+          if(!r.qid) throw new Error('Esta pregunta no tiene id (es de un reporte viejo); no se puede eliminar automáticamente.');
+          await excludeQuestion(r.qid, {
+            question: r.question, catId: r.catId, catName: r.catName, excludedBy: session.dni || null
+          });
+          await resolveQuestionReport(r.id, 'deleted');
+          _excludedQuestionIds.add(r.qid);
+          finishRow();
         }catch(e2){
-          btn.disabled = false; btn.textContent = '✅ Marcar revisada';
-          msg.textContent = 'No se pudo marcar como revisada. Probá de nuevo.';
+          console.error('No se pudo eliminar la pregunta', e2);
+          deleteBtn.disabled = false; keepBtn.disabled = false; deleteBtn.textContent = '🗑️ Eliminar pregunta (no es de seguridad)';
+          rowErr.textContent = e2.message || 'No se pudo eliminar la pregunta. Probá de nuevo.';
+        }
+      });
+      keepBtn.addEventListener('click', async () => {
+        rowErr.textContent = '';
+        deleteBtn.disabled = true; keepBtn.disabled = true; keepBtn.textContent = 'Guardando...';
+        try{
+          await resolveQuestionReport(r.id, 'kept');
+          finishRow();
+        }catch(e2){
+          console.error('No se pudo marcar como revisada', e2);
+          deleteBtn.disabled = false; keepBtn.disabled = false; keepBtn.textContent = '✅ Mantener respuesta (sí es de seguridad)';
+          rowErr.textContent = 'No se pudo guardar. Probá de nuevo.';
         }
       });
       wrap.appendChild(row);
@@ -3607,13 +3656,23 @@ function exitGameNoSave(){
 
 function launchQuestion(){
   const cat = state.currentCat;
-  let queue = state.queueByCat[cat.id];
+  const isExcluded = (idx) => _excludedQuestionIds.has(questionId(cat.id, cat.questions[idx].q));
+  // Preguntas que el administrador eliminó (reportadas como que no son de
+  // seguridad) nunca se vuelven a mostrar: se filtran tanto de lo que queda
+  // de la cola como, si hace falta recargarla, de la cola nueva.
+  let queue = (state.queueByCat[cat.id] || []).filter(i => !isExcluded(i));
   if(queue.length === 0){
-    queue = shuffle(cat.questions.map((_,i)=>i));
+    queue = shuffle(cat.questions.map((_,i)=>i).filter(i => !isExcluded(i)));
+    if(queue.length === 0){
+      // Caso límite: se excluyeron todas las preguntas de este procedimiento.
+      // No debería pasar en la práctica; para no trabar el juego, mejor
+      // mostrar alguna (aunque esté excluida) que no mostrar nada.
+      queue = shuffle(cat.questions.map((_,i)=>i));
+    }
   }
   const qIdx = queue.pop();
   state.queueByCat[cat.id] = queue;
-  state.currentQ = { ...cat.questions[qIdx], catId: cat.id, catName: cat.name, catColor: cat.color };
+  state.currentQ = { ...cat.questions[qIdx], catId: cat.id, catName: cat.name, catColor: cat.color, qid: questionId(cat.id, cat.questions[qIdx].q) };
   state.qIndex += 1;
   state.answered = false;
 
@@ -3753,6 +3812,7 @@ function renderReportWidget(container, qdata, context){
       await reportQuestion({
         dni: session.dni,
         name: session.displayName || session.dni,
+        qid: qdata.qid || null,
         question: qdata.q,
         options: qdata.options || [],
         correctAnswer: (qdata.options && typeof qdata.correct === 'number') ? qdata.options[qdata.correct] : null,

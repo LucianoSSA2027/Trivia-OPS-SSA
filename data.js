@@ -7195,3 +7195,16 @@ const CATEGORIES = [
     ]
   },
 ];
+
+// Id estable para una pregunta (no depende de su posición en el array, así
+// que sigue sirviendo aunque se reordenen o se agreguen preguntas). Se usa
+// para poder "eliminar" una pregunta reportada (ver excludedQuestions en
+// Firestore) sin tener que tocar este archivo ni volver a publicar la app.
+function questionId(catId, qtext){
+  const s = String(catId || '') + '::' + String(qtext || '');
+  let h = 5381;
+  for(let i = 0; i < s.length; i++){
+    h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+  }
+  return 'q' + (h >>> 0).toString(36);
+}

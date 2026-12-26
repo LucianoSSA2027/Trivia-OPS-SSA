@@ -511,6 +511,7 @@ async function reportQuestion(data){
   await fbDb.collection('questionReports').add({
     dni: data.dni,
     name: data.name || data.dni,
+    qid: data.qid || null,
     question: data.question || '',
     options: data.options || [],
     correctAnswer: data.correctAnswer || null,
@@ -520,6 +521,41 @@ async function reportQuestion(data){
     comment: data.comment || '',
     status: 'pending',
     createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  });
+}
+
+// Excluye una pregunta del banco de preguntas activo (el admin confirmó que
+// no es de seguridad). qid es el id estable calculado con questionId() en
+// data.js. meta es solo para poder ver de qué pregunta se trata mirando la
+// colección directamente en Firestore (no se usa para filtrar).
+async function excludeQuestion(qid, meta){
+  if(!qid) throw new Error('Falta el id de la pregunta.');
+  await fbDb.collection('excludedQuestions').doc(qid).set({
+    qid,
+    question: (meta && meta.question) || '',
+    catId: (meta && meta.catId) || null,
+    catName: (meta && meta.catName) || null,
+    excludedBy: (meta && meta.excludedBy) || null,
+    excludedAt: firebase.firestore.FieldValue.serverTimestamp()
+  });
+}
+
+// Se llama una vez al iniciar la app (jugador logueado o invitado) para
+// saber qué preguntas no mostrar más. Si falla (sin conexión, etc.) se sigue
+// jugando con todas las preguntas.
+async function fetchExcludedQuestionIds(){
+  const snap = await fbDb.collection('excludedQuestions').get();
+  return snap.docs.map(d => d.id);
+}
+
+// Resuelve un reporte pendiente: 'deleted' (el admin confirmó que la
+// pregunta no es de seguridad y ya la excluyó) o 'kept' (el admin revisó y
+// decidió que la pregunta está bien, no se toca nada más).
+async function resolveQuestionReport(reportId, resolution){
+  await fbDb.collection('questionReports').doc(reportId).update({
+    status: 'reviewed',
+    resolution: resolution || 'kept',
+    reviewedAt: firebase.firestore.FieldValue.serverTimestamp()
   });
 }
 
