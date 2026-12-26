@@ -1491,7 +1491,7 @@
     <div class="next-q-wrap">
       <div class="next-q-ic">📝</div>
     </div>
-    <button class="primary" id="btnSpin">Contestar pregunta</button>
+    <button class="primary" id="btnSpin">Comenzar desafío semanal</button>
     <div class="timed-note hidden" id="wheelTimedNote"></div>
     <button class="secondary hidden" id="btnFinishTrainingWheel" style="margin-top:10px;">🏁 Finalizar entrenamiento</button>
   </div>
@@ -2979,7 +2979,7 @@ function startGame(){
   document.getElementById('qTotalWrap2').classList.toggle('hidden', isTraining);
   document.getElementById('btnFinishTrainingWheel').classList.toggle('hidden', !isTraining);
   document.getElementById('btnFinishTrainingQ').classList.toggle('hidden', !isTraining);
-  document.getElementById('btnSpin').textContent = isTraining ? 'Iniciar entrenamiento' : 'Contestar pregunta';
+  document.getElementById('btnSpin').textContent = isTraining ? 'Iniciar entrenamiento' : 'Comenzar desafío semanal';
   const timedNote = document.getElementById('wheelTimedNote');
   if(isTraining){
     timedNote.classList.remove('hidden');
