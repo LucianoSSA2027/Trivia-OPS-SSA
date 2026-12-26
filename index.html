@@ -691,6 +691,37 @@
     line-height:1.5;
     display:none;
   }
+  .streak-bonus-note{
+    margin-top:10px;
+    background:rgba(243,156,18,0.15);
+    border:1px solid var(--accent);
+    border-radius:8px;
+    padding:8px 10px;
+    font-weight:700;
+    color:var(--accent);
+    font-size:0.85rem;
+  }
+  .report-wrap{ margin-top:10px; }
+  .report-toggle-btn{
+    background:none; border:none; padding:0;
+    color:var(--muted); font-size:0.78rem;
+    text-decoration:underline; cursor:pointer;
+  }
+  .report-toggle-btn:hover{ color:var(--red); }
+  .report-form{
+    margin-top:8px; padding:10px; border-radius:10px;
+    background:var(--deep); border:1px solid var(--border);
+  }
+  .report-form textarea{
+    width:100%; min-height:60px; resize:vertical;
+    background:var(--panel2); border:1px solid var(--border); border-radius:8px;
+    color:var(--text); padding:8px; font-size:0.85rem; font-family:inherit;
+  }
+  .report-form-actions{ display:flex; gap:8px; margin-top:8px; }
+  .report-form-actions button{ flex:0 0 auto; padding:7px 12px; font-size:0.8rem; }
+  .report-done{
+    margin-top:8px; color:var(--green); font-size:0.82rem; font-weight:700;
+  }
   .explain.show{ display:block; }
   .explain b{ color:var(--accent); }
 
@@ -916,6 +947,14 @@
   .admin-reset-box .row{ display:flex; gap:8px; flex-wrap:wrap; }
   .admin-reset-box input[type=text]{ flex:1; min-width:140px; }
   .admin-reset-box .formerror{ margin-top:8px; margin-bottom:0; }
+  .admin-report-row{
+    background:var(--deep); border:1px solid var(--border); border-radius:10px;
+    padding:12px; margin-bottom:10px; font-size:0.85rem;
+  }
+  .admin-report-meta{ color:var(--muted); font-size:0.78rem; margin-bottom:6px; }
+  .admin-report-q{ margin-bottom:4px; }
+  .admin-report-cat{ color:var(--muted); font-size:0.8rem; margin-bottom:4px; }
+  .admin-report-comment{ font-style:italic; color:var(--text); margin-bottom:8px; }
   .admin-reset-result{
     margin-top:10px;
     background:var(--deep);
@@ -1665,6 +1704,7 @@
     <div class="qtext" id="qText"></div>
     <div class="options" id="qOptions"></div>
     <div class="explain" id="qExplain"></div>
+    <div id="qReportWrap"></div>
     <button class="primary hidden" id="btnNext" style="margin-top:16px;">Siguiente</button>
     <button class="secondary hidden" id="btnFinishTrainingQ" style="margin-top:10px;">🏁 Finalizar entrenamiento</button>
   </div>
@@ -1677,6 +1717,7 @@
     <div class="statrow"><span>Respuestas correctas</span><b id="sumCorrect">0</b></div>
     <div class="statrow"><span>Respuestas incorrectas</span><b id="sumWrong">0</b></div>
     <div class="statrow"><span>Mejor racha</span><b id="sumStreak">0</b></div>
+    <div class="statrow hidden" id="sumBonusRow"><span>Puntos bonus por racha (+1 cada 5 seguidas)</span><b id="sumBonus">0</b></div>
     <div id="sumByCat"></div>
     <button class="primary" id="btnPlayAgain" style="margin-top:18px;">Jugar de nuevo</button>
     <button class="iconbtn" id="btnSummaryStats" style="margin-top:10px; width:100%;">📊 Ver mis estadísticas</button>
@@ -1770,6 +1811,11 @@
         <button class="iconbtn" id="btnAdminResetChallenges">⚔️ Liberar mis desafíos activos</button>
       </div>
       <div class="formerror" id="adminTestResetMsg"></div>
+    </div>
+    <div class="admin-reset-box">
+      <h3>🚩 Preguntas reportadas por los jugadores</h3>
+      <div class="formerror" id="adminReportsMsg"></div>
+      <div id="adminReportsList"></div>
     </div>
     <div id="adminList">
       <input type="text" id="adminSearch" placeholder="Buscar procedimiento..." style="margin-bottom:12px;">
@@ -2385,7 +2431,53 @@ function openAdmin(){
   document.getElementById('adminDetail').classList.add('hidden');
   document.getElementById('adminList').classList.remove('hidden');
   renderAdminList();
+  loadAdminReports();
   showScreen('admin');
+}
+
+async function loadAdminReports(){
+  const msg = document.getElementById('adminReportsMsg');
+  const wrap = document.getElementById('adminReportsList');
+  msg.textContent = '';
+  wrap.innerHTML = '<div class="picker-empty">Cargando...</div>';
+  try{
+    const reports = await fetchPendingQuestionReports();
+    if(reports.length === 0){
+      wrap.innerHTML = '<div class="picker-empty">No hay preguntas reportadas pendientes. 🎉</div>';
+      return;
+    }
+    wrap.innerHTML = '';
+    reports.forEach(r => {
+      const row = document.createElement('div');
+      row.className = 'admin-report-row';
+      const when = r.createdAt && r.createdAt.toDate ? r.createdAt.toDate().toLocaleString('es-AR') : '';
+      row.innerHTML = `
+        <div class="admin-report-meta">👤 ${escapeXml(r.name || r.dni)} (DNI ${escapeXml(r.dni)}) · ${escapeXml(r.context || '')} ${when ? '· ' + escapeXml(when) : ''}</div>
+        <div class="admin-report-q"><b>Pregunta:</b> ${escapeXml(r.question || '')}</div>
+        ${r.catName ? `<div class="admin-report-cat">Procedimiento: ${escapeXml(r.catName)}</div>` : ''}
+        ${r.correctAnswer ? `<div class="admin-report-cat">Respuesta marcada como correcta: ${escapeXml(r.correctAnswer)}</div>` : ''}
+        ${r.comment ? `<div class="admin-report-comment">💬 "${escapeXml(r.comment)}"</div>` : ''}
+        <button type="button" class="iconbtn" data-report-id="${r.id}">✅ Marcar revisada</button>
+      `;
+      row.querySelector('button').addEventListener('click', async (e) => {
+        const btn = e.target;
+        btn.disabled = true; btn.textContent = 'Marcando...';
+        try{
+          await markQuestionReportReviewed(r.id);
+          row.remove();
+          if(!wrap.children.length) wrap.innerHTML = '<div class="picker-empty">No hay preguntas reportadas pendientes. 🎉</div>';
+        }catch(e2){
+          btn.disabled = false; btn.textContent = '✅ Marcar revisada';
+          msg.textContent = 'No se pudo marcar como revisada. Probá de nuevo.';
+        }
+      });
+      wrap.appendChild(row);
+    });
+  }catch(e){
+    console.error('No se pudieron cargar los reportes', e);
+    wrap.innerHTML = '';
+    msg.textContent = 'No se pudieron cargar las preguntas reportadas.';
+  }
 }
 
 function renderAdminList(){
@@ -3279,7 +3371,10 @@ async function handleDuelAnswer(qdata, btnEl, isCorrect, isBonus){
   });
   contWrap.appendChild(resultMsg);
   contWrap.appendChild(contBtn);
+  const reportWrap = document.createElement('div');
+  contWrap.appendChild(reportWrap);
   body.appendChild(contWrap);
+  renderReportWidget(reportWrap, qdata, 'desafio');
 
   const ruleId = isBonus ? _duelChosenRule : _duelSpinRuleId;
   _duelChosenRule = null;
@@ -3459,6 +3554,7 @@ function startGame(){
   state.wrong = 0;
   state.streak = 0;
   state.bestStreak = 0;
+  state.streakBonus = 0;
   state.byCat = {};
   activeCategories.forEach(c => { state.byCat[c.id] = {correct:0, wrong:0}; });
 
@@ -3554,6 +3650,7 @@ function renderQuestion(){
   const explain = document.getElementById('qExplain');
   explain.classList.remove('show');
   explain.innerHTML = `<b>¿Por qué?</b> ${q.explanation}`;
+  document.getElementById('qReportWrap').innerHTML = '';
 
   document.getElementById('btnNext').classList.add('hidden');
 }
@@ -3608,14 +3705,90 @@ function selectAnswer(btn, isCorrect){
   registerResult(isCorrect);
 }
 
+/* ================= REPORTAR PREGUNTA ================= */
+// Widget chiquito y reutilizable: aparece después de contestar (en "Jugar y
+// sumar al ranking", en entrenamiento y en los desafíos 1 vs 1). Si el
+// jugador toca el link, puede mandarle un aviso al administrador con la
+// pregunta completa para que la revise.
+function renderReportWidget(container, qdata, context){
+  if(!container) return;
+  container.innerHTML = '';
+  if(session.isGuest || !session.dni || !qdata) return;
+
+  const wrap = document.createElement('div');
+  wrap.className = 'report-wrap';
+  wrap.innerHTML = `
+    <button type="button" class="report-toggle-btn">🚩 ¿Esta pregunta no te parece de seguridad? Reportala</button>
+    <div class="report-form hidden">
+      <textarea maxlength="300" placeholder="Opcional: contanos por qué"></textarea>
+      <div class="report-form-actions">
+        <button type="button" class="secondary">Cancelar</button>
+        <button type="button" class="primary">Enviar reporte</button>
+      </div>
+      <div class="formerror"></div>
+    </div>
+    <div class="report-done hidden">✅ Gracias, se la avisamos al administrador para que la revise.</div>
+  `;
+  container.appendChild(wrap);
+
+  const toggleBtn = wrap.querySelector('.report-toggle-btn');
+  const form = wrap.querySelector('.report-form');
+  const done = wrap.querySelector('.report-done');
+  const textarea = wrap.querySelector('textarea');
+  const errBox = wrap.querySelector('.formerror');
+  const [cancelBtn, sendBtn] = wrap.querySelectorAll('.report-form-actions button');
+
+  toggleBtn.addEventListener('click', () => {
+    toggleBtn.classList.add('hidden');
+    form.classList.remove('hidden');
+  });
+  cancelBtn.addEventListener('click', () => {
+    form.classList.add('hidden');
+    toggleBtn.classList.remove('hidden');
+  });
+  sendBtn.addEventListener('click', async () => {
+    errBox.textContent = '';
+    sendBtn.disabled = true; sendBtn.textContent = 'Enviando...';
+    try{
+      await reportQuestion({
+        dni: session.dni,
+        name: session.displayName || session.dni,
+        question: qdata.q,
+        options: qdata.options || [],
+        correctAnswer: (qdata.options && typeof qdata.correct === 'number') ? qdata.options[qdata.correct] : null,
+        catId: qdata.catId || null,
+        catName: qdata.catName || null,
+        context,
+        comment: textarea.value.trim()
+      });
+      form.classList.add('hidden');
+      done.classList.remove('hidden');
+    }catch(e){
+      console.error('No se pudo enviar el reporte', e);
+      errBox.textContent = 'No se pudo enviar el reporte. Probá de nuevo.';
+    }finally{
+      sendBtn.disabled = false; sendBtn.textContent = 'Enviar reporte';
+    }
+  });
+}
+
 function registerResult(isCorrect){
   const q = state.currentQ;
+  let gotBonus = false;
   if(isCorrect){
     state.score += 1; // +1 por correcta
     state.correct += 1;
     state.streak += 1;
     state.bestStreak = Math.max(state.bestStreak, state.streak);
     state.byCat[q.catId].correct += 1;
+    // Premio: +1 punto extra cada 5 respuestas correctas SEGUIDAS (la racha
+    // se corta si se falla una). En una partida de 15 preguntas, acertar
+    // todas da 3 bonos (en la 5ª, 10ª y 15ª) => 15 + 3 = 18 puntos máximo.
+    if(state.streak % 5 === 0){
+      state.score += 1;
+      state.streakBonus = (state.streakBonus || 0) + 1;
+      gotBonus = true;
+    }
   } else {
     state.score -= 1; // -1 por incorrecta
     state.wrong += 1;
@@ -3624,10 +3797,19 @@ function registerResult(isCorrect){
   }
   updateScoreDisplays();
 
-  document.getElementById('qExplain').classList.add('show');
+  const explain = document.getElementById('qExplain');
+  explain.classList.add('show');
+  if(gotBonus){
+    const bonusNote = document.createElement('div');
+    bonusNote.className = 'streak-bonus-note';
+    bonusNote.textContent = `🔥 ¡Racha de ${state.streak} correctas seguidas! +1 punto bonus.`;
+    explain.appendChild(bonusNote);
+  }
   const nextBtn = document.getElementById('btnNext');
   nextBtn.classList.remove('hidden');
   nextBtn.textContent = (state.qIndex >= state.totalQuestions) ? 'Ver resultados' : 'Siguiente';
+
+  renderReportWidget(document.getElementById('qReportWrap'), q, state.mode === 'training' ? 'entrenamiento' : 'ranking');
 }
 
 function updateScoreDisplays(){
@@ -3668,6 +3850,8 @@ function finishGame(){
   document.getElementById('sumCorrect').textContent = state.correct;
   document.getElementById('sumWrong').textContent = state.wrong;
   document.getElementById('sumStreak').textContent = state.bestStreak;
+  document.getElementById('sumBonusRow').classList.toggle('hidden', !state.streakBonus);
+  document.getElementById('sumBonus').textContent = '+' + (state.streakBonus || 0);
 
   const byCatWrap = document.getElementById('sumByCat');
   byCatWrap.innerHTML = '';

@@ -502,3 +502,43 @@ async function fetchRegisteredPlayers(myDni, limit){
   });
   return list.slice(0, limit);
 }
+
+/* ================= REPORTES DE PREGUNTAS ================= */
+// Un jugador reporta una pregunta que no le pareció de seguridad, para que el
+// administrador la revise. Queda en status "pending" hasta que se marque
+// como revisada desde el panel de administrador.
+async function reportQuestion(data){
+  await fbDb.collection('questionReports').add({
+    dni: data.dni,
+    name: data.name || data.dni,
+    question: data.question || '',
+    options: data.options || [],
+    correctAnswer: data.correctAnswer || null,
+    catId: data.catId || null,
+    catName: data.catName || null,
+    context: data.context || '',
+    comment: data.comment || '',
+    status: 'pending',
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  });
+}
+
+// Solo para el panel de administrador.
+async function fetchPendingQuestionReports(limit){
+  limit = limit || 50;
+  const snap = await fbDb.collection('questionReports')
+    .where('status', '==', 'pending')
+    .orderBy('createdAt', 'desc')
+    .limit(limit)
+    .get();
+  const list = [];
+  snap.forEach(doc => list.push({ id: doc.id, ...doc.data() }));
+  return list;
+}
+
+async function markQuestionReportReviewed(reportId){
+  await fbDb.collection('questionReports').doc(reportId).update({
+    status: 'reviewed',
+    reviewedAt: firebase.firestore.FieldValue.serverTimestamp()
+  });
+}
