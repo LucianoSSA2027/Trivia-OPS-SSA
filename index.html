@@ -1362,6 +1362,10 @@
         <input type="text" id="regName" maxlength="40" placeholder="Para mostrar en el ranking" style="width:100%; padding:12px;">
       </div>
       <div class="field">
+        <label for="regSite">Obra o Base</label>
+        <input type="text" id="regSite" maxlength="30" placeholder="Ej: Obra 768 o Base 5" style="width:100%; padding:12px;">
+      </div>
+      <div class="field">
         <label for="regPass">Contraseña</label>
         <input type="password" id="regPass" placeholder="Mínimo 6 caracteres" style="width:100%; padding:12px;">
       </div>
@@ -2024,6 +2028,7 @@ async function handleLogin(){
 async function handleRegister(){
   const dni = document.getElementById('regDni').value.trim();
   const name = document.getElementById('regName').value.trim();
+  const site = document.getElementById('regSite').value.trim();
   const pass = document.getElementById('regPass').value;
   const pass2 = document.getElementById('regPass2').value;
   const errBox = document.getElementById('regError');
@@ -2031,13 +2036,14 @@ async function handleRegister(){
 
   if(!validDni(dni)){ errBox.textContent = 'El DNI debe tener 8 dígitos, sin puntos ni espacios.'; return; }
   if(!name){ errBox.textContent = 'Ingresá tu nombre y apellido.'; return; }
+  if(!site){ errBox.textContent = 'Decinos de qué obra o base sos (ej: Obra 768 o Base 5).'; return; }
   if(pass.length < 6){ errBox.textContent = 'La contraseña debe tener al menos 6 caracteres.'; return; }
   if(pass !== pass2){ errBox.textContent = 'Las contraseñas no coinciden.'; return; }
 
   const btn = document.getElementById('btnRegister');
   btn.disabled = true; btn.textContent = 'Creando cuenta...';
   try{
-    const { dni: d, displayName } = await registerUser(dni, name, pass);
+    const { dni: d, displayName } = await registerUser(dni, name, site, pass);
     session.dni = d;
     session.displayName = displayName;
     session.isGuest = false;
@@ -2048,6 +2054,7 @@ async function handleRegister(){
     updateAdminVisibility();
     document.getElementById('regDni').value = '';
     document.getElementById('regName').value = '';
+    document.getElementById('regSite').value = '';
     document.getElementById('regPass').value = '';
     document.getElementById('regPass2').value = '';
     showScreen('home');

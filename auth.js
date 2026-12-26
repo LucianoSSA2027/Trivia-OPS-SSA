@@ -73,6 +73,57 @@ function initFirebase(){
   }
 }
 
+// ===== Obra / Base del usuario (de dónde es) =====
+// Se le pide a cada persona, al registrarse, que diga de qué obra o base es.
+// Para que siempre se vea igual en toda la app (ranking, desafíos, etc.),
+// acá se corrige automáticamente lo que haya escrito (errores de tipeo,
+// mayúsculas/minúsculas, la típica confusión "base"/"vase") y se deja
+// siempre con el mismo formato: "Obra <número>" o "Base <número>".
+function levenshtein(a, b){
+  const m = a.length, n = b.length;
+  const dp = [];
+  for(let i = 0; i <= m; i++){ dp.push([i]); }
+  for(let j = 1; j <= n; j++){ dp[0][j] = j; }
+  for(let i = 1; i <= m; i++){
+    for(let j = 1; j <= n; j++){
+      dp[i][j] = a[i-1] === b[j-1] ? dp[i-1][j-1] : 1 + Math.min(dp[i-1][j-1], dp[i-1][j], dp[i][j-1]);
+    }
+  }
+  return dp[m][n];
+}
+
+function stripAccentsSite(s){
+  return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+function normalizeSiteLabel(raw){
+  if(!raw) return '';
+  const trimmed = raw.trim();
+  if(!trimmed) return '';
+  const numMatch = trimmed.match(/\d+/);
+  const num = numMatch ? numMatch[0].replace(/^0+(?=\d)/, '') : '';
+  const word = stripAccentsSite(trimmed.toLowerCase()).replace(/[0-9]/g, '').replace(/[^a-z]/g, '').trim();
+  if(!word){
+    // Era solo un número (p. ej. escribió "768" nomás): no hay palabra para
+    // corregir, se deja tal cual lo tipeó.
+    return trimmed;
+  }
+  // "vase"/"baze" en vez de "base" es el típico error de confundir B con V:
+  // se corrige esa letra antes de comparar.
+  const wordForBase = word.replace(/v/g, 'b');
+  const distObra = levenshtein(word, 'obra');
+  const distBase = levenshtein(wordForBase, 'base');
+  let label = '';
+  if(distObra <= 2 && distObra <= distBase) label = 'Obra';
+  else if(distBase <= 2) label = 'Base';
+  if(!label){
+    // No se reconoció como "obra" ni "base": se deja el texto escrito, solo
+    // con la primera letra en mayúscula.
+    return trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
+  }
+  return num ? `${label} ${num}` : label;
+}
+
 function dniToEmail(dni){
   return `dni${dni}@${EMAIL_DOMAIN}`;
 }
@@ -95,12 +146,16 @@ function friendlyAuthError(err){
   return map[code] || ('Ocurrió un error: ' + (err && err.message ? err.message : 'desconocido'));
 }
 
-async function registerUser(dni, displayName, password){
+async function registerUser(dni, name, site, password){
   const email = dniToEmail(dni);
   const cred = await fbAuth.createUserWithEmailAndPassword(email, password);
   const uid = cred.user.uid;
+  const siteLabel = normalizeSiteLabel(site);
+  const displayName = siteLabel ? `${name} (${siteLabel})` : name;
   await fbDb.collection('users').doc(dni).set({
     dni,
+    name,
+    site: siteLabel,
     displayName,
     authUid: uid,
     createdAt: firebase.firestore.FieldValue.serverTimestamp(),
