@@ -754,6 +754,150 @@
 
   .hidden{ display:none !important; }
 
+  /* ---------- Menú principal (3 opciones) ---------- */
+  .menu-options{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin-top:14px;
+  }
+  .menu-card{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    background:var(--panel2);
+    border:1px solid #2a3c48;
+    border-radius:14px;
+    padding:16px;
+    cursor:pointer;
+    transition: border-color .15s, transform .1s;
+  }
+  .menu-card:hover{ border-color:var(--accent); }
+  .menu-card:active{ transform:scale(0.99); }
+  .menu-card .menu-ic{ font-size:1.8rem; flex:0 0 auto; }
+  .menu-card .menu-title{ font-weight:700; font-size:1rem; }
+  .menu-card .menu-sub{ color:var(--muted); font-size:0.82rem; line-height:1.4; margin-top:3px; }
+
+  /* ---------- Buscador de procedimientos ---------- */
+  .search-hint{ color:var(--muted); font-size:0.85rem; line-height:1.5; margin:8px 0 14px 0; }
+  .search-status{ color:var(--muted); font-size:0.85rem; margin:10px 0; min-height:1.2em; }
+  .search-result{
+    background:var(--panel2);
+    border:1px solid #2a3c48;
+    border-radius:12px;
+    padding:14px;
+    margin-bottom:12px;
+  }
+  .search-result .sr-title{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-weight:700;
+    font-size:0.92rem;
+  }
+  .search-fragment{
+    margin-top:10px;
+    padding:10px 12px;
+    background:#0c161d;
+    border:1px solid #223241;
+    border-left:3px solid var(--accent);
+    border-radius:8px;
+    font-size:0.88rem;
+    line-height:1.55;
+    color:#d6e2e8;
+  }
+  .search-fragment mark{
+    background:rgba(255,176,32,0.45);
+    color:inherit;
+    padding:0 2px;
+    border-radius:3px;
+  }
+
+  /* ---------- Desafío 1 a 1 ---------- */
+  .challenge-banner{
+    background:rgba(255,176,32,0.12);
+    border:1px solid var(--accent);
+    border-radius:12px;
+    padding:12px 14px;
+    margin-bottom:14px;
+  }
+  .challenge-banner .cb-title{ font-weight:700; margin-bottom:8px; }
+  .challenge-banner .cb-row{ display:flex; gap:8px; }
+  .challenge-banner .cb-row button{ flex:1; }
+  .challenge-list{ display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+  .challenge-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    background:#0c161d;
+    border:1px solid #2a3c48;
+    border-radius:10px;
+    padding:10px 12px;
+    cursor:pointer;
+  }
+  .challenge-row:hover{ border-color:var(--accent); }
+  .challenge-row .cr-badge{
+    font-size:0.72rem;
+    padding:3px 8px;
+    border-radius:10px;
+    font-weight:700;
+  }
+  .cr-yourturn{ background:rgba(46,204,113,0.2); color:var(--green); }
+  .cr-waiting{ background:rgba(159,176,187,0.18); color:var(--muted); }
+
+  .rules-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(62px, 1fr));
+    gap:8px;
+    margin:10px 0;
+  }
+  .rule-badge{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:4px;
+  }
+  .rule-badge .rb-circle{
+    width:52px; height:52px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border:2px solid #2a3c48;
+  }
+  .rule-badge .rb-circle svg{ width:26px; height:26px; }
+  .rule-badge.won .rb-circle{ border-color:var(--accent); box-shadow:0 0 0 2px rgba(255,176,32,0.35); }
+  .rule-badge:not(.won) .rb-circle{ background:#0c161d !important; opacity:0.35; filter:grayscale(1); }
+  .rule-badge .rb-label{ font-size:0.6rem; text-align:center; color:var(--muted); line-height:1.2; }
+  .rule-badge.won .rb-label{ color:var(--text); }
+  .rule-badge.pickable{ cursor:pointer; }
+  .rule-badge.pickable .rb-circle{ opacity:1; filter:none; }
+  .rule-badge.pickable:hover .rb-circle{ transform:scale(1.07); }
+
+  .duel-players{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:12px;
+  }
+  .duel-player{ flex:1; text-align:center; }
+  .duel-player .dp-name{ font-weight:700; font-size:0.9rem; margin-bottom:6px; }
+  .duel-player.turn .dp-name{ color:var(--accent); }
+  .duel-vs{ color:var(--muted); font-weight:700; align-self:center; }
+  .duel-log{
+    max-height:140px;
+    overflow-y:auto;
+    font-size:0.78rem;
+    color:var(--muted);
+    margin:10px 0;
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+  }
+  .duel-log .dl-ok{ color:var(--green); }
+  .duel-log .dl-bad{ color:var(--red); }
+
   footer{
     color:#52626c;
     font-size:0.72rem;
@@ -872,10 +1016,82 @@
         <button class="iconbtn" id="btnLogout">Cerrar sesión</button>
       </span>
     </div>
-    <h2 style="margin-top:16px;">¡A jugar!</h2>
-    <p>Elegí los procedimientos con los que querés entrenarte, girá la ruleta y respondé antes de que se acabe el tiempo.</p>
+    <div class="hidden" id="pendingChallengeBanner"></div>
+    <div class="hidden" id="myChallengesBanner"></div>
+    <h2 style="margin-top:16px;">¿Qué querés hacer?</h2>
     <div class="picker-count" id="homeCatsCount"></div>
-    <button class="primary" id="btnStart">Elegir procedimientos y jugar</button>
+    <div class="menu-options">
+      <div class="menu-card" id="optSearch">
+        <div class="menu-ic">🔍</div>
+        <div class="menu-txt">
+          <div class="menu-title">Consultar un procedimiento</div>
+          <div class="menu-sub">Escribí tu duda tal cual se te ocurre y te mostramos el fragmento real del procedimiento.</div>
+        </div>
+      </div>
+      <div class="menu-card" id="optPlay">
+        <div class="menu-ic">🎮</div>
+        <div class="menu-txt">
+          <div class="menu-title">Jugar y sumar al ranking</div>
+          <div class="menu-sub">Elegí procedimientos, girá la ruleta y acumulá puntaje.</div>
+        </div>
+      </div>
+      <div class="menu-card" id="optChallenge">
+        <div class="menu-ic">⚔️</div>
+        <div class="menu-txt">
+          <div class="menu-title">Desafiar a otro jugador</div>
+          <div class="menu-sub">Retá a un compañero por su DNI y compitan cabeza a cabeza.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BUSCADOR (consulta de procedimientos, texto completo) -->
+  <div class="card hidden" id="screenSearch">
+    <div class="qtop">
+      <h2 style="margin:0;">Consultar procedimientos</h2>
+      <button class="iconbtn" id="btnSearchBack">✕ Volver</button>
+    </div>
+    <p class="search-hint">No hace falta que sepas de qué procedimiento es. Escribí tu consulta como se te ocurra, por ejemplo: <i>"a qué altura es trabajo en altura"</i> o <i>"cada cuánto se calibra el alcoholímetro"</i>.</p>
+    <div class="namebox">
+      <input type="text" id="searchInput" placeholder="Escribí tu consulta...">
+      <button class="iconbtn" id="btnSearchGo">Buscar</button>
+    </div>
+    <div class="search-status" id="searchStatus"></div>
+    <div id="searchResults"></div>
+  </div>
+
+  <!-- DESAFIAR: elegir rival -->
+  <div class="card hidden" id="screenChallengeStart">
+    <div class="qtop">
+      <h2 style="margin:0;">Desafiar a otro jugador</h2>
+      <button class="iconbtn" id="btnChallengeStartBack">✕ Volver</button>
+    </div>
+    <p class="search-hint">Se juega con todos los procedimientos. El que desafía arranca primero. Gana quien junte las 9 Reglas para Salvar Vidas.</p>
+    <div class="field">
+      <label for="challengeDni">DNI del jugador que querés desafiar</label>
+      <input type="text" id="challengeDni" inputmode="numeric" maxlength="8" placeholder="Ej: 30123456">
+    </div>
+    <div class="formerror" id="challengeStartError"></div>
+    <button class="primary" id="btnSendChallenge">Enviar desafío</button>
+  </div>
+
+  <!-- DUELO -->
+  <div class="card hidden" id="screenDuel">
+    <div class="qtop">
+      <h2 style="margin:0;">Desafío</h2>
+      <button class="iconbtn" id="btnDuelBack">✕ Salir</button>
+    </div>
+    <div class="duel-players">
+      <div class="duel-player" id="duelP1"><div class="dp-name"></div></div>
+      <div class="duel-vs">VS</div>
+      <div class="duel-player" id="duelP2"><div class="dp-name"></div></div>
+    </div>
+    <div class="picker-count" id="duelRulesP1Label"></div>
+    <div class="rules-grid" id="duelRulesP1"></div>
+    <div class="picker-count" id="duelRulesP2Label"></div>
+    <div class="rules-grid" id="duelRulesP2"></div>
+    <div id="duelBody"></div>
+    <div class="duel-log" id="duelLog"></div>
   </div>
 
   <!-- PICKER (selección de procedimientos) -->
@@ -1015,6 +1231,9 @@
 <script src="firebase-config.js"></script>
 <script src="auth.js"></script>
 <script src="data.js"></script>
+<script src="search.js"></script>
+<script src="rules.js"></script>
+<script src="challenge.js"></script>
 <script>
 /* ================= STATE ================= */
 const LS_KEY_SESSION_DNI = 'ops_trivia_session_dni_v1';
@@ -1057,6 +1276,9 @@ const screens = {
   auth: document.getElementById('screenAuth'),
   home: document.getElementById('screenHome'),
   picker: document.getElementById('screenPicker'),
+  search: document.getElementById('screenSearch'),
+  challengeStart: document.getElementById('screenChallengeStart'),
+  duel: document.getElementById('screenDuel'),
   wheel: document.getElementById('screenWheel'),
   question: document.getElementById('screenQuestion'),
   summary: document.getElementById('screenSummary'),
@@ -1069,6 +1291,9 @@ function showScreen(name){
   Object.values(screens).forEach(s => s.classList.add('hidden'));
   screens[name].classList.remove('hidden');
   document.body.classList.toggle('auth-mode', name === 'auth');
+  if(name === 'home' && session.dni && !session.isGuest){
+    refreshHomeChallenges();
+  }
 }
 
 /* ================= INIT ================= */
@@ -1076,7 +1301,17 @@ function init(){
   document.getElementById('homeCatsCount').textContent =
     `${CATEGORIES.length} procedimientos disponibles`;
 
-  document.getElementById('btnStart').addEventListener('click', openPicker);
+  document.getElementById('optPlay').addEventListener('click', openPicker);
+  document.getElementById('optSearch').addEventListener('click', openSearch);
+  document.getElementById('optChallenge').addEventListener('click', openChallengeStart);
+  document.getElementById('btnChallengeStartBack').addEventListener('click', () => showScreen('home'));
+  document.getElementById('btnSendChallenge').addEventListener('click', handleSendChallenge);
+  document.getElementById('btnDuelBack').addEventListener('click', closeDuel);
+  document.getElementById('btnSearchBack').addEventListener('click', () => showScreen('home'));
+  document.getElementById('btnSearchGo').addEventListener('click', runSearch);
+  document.getElementById('searchInput').addEventListener('keydown', (e) => {
+    if(e.key === 'Enter') runSearch();
+  });
   document.getElementById('btnPickerBack').addEventListener('click', () => showScreen('home'));
   document.getElementById('btnPlay').addEventListener('click', startGame);
   document.getElementById('btnSelectAll').addEventListener('click', () => {
@@ -1467,6 +1702,331 @@ async function openStats(){
     `;
     catWrap.appendChild(row);
   });
+}
+
+/* ================= BUSCADOR (consulta de procedimientos) ================= */
+let _searchCorpusCache = null;
+
+function openSearch(){
+  showScreen('search');
+  document.getElementById('searchStatus').textContent = '';
+  document.getElementById('searchResults').innerHTML = '';
+  document.getElementById('searchInput').focus();
+}
+
+async function runSearch(){
+  const q = document.getElementById('searchInput').value.trim();
+  const status = document.getElementById('searchStatus');
+  const wrap = document.getElementById('searchResults');
+  if(!q){ status.textContent = 'Escribí algo para buscar.'; wrap.innerHTML = ''; return; }
+
+  wrap.innerHTML = '';
+  try{
+    if(!_searchCorpusCache){
+      status.textContent = 'Cargando procedimientos (puede tardar unos segundos la primera vez)...';
+      _searchCorpusCache = await loadProceduresCorpus();
+    }
+    status.textContent = 'Buscando...';
+    const results = searchProcedures(_searchCorpusCache, q, { maxResults: 6, maxFragmentsPerResult: 2 });
+    status.textContent = results.length
+      ? `Encontramos contenido relacionado en ${results.length} procedimiento${results.length===1?'':'s'}:`
+      : 'No encontramos nada relacionado en los procedimientos. Probá con otras palabras.';
+    renderSearchResults(results, q);
+  }catch(e){
+    status.textContent = 'No se pudo cargar el buscador (revisá tu conexión a internet) e intentá de nuevo.';
+  }
+}
+
+function renderSearchResults(results, query){
+  const wrap = document.getElementById('searchResults');
+  wrap.innerHTML = '';
+  results.forEach(r => {
+    const catDef = CATEGORIES.find(c => c.id === r.id);
+    const color = catDef ? catDef.color : '#5a6672';
+    const box = document.createElement('div');
+    box.className = 'search-result';
+    const fragsHtml = r.fragments.map(f => {
+      const trimmed = trimToContext(f, query, 500);
+      return `<div class="search-fragment">${highlightFragment(trimmed, query)}</div>`;
+    }).join('');
+    box.innerHTML = `
+      <div class="sr-title"><span class="dot" style="background:${color}"></span>${escapeXml(r.name)}</div>
+      ${fragsHtml}
+    `;
+    wrap.appendChild(box);
+  });
+}
+
+/* ================= DESAFÍO 1 A 1 ================= */
+function openChallengeStart(){
+  document.getElementById('challengeDni').value = '';
+  document.getElementById('challengeStartError').textContent = '';
+  showScreen('challengeStart');
+}
+
+async function handleSendChallenge(){
+  const dni = document.getElementById('challengeDni').value.trim();
+  const errBox = document.getElementById('challengeStartError');
+  errBox.textContent = '';
+  if(session.isGuest || !session.dni){
+    errBox.textContent = 'Necesitás tener una cuenta (no invitado) para desafiar a otro jugador.';
+    return;
+  }
+  const btn = document.getElementById('btnSendChallenge');
+  btn.disabled = true; btn.textContent = 'Enviando...';
+  try{
+    await createChallenge(session.dni, session.displayName, dni);
+    showScreen('home');
+    alert('¡Desafío enviado! Te avisamos acá cuando lo acepte.');
+  }catch(e){
+    errBox.textContent = e.message || 'No se pudo enviar el desafío.';
+  }finally{
+    btn.disabled = false; btn.textContent = 'Enviar desafío';
+  }
+}
+
+async function refreshHomeChallenges(){
+  const pendingBox = document.getElementById('pendingChallengeBanner');
+  const mineBox = document.getElementById('myChallengesBanner');
+  pendingBox.classList.add('hidden'); pendingBox.innerHTML = '';
+  mineBox.classList.add('hidden'); mineBox.innerHTML = '';
+  try{
+    const [pending, mine] = await Promise.all([
+      listPendingChallenges(session.dni),
+      listMyChallenges(session.dni)
+    ]);
+
+    if(pending.length > 0){
+      pendingBox.classList.remove('hidden');
+      pendingBox.innerHTML = pending.map(ch => `
+        <div class="challenge-banner">
+          <div class="cb-title">⚔️ ${escapeXml(ch.challengerName)} te desafió a un duelo</div>
+          <div class="cb-row">
+            <button class="primary" data-accept="${ch.id}">Aceptar</button>
+            <button class="secondary" data-decline="${ch.id}" style="margin-top:0;">Rechazar</button>
+          </div>
+        </div>
+      `).join('');
+      pendingBox.querySelectorAll('[data-accept]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          btn.disabled = true;
+          try{
+            await acceptChallenge(btn.dataset.accept);
+            openDuel(btn.dataset.accept);
+          }catch(e){ alert('No se pudo aceptar el desafío.'); btn.disabled = false; }
+        });
+      });
+      pendingBox.querySelectorAll('[data-decline]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          btn.disabled = true;
+          try{ await declineChallenge(btn.dataset.decline); refreshHomeChallenges(); }
+          catch(e){ btn.disabled = false; }
+        });
+      });
+    }
+
+    const active = mine.filter(c => c.status === 'active');
+    const finished = mine.filter(c => c.status === 'finished').slice(0, 5);
+    if(active.length > 0 || finished.length > 0){
+      mineBox.classList.remove('hidden');
+      let html = '<h3 style="margin:14px 0 6px 0; font-size:0.95rem;">⚔️ Mis desafíos</h3><div class="challenge-list">';
+      active.forEach(ch => {
+        const mySlot = slotForDni(ch, session.dni);
+        const rivalName = mySlot === 'player1' ? ch.player2.name : ch.player1.name;
+        const yourTurn = ch.currentTurn === session.dni;
+        html += `<div class="challenge-row" data-open="${ch.id}">
+          <span>vs ${escapeXml(rivalName)}</span>
+          <span class="cr-badge ${yourTurn ? 'cr-yourturn' : 'cr-waiting'}">${yourTurn ? 'Tu turno' : 'Esperando al rival'}</span>
+        </div>`;
+      });
+      finished.forEach(ch => {
+        const mySlot = slotForDni(ch, session.dni);
+        const rivalName = mySlot === 'player1' ? ch.player2.name : ch.player1.name;
+        const won = ch.winnerDni === session.dni;
+        html += `<div class="challenge-row" data-open="${ch.id}">
+          <span>vs ${escapeXml(rivalName)}</span>
+          <span class="cr-badge ${won ? 'cr-yourturn' : 'cr-waiting'}">${won ? '🏆 Ganaste' : 'Perdiste'}</span>
+        </div>`;
+      });
+      html += '</div>';
+      mineBox.innerHTML = html;
+      mineBox.querySelectorAll('[data-open]').forEach(row => {
+        row.addEventListener('click', () => openDuel(row.dataset.open));
+      });
+    }
+  }catch(e){
+    console.error('No se pudieron cargar los desafíos', e);
+  }
+}
+
+let _duelUnsub = null;
+let _duelChallengeId = null;
+let _duelChosenRule = null; // elegida localmente, hasta responder la pregunta de bonus
+
+function closeDuel(){
+  if(_duelUnsub){ _duelUnsub(); _duelUnsub = null; }
+  _duelChallengeId = null;
+  _duelChosenRule = null;
+  showScreen('home');
+}
+
+function openDuel(challengeId){
+  _duelChallengeId = challengeId;
+  _duelChosenRule = null;
+  showScreen('duel');
+  document.getElementById('duelBody').innerHTML = '<div class="picker-empty">Cargando desafío...</div>';
+  if(_duelUnsub) _duelUnsub();
+  _duelUnsub = watchChallenge(challengeId, renderDuel);
+}
+
+function renderRuleBadgesHTML(wonIds, opts){
+  opts = opts || {};
+  const pickable = opts.pickable || false;
+  wonIds = wonIds || [];
+  return LIFE_RULES.map(r => {
+    const won = wonIds.includes(r.id);
+    const cls = ['rule-badge'];
+    if(won) cls.push('won');
+    if(pickable && !won) cls.push('pickable');
+    const bg = won ? r.color : '#1c2b36';
+    const clickAttr = (pickable && !won) ? `data-pick-rule="${r.id}"` : '';
+    return `<div class="${cls.join(' ')}" ${clickAttr} title="${escapeXml(r.name)}">
+      <div class="rb-circle" style="background:${bg}">${r.icon}</div>
+      <div class="rb-label">${escapeXml(r.name)}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderDuel(challenge){
+  if(!challenge || challenge.id !== _duelChallengeId) return;
+
+  if(challenge.status === 'declined'){
+    document.getElementById('duelBody').innerHTML = '<div class="picker-empty">El rival rechazó este desafío.</div>';
+    document.getElementById('duelRulesP1').innerHTML = '';
+    document.getElementById('duelRulesP2').innerHTML = '';
+    document.getElementById('duelLog').innerHTML = '';
+    return;
+  }
+  if(challenge.status === 'pending'){
+    document.getElementById('duelBody').innerHTML = '<div class="picker-empty">Esperando a que el rival acepte el desafío...</div>';
+    return;
+  }
+
+  document.getElementById('duelP1').querySelector('.dp-name').textContent =
+    `${challenge.player1.name} (${(challenge.player1.rulesWon||[]).length}/9)`;
+  document.getElementById('duelP2').querySelector('.dp-name').textContent =
+    `${challenge.player2.name} (${(challenge.player2.rulesWon||[]).length}/9)`;
+  document.getElementById('duelP1').classList.toggle('turn', challenge.currentTurn === challenge.player1.dni);
+  document.getElementById('duelP2').classList.toggle('turn', challenge.currentTurn === challenge.player2.dni);
+
+  document.getElementById('duelRulesP1Label').textContent = `Reglas de ${challenge.player1.name}`;
+  document.getElementById('duelRulesP2Label').textContent = `Reglas de ${challenge.player2.name}`;
+  document.getElementById('duelRulesP1').innerHTML = renderRuleBadgesHTML(challenge.player1.rulesWon);
+  document.getElementById('duelRulesP2').innerHTML = renderRuleBadgesHTML(challenge.player2.rulesWon);
+
+  renderDuelLog(challenge);
+
+  const body = document.getElementById('duelBody');
+
+  if(challenge.status === 'finished'){
+    const won = challenge.winnerDni === session.dni;
+    body.innerHTML = `<div class="picker-empty" style="font-size:1.1rem; font-weight:700; color:${won ? 'var(--green)' : 'var(--text)'};">
+      ${won ? '🏆 ¡Ganaste el desafío!' : 'Perdiste el desafío.'}
+    </div>`;
+    return;
+  }
+
+  const mySlot = slotForDni(challenge, session.dni);
+  if(!mySlot){
+    body.innerHTML = '<div class="picker-empty">No participás de este desafío.</div>';
+    return;
+  }
+
+  if(challenge.currentTurn !== session.dni){
+    const waitingName = (mySlot === 'player1') ? challenge.player2.name : challenge.player1.name;
+    body.innerHTML = `<div class="picker-empty">Esperando a que ${escapeXml(waitingName)} responda...</div>`;
+    return;
+  }
+
+  const me = challenge[mySlot];
+
+  if(challenge.pendingRuleChoice && !_duelChosenRule){
+    body.innerHTML = `
+      <div style="font-weight:700; margin-bottom:8px;">¡4 respuestas seguidas! Elegí por cuál Regla para Salvar Vidas vas a jugar:</div>
+      <div class="rules-grid" id="duelPicker"></div>
+    `;
+    document.getElementById('duelPicker').innerHTML = renderRuleBadgesHTML(me.rulesWon, { pickable: true });
+    document.getElementById('duelPicker').querySelectorAll('[data-pick-rule]').forEach(el => {
+      el.addEventListener('click', () => {
+        _duelChosenRule = el.dataset.pickRule;
+        renderDuel(challenge);
+      });
+    });
+    return;
+  }
+
+  const qdata = resolveQueueRef(challenge.queue[challenge.currentIndex]);
+  if(!qdata){
+    body.innerHTML = '<div class="picker-empty">Cargando siguiente pregunta...</div>';
+    return;
+  }
+  const isBonus = !!_duelChosenRule;
+  const ruleInfo = isBonus ? getLifeRuleById(_duelChosenRule) : null;
+
+  let html = '';
+  if(isBonus){
+    html += `<div class="catbadge" style="background:${ruleInfo.color}; margin-bottom:10px;">Pregunta por la regla: ${escapeXml(ruleInfo.name)}</div>`;
+  } else {
+    html += `<div class="catbadge" style="background:${qdata.catColor}; margin-bottom:10px;">${escapeXml(qdata.catName)}</div>`;
+  }
+  html += `<div class="qtext">${escapeXml(qdata.q)}</div><div class="options" id="duelOptions"></div><div class="explain" id="duelExplain"></div>`;
+  body.innerHTML = html;
+
+  const optsWrap = document.getElementById('duelOptions');
+  const order = shuffle(qdata.options.map((text, i) => ({text, isCorrect: i === qdata.correct})));
+  order.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'opt';
+    btn.textContent = opt.text;
+    btn.addEventListener('click', () => handleDuelAnswer(qdata, btn, opt.isCorrect, isBonus));
+    optsWrap.appendChild(btn);
+  });
+}
+
+async function handleDuelAnswer(qdata, btnEl, isCorrect, isBonus){
+  const optsWrap = document.getElementById('duelOptions');
+  [...optsWrap.children].forEach(b => {
+    b.disabled = true;
+    if(b.textContent === qdata.options[qdata.correct]) b.classList.add('correct');
+    else if(b === btnEl && !isCorrect) b.classList.add('wrong');
+    else b.classList.add('dim');
+  });
+  const explain = document.getElementById('duelExplain');
+  explain.innerHTML = `<b>¿Por qué?</b> ${qdata.explanation}`;
+  explain.classList.add('show');
+
+  const ruleId = _duelChosenRule;
+  _duelChosenRule = null;
+  try{
+    await submitChallengeAnswer(_duelChallengeId, session.dni, isCorrect, isBonus, ruleId);
+  }catch(e){
+    console.error('No se pudo registrar la respuesta', e);
+    alert('No se pudo registrar tu respuesta (revisá tu conexión). Probá de nuevo.');
+  }
+}
+
+function renderDuelLog(challenge){
+  const log = document.getElementById('duelLog');
+  const answers = challenge.answers || [];
+  if(answers.length === 0){ log.innerHTML = ''; return; }
+  const last = answers.slice(-8).reverse();
+  log.innerHTML = last.map(a => {
+    const name = (a.playerDni === challenge.player1.dni) ? challenge.player1.name : challenge.player2.name;
+    const cls = a.correct ? 'dl-ok' : 'dl-bad';
+    const ruleDef = a.ruleId ? getLifeRuleById(a.ruleId) : null;
+    const tag = a.isBonus ? ` (regla: ${escapeXml(ruleDef ? ruleDef.name : '?')})` : '';
+    return `<div class="${cls}">${a.correct ? '✔' : '✘'} ${escapeXml(name)}${tag}</div>`;
+  }).join('');
 }
 
 /* ================= PICKER (selección de procedimientos) ================= */
