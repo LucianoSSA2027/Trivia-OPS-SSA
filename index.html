@@ -1292,6 +1292,20 @@
         <option value="20">20</option>
       </select>
     </div>
+    <div class="rounds-select" id="timedModeWrap">
+      <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+        <input type="checkbox" id="timedModeCheckbox">
+        ⏱️ Jugar con tiempo por pregunta
+      </label>
+      <select id="timePerQSelect" disabled>
+        <option value="10">10 seg</option>
+        <option value="15">15 seg</option>
+        <option value="20" selected>20 seg</option>
+        <option value="30">30 seg</option>
+        <option value="45">45 seg</option>
+        <option value="60">60 seg</option>
+      </select>
+    </div>
     <button class="primary" id="btnPlay">Jugar</button>
   </div>
 
@@ -1315,7 +1329,7 @@
       <span class="progress"><span id="qIndex2">1</span><span id="qTotalWrap2">/<span id="qTotal2">10</span></span> · <b id="scoreNow2">0</b> pts</span>
       <button class="iconbtn" id="btnQuestionExit">✕ Salir</button>
     </div>
-    <div class="timerbar"><div class="timerbar-fill" id="timerFill"></div></div>
+    <div class="timerbar" id="timerbarWrap"><div class="timerbar-fill" id="timerFill"></div></div>
     <div class="qtext" id="qText"></div>
     <div class="options" id="qOptions"></div>
     <div class="explain" id="qExplain"></div>
@@ -1498,6 +1512,9 @@ function init(){
   });
   document.getElementById('btnPickerBack').addEventListener('click', () => showScreen('home'));
   document.getElementById('btnPlay').addEventListener('click', startGame);
+  document.getElementById('timedModeCheckbox').addEventListener('change', (e) => {
+    document.getElementById('timePerQSelect').disabled = !e.target.checked;
+  });
   document.getElementById('btnSelectAll').addEventListener('click', () => {
     CATEGORIES.forEach(c => selectedCatIds.add(c.id));
     renderPickerList();
@@ -2339,6 +2356,10 @@ function openPicker(){
     'Elegí los procedimientos que querés repasar. Respondé las que quieras y terminá cuando te canses: no suma al ranking, pero sí queda guardado en tus estadísticas para que sepas qué reforzar.';
   document.getElementById('btnPlay').textContent = 'Entrenar';
   document.getElementById('roundsSelectWrap').classList.add('hidden');
+  document.getElementById('timedModeWrap').classList.remove('hidden');
+  document.getElementById('timedModeCheckbox').checked = false;
+  document.getElementById('timePerQSelect').disabled = true;
+  document.getElementById('timePerQSelect').value = '20';
   renderPickerList();
   showScreen('picker');
 }
@@ -2447,6 +2468,15 @@ function startGame(){
   // En entrenamiento personal no hay un número fijo de preguntas: el jugador
   // sigue hasta que quiere y corta con "Finalizar entrenamiento".
   state.totalQuestions = isTraining ? Infinity : parseInt(document.getElementById('roundsSelect').value, 10);
+  // En entrenamiento, el jugador elige si quiere cronómetro y de cuánto. En
+  // ranking y en el desafío 1v1 el tiempo se mantiene como estaba.
+  if(isTraining){
+    state.timedMode = document.getElementById('timedModeCheckbox').checked;
+    state.TIME_TOTAL = parseInt(document.getElementById('timePerQSelect').value, 10);
+  } else {
+    state.timedMode = true;
+    state.TIME_TOTAL = 20;
+  }
   state.qIndex = 0;
   state.score = 0;
   state.correct = 0;
@@ -2507,7 +2537,9 @@ function launchQuestion(){
 
   renderQuestion();
   showScreen('question');
-  startTimer();
+  document.getElementById('timerbarWrap').classList.toggle('hidden', !state.timedMode);
+  if(state.timedMode) startTimer();
+  else clearInterval(state.timer);
 }
 
 function renderQuestion(){
