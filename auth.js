@@ -127,6 +127,30 @@ async function saveGameResult(dni, result){
   });
 }
 
+// Entrenamiento personal: el jugador elige los procedimientos y repasa, pero
+// esto NO debe sumar al ranking (no toca stats.totalScore/gamesPlayed/bestScore
+// ni el historial). Solo actualiza byCategory, para que "Mis estadísticas"
+// pueda mostrar en qué procedimientos conviene reforzar la lectura.
+async function saveTrainingResult(dni, result){
+  // result: {byCat: {catId:{correct,wrong}}}
+  const ref = fbDb.collection('users').doc(dni);
+  await fbDb.runTransaction(async (tx) => {
+    const doc = await tx.get(ref);
+    const data = doc.exists ? doc.data() : {};
+    const byCategory = Object.assign({}, data.byCategory || {});
+
+    Object.keys(result.byCat || {}).forEach(catId => {
+      const prev = byCategory[catId] || {correct:0, wrong:0};
+      byCategory[catId] = {
+        correct: (prev.correct||0) + (result.byCat[catId].correct||0),
+        wrong: (prev.wrong||0) + (result.byCat[catId].wrong||0)
+      };
+    });
+
+    tx.set(ref, { byCategory }, { merge: true });
+  });
+}
+
 // Restablecimiento "de verdad" de contraseña, para administradores.
 // Llama a una función serverless (api/admin-reset-password.js) que usa el SDK de
 // administrador de Firebase (requiere una clave de servicio configurada en Vercel)

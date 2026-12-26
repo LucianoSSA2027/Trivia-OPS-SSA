@@ -38,6 +38,16 @@
     display:flex;
     flex-direction:column;
     gap:16px;
+    transition:max-width .15s;
+  }
+  /* En pantallas grandes (computadora) la app usa más ancho en vez de quedar
+     un recuadro chico en el medio; el menú principal (home-wide) pide aún
+     más ancho para que las tarjetas grandes tengan lugar. */
+  @media (min-width:700px){ .app{ max-width:760px; } }
+  @media (min-width:1000px){ .app{ max-width:900px; } }
+  .app.home-wide{ max-width:560px; }
+  @media (min-width:700px){ .app.home-wide{ max-width:900px; } }
+  @media (min-width:1000px){ .app.home-wide{ max-width:1180px; } }
   }
   header{
     display:flex;
@@ -754,29 +764,34 @@
 
   .hidden{ display:none !important; }
 
-  /* ---------- Menú principal (3 opciones) ---------- */
+  /* ---------- Menú principal (tarjetas grandes, 2x2 en pantallas anchas) ---------- */
   .menu-options{
-    display:flex;
-    flex-direction:column;
-    gap:12px;
-    margin-top:14px;
+    display:grid;
+    grid-template-columns:1fr;
+    gap:16px;
+    margin-top:18px;
+  }
+  @media (min-width:640px){
+    .menu-options{ grid-template-columns:repeat(2, 1fr); gap:20px; }
   }
   .menu-card{
     display:flex;
-    align-items:center;
-    gap:14px;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:12px;
     background:var(--panel2);
     border:1px solid #2a3c48;
-    border-radius:14px;
-    padding:16px;
+    border-radius:20px;
+    padding:28px 26px;
     cursor:pointer;
-    transition: border-color .15s, transform .1s;
+    min-height:168px;
+    transition: border-color .15s, transform .12s, box-shadow .15s;
   }
-  .menu-card:hover{ border-color:var(--accent); }
+  .menu-card:hover{ border-color:var(--accent); transform:translateY(-2px); box-shadow:0 10px 26px rgba(0,0,0,0.28); }
   .menu-card:active{ transform:scale(0.99); }
-  .menu-card .menu-ic{ font-size:1.8rem; flex:0 0 auto; }
-  .menu-card .menu-title{ font-weight:700; font-size:1rem; }
-  .menu-card .menu-sub{ color:var(--muted); font-size:0.82rem; line-height:1.4; margin-top:3px; }
+  .menu-card .menu-ic{ font-size:2.6rem; flex:0 0 auto; }
+  .menu-card .menu-title{ font-weight:800; font-size:1.3rem; }
+  .menu-card .menu-sub{ color:var(--muted); font-size:0.92rem; line-height:1.45; }
 
   /* ---------- Buscador de procedimientos ---------- */
   .search-hint{ color:var(--muted); font-size:0.85rem; line-height:1.5; margin:8px 0 14px 0; }
@@ -1200,7 +1215,7 @@
         <div class="menu-ic">🎮</div>
         <div class="menu-txt">
           <div class="menu-title">Jugar y sumar al ranking</div>
-          <div class="menu-sub">Elegí procedimientos, girá la ruleta y acumulá puntaje.</div>
+          <div class="menu-sub">Procedimientos al azar entre todos los disponibles. +1 por cada correcta, -1 por cada incorrecta.</div>
         </div>
       </div>
       <div class="menu-card" id="optChallenge">
@@ -1208,6 +1223,13 @@
         <div class="menu-txt">
           <div class="menu-title">Desafiar a otro jugador</div>
           <div class="menu-sub">Retá a un compañero por su DNI y compitan cabeza a cabeza.</div>
+        </div>
+      </div>
+      <div class="menu-card" id="optTraining">
+        <div class="menu-ic">🧠</div>
+        <div class="menu-txt">
+          <div class="menu-title">Entrenamiento personal</div>
+          <div class="menu-sub">Elegí vos los procedimientos para repasar. No suma al ranking, pero te muestra en qué reforzar.</div>
         </div>
       </div>
     </div>
@@ -1288,9 +1310,10 @@
   <!-- PICKER (selección de procedimientos) -->
   <div class="card hidden" id="screenPicker">
     <div class="qtop">
-      <h2 style="margin:0;">Elegí los procedimientos</h2>
+      <h2 style="margin:0;" id="pickerTitle">Elegí los procedimientos</h2>
       <button class="iconbtn" id="btnPickerBack">✕ Volver</button>
     </div>
+    <p class="search-hint" id="pickerHint"></p>
     <input type="text" id="pickerSearch" placeholder="Buscar procedimiento (ej: izaje, altura, soldadura...)" style="margin-top:12px;">
     <div class="picker-toolbar">
       <button id="btnSelectAll">Seleccionar todos</button>
@@ -1447,6 +1470,7 @@ let activeCategories = [];
 
 let state = {
   playerName: '',
+  mode: 'ranking', // 'ranking' (al azar, suma al ranking) | 'training' (elegís vos, no suma al ranking)
   totalQuestions: 10,
   queueByCat: {},     // shuffled question indices per category, consumed as we go
   currentCat: null,
@@ -1483,6 +1507,7 @@ function showScreen(name){
   Object.values(screens).forEach(s => s.classList.add('hidden'));
   screens[name].classList.remove('hidden');
   document.body.classList.toggle('auth-mode', name === 'auth');
+  document.querySelector('.app').classList.toggle('home-wide', name === 'home');
   if(name === 'home' && session.dni && !session.isGuest){
     refreshHomeChallenges();
   }
@@ -1493,9 +1518,10 @@ function init(){
   document.getElementById('homeCatsCount').textContent =
     `${CATEGORIES.length} procedimientos disponibles`;
 
-  document.getElementById('optPlay').addEventListener('click', openPicker);
+  document.getElementById('optPlay').addEventListener('click', startRandomRankingGame);
   document.getElementById('optSearch').addEventListener('click', openSearch);
   document.getElementById('optChallenge').addEventListener('click', openChallengeStart);
+  document.getElementById('optTraining').addEventListener('click', openPicker);
   document.getElementById('btnChallengeStartBack').addEventListener('click', () => showScreen('home'));
   document.getElementById('btnNewChallengeToggle').addEventListener('click', () => {
     document.getElementById('newChallengeForm').classList.toggle('hidden');
@@ -2330,9 +2356,25 @@ function renderDuelLog(challenge){
 }
 
 /* ================= PICKER (selección de procedimientos) ================= */
+// Se usa solo para "Entrenamiento personal": ahí sí elegís vos los procedimientos.
 function openPicker(){
+  state.mode = 'training';
+  document.getElementById('pickerTitle').textContent = '🧠 Entrenamiento personal';
+  document.getElementById('pickerHint').textContent =
+    'Elegí los procedimientos que querés repasar. Estas respuestas no suman al ranking, pero sí quedan guardadas en tus estadísticas para que sepas qué reforzar.';
+  document.getElementById('btnPlay').textContent = 'Entrenar';
   renderPickerList();
   showScreen('picker');
+}
+
+// "Jugar y sumar al ranking": sin elegir nada, se arma con procedimientos al
+// azar entre todos los disponibles y arranca directo.
+function startRandomRankingGame(){
+  state.mode = 'ranking';
+  const n = Math.min(8, CATEGORIES.length);
+  selectedCatIds = new Set(shuffle(CATEGORIES.map(c => c.id)).slice(0, n));
+  document.getElementById('roundsSelect').value = '10';
+  startGame();
 }
 
 function renderPickerList(){
@@ -2590,14 +2632,13 @@ function selectAnswer(btn, isCorrect){
 function registerResult(isCorrect){
   const q = state.currentQ;
   if(isCorrect){
-    const timeBonus = Math.round((state.timeLeft / state.TIME_TOTAL) * 10);
-    const points = 10 + Math.max(0, timeBonus);
-    state.score += points;
+    state.score += 1; // +1 por correcta
     state.correct += 1;
     state.streak += 1;
     state.bestStreak = Math.max(state.bestStreak, state.streak);
     state.byCat[q.catId].correct += 1;
   } else {
+    state.score -= 1; // -1 por incorrecta
     state.wrong += 1;
     state.streak = 0;
     state.byCat[q.catId].wrong += 1;
@@ -2626,9 +2667,22 @@ function nextRound(){
 }
 
 function finishGame(){
+  const isTraining = state.mode === 'training';
   document.getElementById('guestNote').classList.toggle('hidden', !session.isGuest);
   document.getElementById('btnSummaryStats').classList.toggle('hidden', session.isGuest);
+  document.getElementById('summaryTitle').textContent = isTraining ? '¡Entrenamiento terminado!' : '¡Partida terminada!';
   document.getElementById('summaryScore').textContent = state.score;
+
+  let trainingNote = document.getElementById('trainingNote');
+  if(!trainingNote){
+    trainingNote = document.createElement('div');
+    trainingNote.id = 'trainingNote';
+    trainingNote.className = 'guest-note';
+    document.getElementById('screenSummary').insertBefore(trainingNote, document.getElementById('guestNote'));
+  }
+  trainingNote.classList.toggle('hidden', !isTraining || session.isGuest);
+  trainingNote.textContent = 'Esto fue entrenamiento personal: no se sumó al ranking, pero se guardó en tus estadísticas por procedimiento.';
+
   document.getElementById('sumCorrect').textContent = state.correct;
   document.getElementById('sumWrong').textContent = state.wrong;
   document.getElementById('sumStreak').textContent = state.bestStreak;
@@ -2647,19 +2701,22 @@ function finishGame(){
 
   showScreen('summary');
 
-  if(session.dni){
-    saveGameResult(session.dni, {
-      score: state.score,
-      correct: state.correct,
-      wrong: state.wrong,
-      total: state.totalQuestions,
-      byCat: state.byCat
-    }).catch((e) => {
+  if(session.dni && !session.isGuest){
+    const save = isTraining
+      ? saveTrainingResult(session.dni, { byCat: state.byCat })
+      : saveGameResult(session.dni, {
+          score: state.score,
+          correct: state.correct,
+          wrong: state.wrong,
+          total: state.totalQuestions,
+          byCat: state.byCat
+        });
+    save.catch((e) => {
       console.error('No se pudo guardar el resultado', e);
       const note = document.createElement('div');
       note.className = 'formerror';
       note.style.marginTop = '10px';
-      note.textContent = 'No se pudo guardar tu puntaje en el servidor (revisá tu conexión a internet). El resto de la partida sí se jugó bien.';
+      note.textContent = 'No se pudo guardar tu resultado en el servidor (revisá tu conexión a internet). El resto de la partida sí se jugó bien.';
       document.getElementById('screenSummary').appendChild(note);
     });
   }
