@@ -6,25 +6,56 @@
 <title>Entrenamiento SSA OPS</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
-<meta name="theme-color" content="#0f4c5c">
+<meta name="theme-color" content="#0f4c5c" id="metaThemeColor">
+<script>
+  // Aplica el tema guardado ANTES de pintar la página, para que no se vea
+  // un flash oscuro/claro al cargar.
+  (function(){
+    try{
+      var saved = localStorage.getItem('ssa_theme');
+      if(saved === 'light'){ document.documentElement.setAttribute('data-theme', 'light'); }
+    }catch(e){}
+  })();
+</script>
 <style>
   :root{
     --bg: #0f1720;
+    --bg-glow: #1b2b38;
     --panel: #16222c;
     --panel2: #1c2b36;
+    --deep: #0c161d;
+    --border: #2a3c48;
+    --border-soft: #223241;
     --accent: #ffb020;
     --accent2: #0f4c5c;
     --green: #2ecc71;
     --red: #e74c3c;
     --text: #eef3f6;
     --muted: #9fb0bb;
+    --shadow: rgba(0,0,0,0.35);
+  }
+  html[data-theme="light"]{
+    --bg: #eef1f4;
+    --bg-glow: #ffffff;
+    --panel: #ffffff;
+    --panel2: #f3f5f8;
+    --deep: #e7ebef;
+    --border: #d4dce2;
+    --border-soft: #e2e8ed;
+    --accent: #e08900;
+    --accent2: #0f4c5c;
+    --green: #1e9e55;
+    --red: #d8362a;
+    --text: #1b2630;
+    --muted: #5c6b76;
+    --shadow: rgba(60,70,80,0.15);
   }
   *{box-sizing:border-box;}
   html,body{height:100%;}
   body{
     margin:0;
     font-family: 'Segoe UI', Roboto, Arial, sans-serif;
-    background: radial-gradient(circle at 50% 0%, #1b2b38 0%, var(--bg) 60%);
+    background: radial-gradient(circle at 50% 0%, var(--bg-glow) 0%, var(--bg) 60%);
     color:var(--text);
     min-height:100%;
     display:flex;
@@ -63,18 +94,18 @@
   }
   .iconbtn{
     background:var(--panel2);
-    border:1px solid #2a3c48;
+    border:1px solid var(--border);
     color:var(--text);
     border-radius:10px;
     padding:8px 12px;
     font-size:0.85rem;
     cursor:pointer;
   }
-  .iconbtn:hover{ background:#223340; }
+  .iconbtn:hover{ background:var(--border-soft); }
 
   .card{
     background:var(--panel);
-    border:1px solid #223241;
+    border:1px solid var(--border-soft);
     border-radius:16px;
     padding:20px;
     box-shadow: 0 8px 24px rgba(0,0,0,0.25);
@@ -90,8 +121,8 @@
   }
   input[type=text], select{
     flex:1;
-    background:#0c161d;
-    border:1px solid #2a3c48;
+    background:var(--deep);
+    border:1px solid var(--border);
     color:var(--text);
     padding:12px;
     border-radius:10px;
@@ -112,7 +143,7 @@
     padding:14px;
     border-radius:12px;
     background:var(--panel2);
-    border:1px solid #2a3c48;
+    border:1px solid var(--border);
   }
   .timed-mode-label{ font-weight:700; margin-bottom:10px; }
   .timed-toggle-row{ display:flex; gap:8px; }
@@ -120,7 +151,7 @@
     flex:1;
     padding:12px 8px;
     border-radius:10px;
-    border:2px solid #2a3c48;
+    border:2px solid var(--border);
     background:var(--panel);
     color:var(--muted);
     font-weight:700;
@@ -143,7 +174,7 @@
     flex:1;
     padding:10px 6px;
     border-radius:10px;
-    border:2px solid #2a3c48;
+    border:2px solid var(--border);
     background:var(--panel);
     color:var(--muted);
     font-weight:700;
@@ -172,7 +203,7 @@
   .picker-toolbar button{
     flex:0 0 auto;
     background:var(--panel2);
-    border:1px solid #2a3c48;
+    border:1px solid var(--border);
     color:var(--text);
     border-radius:10px;
     padding:8px 12px;
@@ -198,8 +229,8 @@
     display:flex;
     align-items:center;
     gap:10px;
-    background:#0c161d;
-    border:1px solid #2a3c48;
+    background:var(--deep);
+    border:1px solid var(--border);
     border-radius:10px;
     padding:10px 12px;
     cursor:pointer;
@@ -214,8 +245,8 @@
   .picker-row .pcount{ color:var(--muted); font-size:0.75rem; flex:0 0 auto; }
   .picker-empty{ color:var(--muted); text-align:center; padding:20px 0; }
   .search-list-row{
-    background:#0c161d;
-    border:1px solid #2a3c48;
+    background:var(--deep);
+    border:1px solid var(--border);
     border-radius:10px;
     padding:12px 14px;
     cursor:pointer;
@@ -241,7 +272,7 @@
   .champion-history{
     margin-top:18px;
     padding-top:14px;
-    border-top:1px solid #2a3c48;
+    border-top:1px solid var(--border);
   }
   .champion-history h3{ margin:0 0 10px 0; font-size:0.95rem; }
   .champion-history-row{
@@ -271,7 +302,7 @@
     width:100%;
     background:transparent;
     color:var(--text);
-    border:1px solid #2a3c48;
+    border:1px solid var(--border);
     padding:12px;
     border-radius:12px;
     cursor:pointer;
@@ -522,7 +553,7 @@
     justify-content:space-between;
     gap:8px;
     background:var(--panel2);
-    border:1px solid #2a3c48;
+    border:1px solid var(--border);
     border-radius:12px;
     padding:10px 14px;
     font-size:0.85rem;
@@ -540,8 +571,8 @@
     display:flex;
     align-items:center;
     gap:6px;
-    background:#0c161d;
-    border:1px solid #2a3c48;
+    background:var(--deep);
+    border:1px solid var(--border);
     border-radius:20px;
     padding:6px 12px;
     font-size:0.8rem;
@@ -594,7 +625,7 @@
   }
   .timerbar{
     height:8px;
-    background:#0c161d;
+    background:var(--deep);
     border-radius:6px;
     overflow:hidden;
     margin:6px 0 16px 0;
@@ -618,8 +649,8 @@
   }
   .opt{
     text-align:left;
-    background:#0c161d;
-    border:1px solid #2a3c48;
+    background:var(--deep);
+    border:1px solid var(--border);
     color:var(--text);
     padding:13px 14px;
     border-radius:12px;
@@ -635,13 +666,13 @@
 
   .explain{
     margin-top:16px;
-    background:#0c161d;
-    border:1px solid #2a3c48;
+    background:var(--deep);
+    border:1px solid var(--border);
     border-left:4px solid var(--accent);
     border-radius:10px;
     padding:12px 14px;
     font-size:0.88rem;
-    color:#d6e2e8;
+    color:var(--text);
     line-height:1.5;
     display:none;
   }
@@ -676,7 +707,7 @@
     display:flex;
     justify-content:space-between;
     padding:8px 0;
-    border-bottom:1px solid #223241;
+    border-bottom:1px solid var(--border-soft);
     font-size:0.92rem;
   }
   .statrow:last-child{ border-bottom:none; }
@@ -690,7 +721,7 @@
   }
   .stats-card{
     background:var(--panel2);
-    border:1px solid #2a3c48;
+    border:1px solid var(--border);
     border-radius:12px;
     padding:12px 8px;
     text-align:center;
@@ -712,7 +743,7 @@
     align-items:center;
     gap:20px;
     background:var(--panel2);
-    border:1px solid #2a3c48;
+    border:1px solid var(--border);
     border-radius:12px;
     padding:16px;
     margin-bottom:18px;
@@ -765,7 +796,7 @@
   .donut-legend b{ margin-left:auto; }
   .statbar-row{
     padding:10px 0;
-    border-bottom:1px solid #223241;
+    border-bottom:1px solid var(--border-soft);
   }
   .statbar-row:last-child{ border-bottom:none; }
   .statbar-top{
@@ -792,7 +823,7 @@
     height:8px;
     border-radius:5px;
     overflow:hidden;
-    background:#223241;
+    background:var(--border-soft);
   }
   .statbar-fill-ok{ background:var(--green); height:100%; }
   .statbar-fill-bad{ background:var(--red); height:100%; }
@@ -801,7 +832,7 @@
   /* ---------- Admin: restablecer contraseña ---------- */
   .admin-reset-box{
     background:var(--panel2);
-    border:1px solid #2a3c48;
+    border:1px solid var(--border);
     border-radius:12px;
     padding:14px;
     margin-bottom:16px;
@@ -812,12 +843,12 @@
   .admin-reset-box .formerror{ margin-top:8px; margin-bottom:0; }
   .admin-reset-result{
     margin-top:10px;
-    background:#0c161d;
+    background:var(--deep);
     border:1px solid var(--green);
     border-radius:10px;
     padding:10px 12px;
     font-size:0.85rem;
-    color:#d6e2e8;
+    color:var(--text);
     line-height:1.5;
     display:none;
   }
@@ -833,7 +864,7 @@
   table.ranktable th, table.ranktable td{
     text-align:left;
     padding:8px 6px;
-    border-bottom:1px solid #223241;
+    border-bottom:1px solid var(--border-soft);
   }
   table.ranktable th{ color:var(--muted); font-weight:600; font-size:0.78rem; text-transform:uppercase;}
   .empty{ color:var(--muted); text-align:center; padding:20px 0; }
@@ -856,7 +887,7 @@
     align-items:flex-start;
     gap:12px;
     background:var(--panel2);
-    border:1px solid #2a3c48;
+    border:1px solid var(--border);
     border-radius:20px;
     padding:28px 26px;
     cursor:pointer;
@@ -875,8 +906,8 @@
     border-radius:10px;
     font-size:0.78rem;
     font-weight:700;
-    background:#1c2b36;
-    border:1px solid #2a3c48;
+    background:var(--panel2);
+    border:1px solid var(--border);
     color:var(--muted);
   }
   .menu-badge.mb-wait{ color:var(--accent); border-color:var(--accent); }
@@ -888,11 +919,11 @@
   .search-status{ color:var(--muted); font-size:0.85rem; margin:10px 0; min-height:1.2em; }
   /* ---------- Vista previa de un procedimiento (texto completo) ---------- */
   .proc-doc{
-    background:#0c161d;
-    border:1px solid #223241;
+    background:var(--deep);
+    border:1px solid var(--border-soft);
     border-radius:12px;
     padding:18px 20px;
-    color:#d6e2e8;
+    color:var(--text);
     font-size:0.92rem;
     line-height:1.65;
   }
@@ -902,7 +933,7 @@
     font-weight:800;
     margin:22px 0 8px 0;
     padding-bottom:4px;
-    border-bottom:1px solid #223241;
+    border-bottom:1px solid var(--border-soft);
   }
   .proc-doc .proc-heading:first-child{ margin-top:0; }
   .proc-doc .proc-p{ margin:0 0 12px 0; }
@@ -934,8 +965,8 @@
     font-weight:700;
   }
   .search-nav-btn{
-    background:#0c161d;
-    border:1px solid #2a3c48;
+    background:var(--deep);
+    border:1px solid var(--border);
     color:var(--text);
     border-radius:8px;
     padding:4px 10px;
@@ -961,8 +992,8 @@
     align-items:center;
     justify-content:space-between;
     gap:10px;
-    background:#0c161d;
-    border:1px solid #2a3c48;
+    background:var(--deep);
+    border:1px solid var(--border);
     border-radius:10px;
     padding:10px 12px;
     cursor:pointer;
@@ -984,8 +1015,8 @@
     align-items:center;
     justify-content:space-between;
     gap:10px;
-    background:#0c161d;
-    border:1px solid #2a3c48;
+    background:var(--deep);
+    border:1px solid var(--border);
     border-radius:10px;
     padding:9px 12px;
     margin-bottom:8px;
@@ -1249,7 +1280,10 @@
 
   <header>
     <h1><span class="hat">🛡️</span> Entrenamiento SSA OPS</h1>
-    <button class="iconbtn hidden" id="btnRanking">🏆 Ranking</button>
+    <span style="display:flex; gap:8px;">
+      <button class="iconbtn" id="btnThemeToggle" title="Cambiar modo claro/oscuro">🌙 Modo oscuro</button>
+      <button class="iconbtn hidden" id="btnRanking">🏆 Ranking</button>
+    </span>
   </header>
 
   <!-- AUTH (login / registro) -->
@@ -1692,6 +1726,36 @@ const screens = {
   stats: document.getElementById('screenStats'),
 };
 
+/* ================= MODO CLARO / OSCURO ================= */
+function applyTheme(theme){
+  const html = document.documentElement;
+  if(theme === 'light'){
+    html.setAttribute('data-theme', 'light');
+  } else {
+    html.removeAttribute('data-theme');
+  }
+  const btn = document.getElementById('btnThemeToggle');
+  if(btn){
+    btn.textContent = theme === 'light' ? '🌙 Modo oscuro' : '☀️ Modo claro';
+  }
+  const meta = document.getElementById('metaThemeColor');
+  if(meta){
+    meta.setAttribute('content', theme === 'light' ? '#eef1f4' : '#0f4c5c');
+  }
+  try{ localStorage.setItem('ssa_theme', theme); }catch(e){}
+}
+
+function toggleTheme(){
+  const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  applyTheme(current === 'light' ? 'dark' : 'light');
+}
+
+function initTheme(){
+  let saved = 'dark';
+  try{ saved = localStorage.getItem('ssa_theme') === 'light' ? 'light' : 'dark'; }catch(e){}
+  applyTheme(saved);
+}
+
 function showScreen(name){
   Object.values(screens).forEach(s => s.classList.add('hidden'));
   screens[name].classList.remove('hidden');
@@ -1787,6 +1851,8 @@ function init(){
   document.getElementById('btnQuestionExit').addEventListener('click', exitGameNoSave);
   document.getElementById('btnPlayAgain').addEventListener('click', () => { showScreen('home'); });
   document.getElementById('btnGoHome').addEventListener('click', () => { showScreen('home'); });
+  document.getElementById('btnThemeToggle').addEventListener('click', toggleTheme);
+  initTheme();
   document.getElementById('btnRanking').addEventListener('click', openRanking);
   document.getElementById('btnCloseRanking').addEventListener('click', () => showScreen('home'));
   document.getElementById('btnLogout').addEventListener('click', handleLogout);
