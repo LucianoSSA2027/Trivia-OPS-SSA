@@ -341,3 +341,18 @@ async function fetchChampionHistory(limit){
   snap.forEach(doc => list.push(doc.data()));
   return list;
 }
+
+// Lista de jugadores ya registrados, para mostrar en "Desafiar a nuevo
+// jugador" (así alguien nuevo ve con quién puede jugar, sin tener que saber
+// de memoria el DNI de nadie). Se excluye al propio usuario.
+async function fetchRegisteredPlayers(myDni, limit){
+  limit = limit || 30;
+  const snap = await fbDb.collection('users').orderBy('createdAt', 'desc').limit(limit + 1).get();
+  const list = [];
+  snap.forEach(doc => {
+    const d = doc.data();
+    if(d.dni === myDni) return;
+    list.push({ dni: d.dni, displayName: d.displayName || d.dni });
+  });
+  return list.slice(0, limit);
+}

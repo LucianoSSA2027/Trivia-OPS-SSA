@@ -1021,8 +1021,18 @@
     padding:9px 12px;
     margin-bottom:8px;
   }
-  .friend-row .fr-name{ font-weight:600; font-size:0.9rem; }
-  .friend-row button{ padding:6px 12px; font-size:0.78rem; }
+  .friend-row .fr-name{ font-weight:600; font-size:0.9rem; flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .friend-row button{ width:auto; flex:0 0 auto; padding:6px 12px; font-size:0.78rem; }
+  .registered-players-label{ display:block; font-size:0.85rem; color:var(--muted); font-weight:700; margin-bottom:8px; }
+
+  /* En esta pantalla el naranja fuerte de los botones "primary" molesta a la
+     vista (se usa seguido, mirando de cerca), así que acá se ve una versión
+     más suave, sin tocar el estilo del resto de la app. */
+  #screenChallengeStart button.primary{
+    background: linear-gradient(135deg, #e3a05c, #d6904f);
+    color:#2b1d0d;
+    box-shadow:0 4px 12px rgba(214,144,79,0.2);
+  }
   .challenge-hub-banner{
     display:flex;
     align-items:center;
@@ -1456,6 +1466,11 @@
       </div>
       <div class="formerror" id="challengeStartError"></div>
       <button class="primary" id="btnSendChallenge">Enviar desafío</button>
+
+      <div style="margin-top:16px;">
+        <label class="registered-players-label">👥 Jugadores ya registrados</label>
+        <div id="registeredPlayersList"><div class="picker-empty">Cargando...</div></div>
+      </div>
     </div>
 
     <h3 class="hub-section-title">🕹️ Seguir jugando</h3>
@@ -1814,7 +1829,10 @@ function init(){
   document.getElementById('optTraining').addEventListener('click', openPicker);
   document.getElementById('btnChallengeStartBack').addEventListener('click', () => showScreen('home'));
   document.getElementById('btnNewChallengeToggle').addEventListener('click', () => {
-    document.getElementById('newChallengeForm').classList.toggle('hidden');
+    const form = document.getElementById('newChallengeForm');
+    const willShow = form.classList.contains('hidden');
+    form.classList.toggle('hidden');
+    if(willShow) renderRegisteredPlayers();
   });
   document.getElementById('btnSendChallenge').addEventListener('click', () => handleSendChallenge());
   document.getElementById('btnAddFriend').addEventListener('click', handleAddFriend);
@@ -2431,6 +2449,30 @@ async function handleSendChallenge(dniOverride){
     errBox.textContent = e.message || 'No se pudo enviar el desafío.';
   }finally{
     btn.disabled = false; btn.textContent = 'Enviar desafío';
+  }
+}
+
+async function renderRegisteredPlayers(){
+  const box = document.getElementById('registeredPlayersList');
+  box.innerHTML = '<div class="picker-empty">Cargando...</div>';
+  try{
+    const players = await fetchRegisteredPlayers(session.dni, 10);
+    if(players.length === 0){
+      box.innerHTML = '<div class="picker-empty">Todavía no hay otros jugadores registrados.</div>';
+      return;
+    }
+    box.innerHTML = players.map(p => `
+      <div class="friend-row">
+        <span class="fr-name">${escapeXml(p.displayName)}</span>
+        <button class="primary" data-challenge-friend="${escapeXml(p.dni)}">⚔️ Desafiar</button>
+      </div>
+    `).join('');
+    box.querySelectorAll('[data-challenge-friend]').forEach(btn => {
+      btn.addEventListener('click', () => handleSendChallenge(btn.dataset.challengeFriend));
+    });
+  }catch(e){
+    console.error('No se pudo cargar la lista de jugadores registrados', e);
+    box.innerHTML = '<div class="picker-empty">No se pudo cargar la lista. Probá buscando por DNI arriba.</div>';
   }
 }
 
