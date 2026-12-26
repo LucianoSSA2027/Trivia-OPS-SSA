@@ -883,44 +883,106 @@
     font-size:0.75rem;
   }
 
-  /* ---------- Ruleta de Reglas para Salvar Vidas ---------- */
+  /* ---------- Desafío: escenario tipo "Preguntados" (más colorido y juguetón) ---------- */
+  .duel-stage{
+    background:linear-gradient(180deg,#bfe4f0 0%,#eaf7ee 55%,#f5fbf0 100%);
+    border-radius:18px;
+    padding:16px 10px 10px 10px;
+    margin-bottom:14px;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,0.4);
+  }
+  .duel-score{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    margin-bottom:10px;
+  }
+  .duel-score .ds-num{
+    font-size:2.3rem;
+    font-weight:900;
+    color:#1b2a33;
+    text-shadow:0 2px 0 rgba(255,255,255,0.6);
+  }
+  .duel-score .ds-vs{
+    font-size:0.95rem;
+    font-weight:800;
+    color:#5b7280;
+    background:#fff;
+    border-radius:20px;
+    padding:3px 12px;
+    box-shadow:0 2px 4px rgba(0,0,0,0.15);
+  }
+
+  .duel-players{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:10px;
+  }
+  .duel-player{ flex:1; text-align:center; }
+  .duel-player .dp-name{
+    font-weight:800; font-size:0.82rem; margin-bottom:2px; color:#1b2a33;
+    background:#fff; display:inline-block; padding:3px 10px; border-radius:12px;
+    box-shadow:0 1px 3px rgba(0,0,0,0.12);
+  }
+  .duel-player.turn .dp-name{ background:var(--accent); color:#1b1306; }
+  .duel-vs{ display:none; } /* reemplazado por .duel-score */
+
+  /* Ruleta */
   .wheel-outer{
     position:relative;
-    width:260px; height:260px;
-    margin:14px auto 18px auto;
+    width:250px; height:250px;
+    margin:6px auto 14px auto;
   }
   .wheel-dial{
     position:absolute; inset:0;
     border-radius:50%;
-    border:5px solid #0c161d;
-    box-shadow:0 6px 20px rgba(0,0,0,0.45), inset 0 0 0 2px rgba(255,255,255,0.08);
+    border:6px solid #fff;
+    box-shadow:0 8px 22px rgba(0,0,0,0.3), inset 0 0 0 2px rgba(0,0,0,0.08);
+    transition:transform 2.2s cubic-bezier(0.17,0.84,0.44,1);
+  }
+  .wheel-pointer{
+    position:absolute; left:50%; top:-14px; transform:translateX(-50%);
+    width:0; height:0;
+    border-left:12px solid transparent;
+    border-right:12px solid transparent;
+    border-top:18px solid #fff;
+    filter:drop-shadow(0 2px 2px rgba(0,0,0,0.3));
+    z-index:4;
   }
   .wheel-center{
     position:absolute; left:50%; top:50%;
     transform:translate(-50%,-50%);
-    width:72px; height:72px;
+    width:78px; height:78px;
     border-radius:50%;
-    background:#0c161d;
-    color:#fff;
+    background:#fff;
+    color:#1b2a33;
     display:flex; align-items:center; justify-content:center;
-    font-weight:800; font-size:0.62rem; text-align:center; line-height:1.2;
-    border:3px solid var(--accent);
+    font-weight:900; font-size:0.95rem; text-align:center; line-height:1.2;
+    box-shadow:0 4px 10px rgba(0,0,0,0.3);
     z-index:2;
+    cursor:pointer;
+    border:none;
   }
+  .wheel-center:disabled{ opacity:0.6; cursor:default; }
   .wheel-pick{
     position:absolute;
-    width:44px; height:44px;
+    width:46px; height:46px;
     border-radius:50%;
+    padding:0;
     display:flex; align-items:center; justify-content:center;
-    border:3px solid rgba(255,255,255,0.9);
-    box-shadow:0 2px 8px rgba(0,0,0,0.5);
+    border:3px solid rgba(255,255,255,0.95);
+    box-shadow:0 2px 8px rgba(0,0,0,0.4);
     z-index:3;
     cursor:pointer;
     transition:transform 0.15s;
+    background:#fff;
+    overflow:hidden;
   }
-  .wheel-pick svg{ width:22px; height:22px; }
-  .wheel-pick:hover{ transform:scale(1.12); }
-  .wheel-pick.disabled{ opacity:0.3; filter:grayscale(1); cursor:default; }
+  .wheel-pick img{ width:100%; height:100%; object-fit:cover; border-radius:50%; }
+  .wheel-pick:hover{ transform:scale(1.14); }
+  .wheel-pick.disabled{ opacity:0.35; filter:grayscale(1); cursor:default; }
   .wheel-pick.disabled:hover{ transform:none; }
 
   .rules-grid{
@@ -938,30 +1000,48 @@
   .rule-badge .rb-circle{
     width:52px; height:52px;
     border-radius:50%;
+    overflow:hidden;
     display:flex;
     align-items:center;
     justify-content:center;
-    border:2px solid #2a3c48;
+    border:2px solid #fff;
+    box-shadow:0 2px 6px rgba(0,0,0,0.25);
+    background:#fff;
   }
-  .rule-badge .rb-circle svg{ width:26px; height:26px; }
-  .rule-badge.won .rb-circle{ border-color:var(--accent); box-shadow:0 0 0 2px rgba(255,176,32,0.35); }
-  .rule-badge:not(.won) .rb-circle{ background:#0c161d !important; opacity:0.35; filter:grayscale(1); }
+  .rule-badge .rb-circle img{ width:100%; height:100%; object-fit:cover; }
+  .rule-badge.won .rb-circle{ box-shadow:0 0 0 3px var(--accent), 0 2px 8px rgba(0,0,0,0.3); }
+  .rule-badge:not(.won) .rb-circle img{ opacity:0.3; filter:grayscale(1); }
   .rule-badge .rb-label{ font-size:0.6rem; text-align:center; color:var(--muted); line-height:1.2; }
-  .rule-badge.won .rb-label{ color:var(--text); }
+  .rule-badge.won .rb-label{ color:var(--text); font-weight:700; }
   .rule-badge.pickable{ cursor:pointer; }
-  .rule-badge.pickable .rb-circle{ opacity:1; filter:none; }
-  .rule-badge.pickable:hover .rb-circle{ transform:scale(1.07); }
+  .rule-badge.pickable .rb-circle img{ opacity:1; filter:none; }
+  .rule-badge.pickable:hover .rb-circle{ transform:scale(1.1); }
 
-  .duel-players{
+  .rules-grid-mini{
     display:flex;
-    justify-content:space-between;
-    gap:10px;
-    margin-bottom:12px;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:4px;
+    margin-top:4px;
   }
-  .duel-player{ flex:1; text-align:center; }
-  .duel-player .dp-name{ font-weight:700; font-size:0.9rem; margin-bottom:6px; }
-  .duel-player.turn .dp-name{ color:var(--accent); }
-  .duel-vs{ color:var(--muted); font-weight:700; align-self:center; }
+  .rules-grid-mini .rb-circle{
+    width:26px; height:26px;
+    border-radius:50%;
+    overflow:hidden;
+    border:2px solid #fff;
+    box-shadow:0 1px 3px rgba(0,0,0,0.25);
+    background:#fff;
+  }
+  .rules-grid-mini .rb-circle img{ width:100%; height:100%; object-fit:cover; }
+  .rules-grid-mini:not(.won-only) .rb-circle img{}
+  .rules-grid-mini .not-won img{ opacity:0.3; filter:grayscale(1); }
+
+  .pick-rule-title{
+    text-align:center; font-weight:800; font-size:1.05rem; color:#1b2a33;
+    margin-bottom:2px;
+  }
+  .pick-rule-sub{ text-align:center; color:#4a5c66; font-size:0.85rem; margin-bottom:10px; }
+
   .duel-log{
     max-height:140px;
     overflow-y:auto;
@@ -1169,19 +1249,27 @@
   <!-- DUELO -->
   <div class="card hidden" id="screenDuel">
     <div class="qtop">
-      <h2 style="margin:0;">Desafío</h2>
+      <h2 style="margin:0;">⚔️ Desafío</h2>
       <button class="iconbtn" id="btnDuelBack">✕ Salir</button>
     </div>
-    <div class="duel-players">
-      <div class="duel-player" id="duelP1"><div class="dp-name"></div></div>
-      <div class="duel-vs">VS</div>
-      <div class="duel-player" id="duelP2"><div class="dp-name"></div></div>
+    <div class="duel-stage">
+      <div class="duel-players">
+        <div class="duel-player" id="duelP1">
+          <div class="dp-name"></div>
+          <div class="rules-grid-mini" id="duelRulesP1"></div>
+        </div>
+        <div class="duel-player" id="duelP2">
+          <div class="dp-name"></div>
+          <div class="rules-grid-mini" id="duelRulesP2"></div>
+        </div>
+      </div>
+      <div class="duel-score">
+        <span class="ds-num" id="duelScoreP1">0</span>
+        <span class="ds-vs">VS</span>
+        <span class="ds-num" id="duelScoreP2">0</span>
+      </div>
+      <div id="duelBody"></div>
     </div>
-    <div class="picker-count" id="duelRulesP1Label"></div>
-    <div class="rules-grid" id="duelRulesP1"></div>
-    <div class="picker-count" id="duelRulesP2Label"></div>
-    <div class="rules-grid" id="duelRulesP2"></div>
-    <div id="duelBody"></div>
     <div class="duel-log" id="duelLog"></div>
   </div>
 
@@ -1984,14 +2072,21 @@ async function refreshHomeChallenges(){
 
 let _duelUnsub = null;
 let _duelChallengeId = null;
-let _duelChosenRule = null; // elegida localmente, hasta responder la pregunta de bonus
+let _duelLastChallenge = null; // último snapshot recibido, para re-renderizar tras girar la ruleta
+let _duelChosenRule = null; // regla elegida (pantalla de bonus), hasta responder esa pregunta
 let _duelBonusQData = null; // pregunta de bonus ya elegida (se cachea para no cambiar en cada re-render)
+let _duelSpinRuleId = null; // tema que tocó la ruleta para la pregunta normal en curso
+let _duelSpinQData = null; // pregunta normal ya elegida para ese giro (se cachea igual)
+let _wheelRotation = 0; // grados acumulados, para que cada giro sume vueltas visualmente
 
 function closeDuel(){
   if(_duelUnsub){ _duelUnsub(); _duelUnsub = null; }
   _duelChallengeId = null;
+  _duelLastChallenge = null;
   _duelChosenRule = null;
   _duelBonusQData = null;
+  _duelSpinRuleId = null;
+  _duelSpinQData = null;
   showScreen('home');
 }
 
@@ -1999,12 +2094,17 @@ function openDuel(challengeId){
   _duelChallengeId = challengeId;
   _duelChosenRule = null;
   _duelBonusQData = null;
+  _duelSpinRuleId = null;
+  _duelSpinQData = null;
   showScreen('duel');
   document.getElementById('duelBody').innerHTML = '<div class="picker-empty">Cargando desafío...</div>';
   if(_duelUnsub) _duelUnsub();
   _duelUnsub = watchChallenge(challengeId, renderDuel);
 }
 
+// Grilla "Elegí un personaje" (estilo Preguntados): las 9 insignias, ganadas a
+// todo color y en relieve, no ganadas en gris. Con pickable:true, las no
+// ganadas se pueden tocar para elegir cuál intentar.
 function renderRuleBadgesHTML(wonIds, opts){
   opts = opts || {};
   const pickable = opts.pickable || false;
@@ -2014,56 +2114,70 @@ function renderRuleBadgesHTML(wonIds, opts){
     const cls = ['rule-badge'];
     if(won) cls.push('won');
     if(pickable && !won) cls.push('pickable');
-    const bg = won ? r.color : '#1c2b36';
     const clickAttr = (pickable && !won) ? `data-pick-rule="${r.id}"` : '';
     return `<div class="${cls.join(' ')}" ${clickAttr} title="${escapeXml(r.name)}">
-      <div class="rb-circle" style="background:${bg}">${r.icon}</div>
+      <div class="rb-circle"><img src="${r.icon}" alt="${escapeXml(r.name)}"></div>
       <div class="rb-label">${escapeXml(r.name)}</div>
     </div>`;
   }).join('');
 }
 
-// Ruleta circular de las 9 Reglas para Salvar Vidas, para elegir cuál intentar
-// después de 4 respuestas correctas seguidas (estilo "Elige un personaje" de
-// Preguntados, pero con forma de ruleta y los colores/temas de nuestras reglas).
-function renderRuleWheelHTML(wonIds){
+// Fila chica de insignias (progreso de cada jugador, junto a su nombre).
+function renderMiniRulesHTML(wonIds){
   wonIds = wonIds || [];
+  return `<div class="rules-grid-mini">` + LIFE_RULES.map(r => {
+    const won = wonIds.includes(r.id);
+    return `<div class="rb-circle ${won ? '' : 'not-won'}" title="${escapeXml(r.name)}"><img src="${r.icon}" alt=""></div>`;
+  }).join('') + `</div>`;
+}
+
+// Ruleta circular de las 9 Reglas para Salvar Vidas: se gira antes de CADA
+// pregunta normal. Cae en una al azar y la pregunta sale del tema de esa regla.
+function renderWheelHTML(){
   const n = LIFE_RULES.length;
   const step = 360 / n;
   const stops = LIFE_RULES.map((r, i) => `${r.color} ${i*step}deg ${(i+1)*step}deg`).join(', ');
-  const radius = 92;
+  const radius = 88;
   const picks = LIFE_RULES.map((r, i) => {
-    const won = wonIds.includes(r.id);
     const angleDeg = i * step + step / 2;
     const rad = angleDeg * Math.PI / 180;
-    const x = 130 + radius * Math.sin(rad) - 22;
-    const y = 130 - radius * Math.cos(rad) - 22;
-    const cls = ['wheel-pick']; if(won) cls.push('disabled');
-    const attr = won ? 'disabled' : `data-pick-rule="${r.id}"`;
-    return `<button type="button" class="${cls.join(' ')}" ${attr}
-      style="left:${x}px; top:${y}px; background:${won ? '#2a3c48' : r.color};" title="${escapeXml(r.name)}">${r.icon}</button>`;
+    const x = 125 + radius * Math.sin(rad) - 23;
+    const y = 125 - radius * Math.cos(rad) - 23;
+    return `<div class="wheel-pick" style="left:${x}px; top:${y}px;" title="${escapeXml(r.name)}"><img src="${r.icon}" alt=""></div>`;
   }).join('');
   return `<div class="wheel-outer">
-    <div class="wheel-dial" style="background:conic-gradient(${stops});"></div>
-    <div class="wheel-center">ELEGÍ<br>TU REGLA</div>
+    <div class="wheel-pointer"></div>
+    <div class="wheel-dial" id="wheelDial" style="background:conic-gradient(${stops}); transform:rotate(${_wheelRotation}deg);"></div>
+    <button type="button" class="wheel-center" id="wheelSpinBtn">GIRAR</button>
     ${picks}
   </div>`;
 }
 
+function spinWheelToIndex(idx){
+  const n = LIFE_RULES.length;
+  const step = 360 / n;
+  const wedgeCenter = idx * step + step / 2;
+  const currentMod = ((_wheelRotation % 360) + 360) % 360;
+  const desiredMod = ((360 - wedgeCenter) % 360 + 360) % 360;
+  let delta = desiredMod - currentMod;
+  if(delta < 0) delta += 360;
+  _wheelRotation += 360 * 4 + delta; // unas vueltas extra, para que se vea bien
+  const dial = document.getElementById('wheelDial');
+  if(dial) dial.style.transform = `rotate(${_wheelRotation}deg)`;
+}
+
 function renderDuel(challenge){
   if(!challenge || challenge.id !== _duelChallengeId) return;
+  _duelLastChallenge = challenge;
 
-  document.getElementById('duelP1').querySelector('.dp-name').textContent =
-    `${challenge.player1.name} (${(challenge.player1.rulesWon||[]).length}/9)`;
-  document.getElementById('duelP2').querySelector('.dp-name').textContent =
-    `${challenge.player2.name} (${(challenge.player2.rulesWon||[]).length}/9)`;
+  document.getElementById('duelP1').querySelector('.dp-name').textContent = challenge.player1.name;
+  document.getElementById('duelP2').querySelector('.dp-name').textContent = challenge.player2.name;
   document.getElementById('duelP1').classList.toggle('turn', challenge.currentTurn === challenge.player1.dni);
   document.getElementById('duelP2').classList.toggle('turn', challenge.currentTurn === challenge.player2.dni);
-
-  document.getElementById('duelRulesP1Label').textContent = `Reglas de ${challenge.player1.name}`;
-  document.getElementById('duelRulesP2Label').textContent = `Reglas de ${challenge.player2.name}`;
-  document.getElementById('duelRulesP1').innerHTML = renderRuleBadgesHTML(challenge.player1.rulesWon);
-  document.getElementById('duelRulesP2').innerHTML = renderRuleBadgesHTML(challenge.player2.rulesWon);
+  document.getElementById('duelScoreP1').textContent = (challenge.player1.rulesWon || []).length;
+  document.getElementById('duelScoreP2').textContent = (challenge.player2.rulesWon || []).length;
+  document.getElementById('duelRulesP1').innerHTML = renderMiniRulesHTML(challenge.player1.rulesWon);
+  document.getElementById('duelRulesP2').innerHTML = renderMiniRulesHTML(challenge.player2.rulesWon);
 
   renderDuelLog(challenge);
 
@@ -2071,7 +2185,7 @@ function renderDuel(challenge){
 
   if(challenge.status === 'finished'){
     const won = challenge.winnerDni === session.dni;
-    body.innerHTML = `<div class="picker-empty" style="font-size:1.1rem; font-weight:700; color:${won ? 'var(--green)' : 'var(--text)'};">
+    body.innerHTML = `<div class="picker-empty" style="font-size:1.15rem; font-weight:800; color:${won ? 'var(--green)' : 'var(--text)'};">
       ${won ? '🏆 ¡Ganaste el desafío!' : 'Perdiste el desafío.'}
     </div>`;
     return;
@@ -2091,36 +2205,64 @@ function renderDuel(challenge){
 
   const me = challenge[mySlot];
 
+  // Paso 1: cada 4 respuestas correctas seguidas, elegís (vos, no al azar) la
+  // regla de vida por la que vas a jugar, estilo "Elegí un personaje".
   if(challenge.pendingRuleChoice && !_duelChosenRule){
     body.innerHTML = `
-      <div style="font-weight:700; margin-bottom:4px; text-align:center;">¡4 respuestas seguidas! 🎉</div>
-      <div style="color:var(--muted); font-size:0.85rem; text-align:center;">Girá y elegí por cuál Regla para Salvar Vidas vas a jugar:</div>
-      ${renderRuleWheelHTML(me.rulesWon)}
+      <div class="pick-rule-title">¡4 respuestas seguidas! 🎉</div>
+      <div class="pick-rule-sub">Elegí por cuál Regla para Salvar Vidas vas a jugar:</div>
+      <div class="rules-grid" id="duelPicker"></div>
     `;
-    body.querySelectorAll('[data-pick-rule]').forEach(el => {
+    document.getElementById('duelPicker').innerHTML = renderRuleBadgesHTML(me.rulesWon, { pickable: true });
+    document.getElementById('duelPicker').querySelectorAll('[data-pick-rule]').forEach(el => {
       el.addEventListener('click', () => {
         _duelChosenRule = el.dataset.pickRule;
-        _duelBonusQData = pickBonusQuestion(_duelChosenRule);
+        _duelBonusQData = pickQuestionForRule(_duelChosenRule);
         renderDuel(challenge);
       });
     });
     return;
   }
 
+  // Paso 2 (pregunta de bonus ya elegida) o paso normal: antes de cada
+  // pregunta normal hay que girar la ruleta para que salga el tema.
   const isBonus = !!_duelChosenRule;
-  const qdata = isBonus ? _duelBonusQData : resolveQueueRef(challenge.queue[challenge.currentIndex]);
+  if(!isBonus && !_duelSpinQData){
+    body.innerHTML = `
+      <div class="pick-rule-title">Girá la ruleta</div>
+      <div class="pick-rule-sub">Te va a tocar una pregunta del tema que caiga.</div>
+      ${renderWheelHTML()}
+    `;
+    const btn = document.getElementById('wheelSpinBtn');
+    btn.addEventListener('click', () => {
+      btn.disabled = true;
+      btn.textContent = '...';
+      const idx = Math.floor(Math.random() * LIFE_RULES.length);
+      const rule = LIFE_RULES[idx];
+      spinWheelToIndex(idx);
+      setTimeout(() => {
+        _duelSpinRuleId = rule.id;
+        _duelSpinQData = pickQuestionForRule(rule.id);
+        renderDuel(_duelLastChallenge);
+      }, 2300);
+    });
+    return;
+  }
+
+  const qdata = isBonus ? _duelBonusQData : _duelSpinQData;
   if(!qdata){
     body.innerHTML = '<div class="picker-empty">Cargando siguiente pregunta...</div>';
     return;
   }
-  const ruleInfo = isBonus ? getLifeRuleById(_duelChosenRule) : null;
+  const ruleInfo = isBonus ? getLifeRuleById(_duelChosenRule) : getLifeRuleById(_duelSpinRuleId);
 
   let html = '';
   if(isBonus){
-    html += `<div class="catbadge" style="background:${ruleInfo.color}; margin-bottom:10px;">🏅 Jugás por: ${escapeXml(ruleInfo.name)}</div>`;
+    html += `<div class="catbadge" style="background:${ruleInfo.color}; margin-bottom:4px;">🏅 Jugás por: ${escapeXml(ruleInfo.name)}</div>`;
   } else {
-    html += `<div class="catbadge" style="background:${qdata.catColor}; margin-bottom:10px;">${escapeXml(qdata.catName)}</div>`;
+    html += `<div class="catbadge" style="background:${ruleInfo.color}; margin-bottom:4px;">🎡 ${escapeXml(ruleInfo.name)}</div>`;
   }
+  html += `<div style="color:var(--muted); font-size:0.75rem; margin-bottom:8px;">${escapeXml(qdata.catName)}</div>`;
   html += `<div class="qtext">${escapeXml(qdata.q)}</div><div class="options" id="duelOptions"></div><div class="explain" id="duelExplain"></div>`;
   body.innerHTML = html;
 
@@ -2147,9 +2289,11 @@ async function handleDuelAnswer(qdata, btnEl, isCorrect, isBonus){
   explain.innerHTML = `<b>¿Por qué?</b> ${qdata.explanation}`;
   explain.classList.add('show');
 
-  const ruleId = _duelChosenRule;
+  const ruleId = isBonus ? _duelChosenRule : _duelSpinRuleId;
   _duelChosenRule = null;
   _duelBonusQData = null;
+  _duelSpinRuleId = null;
+  _duelSpinQData = null;
   try{
     await submitChallengeAnswer(_duelChallengeId, session.dni, isCorrect, isBonus, ruleId);
   }catch(e){

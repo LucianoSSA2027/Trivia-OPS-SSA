@@ -1,53 +1,23 @@
 // Lógica de "Desafiar a otro jugador": duelo 1 a 1 estilo Preguntados.
-// - El que desafía arranca primero.
-// - Se usan TODOS los procedimientos (sin elegir), con una cola de preguntas
-//   compartida y barajada una sola vez al crear el desafío: así ambos jugadores
-//   responden exactamente las mismas preguntas.
-// - Mientras un jugador responde bien, sigue jugando. Al errar, le toca al rival.
-// - Cada 4 respuestas correctas seguidas, el jugador elige una de las 9 Reglas
-//   para Salvar Vidas que todavía no ganó, y la siguiente pregunta es "de bonus"
-//   para esa regla: si la responde bien, gana la regla y sigue jugando; si la
-//   responde mal, pierde el turno (la regla queda disponible para probar de nuevo).
+// - El que desafía arranca primero, y arranca jugando ya mismo (no hace falta
+//   que el rival acepte nada).
+// - Antes de CADA pregunta normal, el jugador gira la ruleta de las 9 Reglas
+//   para Salvar Vidas: cae en una al azar, y la pregunta es del tema de esa
+//   regla (ver rule-category-map.js). Mientras responde bien, sigue girando y
+//   jugando. Al errar, le toca al rival.
+// - Cada 4 respuestas correctas seguidas, en vez de girar de nuevo, el jugador
+//   ELIGE (no al azar) una de las 9 Reglas que todavía no ganó, e intenta una
+//   pregunta de bonus por ella: si la responde bien, gana la regla (insignia) y
+//   sigue jugando; si la responde mal, pierde el turno (la regla sigue disponible).
 // - Gana el desafío quien junta las 9 reglas primero.
-
-// Guardamos solo una REFERENCIA liviana (catId + índice) por pregunta, no el
-// contenido completo: así la cola de ~1070 preguntas pesa unos pocos KB y no
-// se acerca al límite de 1 MiB por documento de Firestore. El contenido real
-// (texto, opciones, explicación) se resuelve en el cliente contra CATEGORIES
-// (data.js), que ya está cargado igual que para el modo normal.
-function buildSharedQuestionQueue(){
-  const flat = [];
-  CATEGORIES.forEach(c => {
-    c.questions.forEach((q, qIdx) => {
-      flat.push({ catId: c.id, qIdx });
-    });
-  });
-  // shuffle (Fisher-Yates)
-  for(let i = flat.length - 1; i > 0; i--){
-    const j = Math.floor(Math.random() * (i + 1));
-    [flat[i], flat[j]] = [flat[j], flat[i]];
-  }
-  return flat;
-}
-
-// Resuelve una referencia de la cola {catId, qIdx} al contenido real de la pregunta.
-function resolveQueueRef(ref){
-  if(!ref) return null;
-  const cat = CATEGORIES.find(c => c.id === ref.catId);
-  if(!cat) return null;
-  const q = cat.questions[ref.qIdx];
-  if(!q) return null;
-  return {
-    catId: cat.id, catName: cat.name, catColor: cat.color,
-    q: q.q, options: q.options, correct: q.correct, explanation: q.explanation
-  };
-}
-
-// Elige una pregunta "de bonus" relacionada al tema de la regla de vida elegida
-// (ver rule-category-map.js). Se elige en el momento, del lado del cliente: no
-// hace falta que viaje por la cola compartida porque solo la juega quien eligió
-// la regla. Si por algún motivo no hay mapeo cargado, cae en una pregunta cualquiera.
-function pickBonusQuestion(ruleId){
+//
+// Como cada pregunta se elige en el momento según el tema de la ruleta, ya no
+// hace falta una cola compartida de preguntas: el contenido se resuelve
+// directamente del lado del cliente contra CATEGORIES (data.js), filtrado por
+// rule-category-map.js. Esto también evita cualquier problema de tamaño de
+// documento en Firestore (el documento del desafío solo guarda estado, nunca
+// preguntas completas).
+function pickQuestionForRule(ruleId){
   let catIds = (typeof RULE_CATEGORY_MAP !== 'undefined' && RULE_CATEGORY_MAP[ruleId]) || [];
   let pool = CATEGORIES.filter(c => catIds.includes(c.id));
   if(pool.length === 0) pool = CATEGORIES; // respaldo, no debería pasar
@@ -77,8 +47,6 @@ async function createChallenge(challengerDni, challengerName, challengedDniRaw){
     throw new Error('No existe ningún jugador registrado con ese DNI.');
   }
 
-  const queue = buildSharedQuestionQueue();
-
   const doc = {
     challengerDni, challengerName,
     challengedDni, challengedName: rivalProfile.displayName || challengedDni,
@@ -87,14 +55,11 @@ async function createChallenge(challengerDni, challengerName, challengedDniRaw){
     status: 'active',
     createdAt: firebase.firestore.FieldValue.serverTimestamp(),
     currentTurn: challengerDni,
-    currentIndex: 0,
     streak: 0,
     pendingRuleChoice: false,
-    pendingRuleId: null,
     player1: { dni: challengerDni, name: challengerName, rulesWon: [] },
     player2: { dni: challengedDni, name: rivalProfile.displayName || challengedDni, rulesWon: [] },
     answers: [],
-    queue,
     winnerDni: null
   };
   const ref = await challengesCol().add(doc);
@@ -165,7 +130,10 @@ function slotForDni(challenge, dni){
 }
 function otherSlot(slot){ return slot === 'player1' ? 'player2' : 'player1'; }
 
-// Procesa la respuesta del jugador cuyo turno es. isBonus=true si estaba jugando por una regla.
+// Procesa la respuesta del jugador cuyo turno es.
+// - isBonus=true: estaba jugando por ganar una regla de vida (la eligió él mismo).
+// - isBonus=false: pregunta normal, la que tocó al girar la ruleta (topicRuleId
+//   guarda qué regla/tema tocó, solo para mostrarlo en el historial).
 async function submitChallengeAnswer(challengeId, dni, isCorrect, isBonus, ruleId){
   const ref = challengesCol().doc(challengeId);
   return fbDb.runTransaction(async (tx) => {
@@ -178,12 +146,10 @@ async function submitChallengeAnswer(challengeId, dni, isCorrect, isBonus, ruleI
     const mySlot = slotForDni(data, dni);
     if(!mySlot) throw new Error('No participás de este desafío.');
 
-    const queue = data.queue || [];
-    const idx = data.currentIndex || 0;
     const answers = Array.isArray(data.answers) ? data.answers.slice() : [];
     answers.push({
-      index: idx, playerDni: dni, correct: !!isCorrect,
-      isBonus: !!isBonus, ruleId: isBonus ? ruleId : null,
+      playerDni: dni, correct: !!isCorrect,
+      isBonus: !!isBonus, ruleId: ruleId || null,
       at: new Date().toISOString()
     });
     if(answers.length > 200) answers.splice(0, answers.length - 200);
@@ -192,10 +158,8 @@ async function submitChallengeAnswer(challengeId, dni, isCorrect, isBonus, ruleI
     let streak = data.streak || 0;
     let currentTurn = data.currentTurn;
     let pendingRuleChoice = false;
-    let pendingRuleId = null;
     let status = data.status;
     let winnerDni = data.winnerDni || null;
-    let nextIndex = idx + 1;
 
     if(isBonus){
       if(isCorrect){
@@ -224,30 +188,14 @@ async function submitChallengeAnswer(challengeId, dni, isCorrect, isBonus, ruleI
       }
     }
 
-    // si se acabó la cola, volvemos a barajar (con las mismas preguntas) para no trabar la partida
-    let newQueue = queue;
-    if(nextIndex >= queue.length){
-      const reshuffled = queue.slice();
-      for(let i = reshuffled.length - 1; i > 0; i--){
-        const j = Math.floor(Math.random() * (i + 1));
-        [reshuffled[i], reshuffled[j]] = [reshuffled[j], reshuffled[i]];
-      }
-      newQueue = queue.concat(reshuffled);
-    }
-
-    const update = {
+    tx.update(ref, {
       answers,
-      currentIndex: nextIndex,
       streak,
       currentTurn,
       pendingRuleChoice,
-      pendingRuleId,
       status,
       winnerDni,
       [mySlot]: player
-    };
-    if(newQueue !== queue) update.queue = newQueue;
-
-    tx.update(ref, update);
+    });
   });
 }
