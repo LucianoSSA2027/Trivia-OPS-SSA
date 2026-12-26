@@ -760,6 +760,25 @@
   }
   .profile-photo-btn:hover{ background:var(--border-soft); }
   .profile-photo-hint{ color:var(--muted); font-size:0.76rem; margin-top:6px; }
+  .iconbtn.home-photo-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+  }
+  .home-photo-avatar{
+    width:24px; height:24px;
+    border-radius:50%;
+    overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--panel2);
+    font-size:0.9rem;
+    flex:0 0 auto;
+  }
+  .home-photo-avatar img{ width:100%; height:100%; object-fit:cover; }
+  .home-photo-hint{
+    font-size:0.76rem;
+    color:var(--muted);
+  }
   .mini-avatar{
     width:22px; height:22px;
     border-radius:50%;
@@ -1178,8 +1197,12 @@
   .duel-player{ text-align:center; position:relative; }
   .duel-player .dp-name{
     font-weight:800; font-size:1.4rem; margin-bottom:12px; color:#1b2a33;
-    background:#fff; display:inline-block; padding:9px 20px; border-radius:18px;
+    background:#fff; display:inline-flex; align-items:center; gap:8px; padding:9px 20px; border-radius:18px;
     box-shadow:0 2px 6px rgba(0,0,0,0.15);
+  }
+  .dp-avatar{
+    width:30px; height:30px; border-radius:50%; object-fit:cover;
+    flex:0 0 auto; box-shadow:0 0 0 2px #fff, 0 0 0 3px rgba(0,0,0,0.12);
   }
   .duel-player.turn .dp-name{ background:var(--accent); color:#1b1306; }
   .duel-vs{ display:none; } /* reemplazado por .duel-score */
@@ -1448,6 +1471,12 @@
       <span style="display:flex; gap:8px; flex-wrap:wrap;">
         <button class="iconbtn" id="btnStats">📊 Mis estadísticas</button>
         <button class="iconbtn hidden" id="btnAdmin">🛠️ Admin</button>
+        <label class="iconbtn home-photo-btn hidden" id="homePhotoBtn" for="profilePhotoInput" title="Cambiar foto de perfil">
+          <span class="home-photo-avatar" id="homePhotoAvatar">🧑</span>
+          📷 Editar foto
+        </label>
+        <input type="file" id="profilePhotoInput" accept="image/*" class="hidden">
+        <span class="home-photo-hint hidden" id="homePhotoHint"></span>
         <button class="iconbtn" id="btnLogout">Cerrar sesión</button>
       </span>
     </div>
@@ -1670,14 +1699,6 @@
       <h2 style="margin:0;">Mis estadísticas</h2>
       <button class="iconbtn" id="btnCloseStats">✕ Cerrar</button>
     </div>
-    <div class="profile-photo-row">
-      <div class="profile-photo-avatar" id="profilePhotoAvatar">🧑</div>
-      <div>
-        <label class="profile-photo-btn" for="profilePhotoInput">📷 Cambiar foto de perfil</label>
-        <input type="file" id="profilePhotoInput" accept="image/*" class="hidden">
-        <div class="profile-photo-hint" id="profilePhotoHint">Se guarda una versión chica de la foto.</div>
-      </div>
-    </div>
     <div id="statsBody">
       <div class="stats-cards">
         <div class="stats-card"><div class="v" id="statPlayed">0</div><div class="l">Partidas</div></div>
@@ -1772,7 +1793,8 @@ const ICON_EYE_OPEN = '<svg viewBox="0 0 16 16" width="16" height="16" fill="non
 let session = {
   dni: null,
   displayName: null,
-  isGuest: false
+  isGuest: false,
+  photoBase64: null
 };
 
 let selectedCatIds = new Set(CATEGORIES.map(c => c.id));
@@ -2023,6 +2045,7 @@ async function init(){
         setUserbarAvatar(profile.photoBase64);
         document.getElementById('btnRanking').classList.remove('hidden');
         document.getElementById('btnStats').classList.remove('hidden');
+        document.getElementById('homePhotoBtn').classList.remove('hidden');
         updateAdminVisibility();
         showScreen('home');
       } else {
@@ -2042,6 +2065,7 @@ async function init(){
 
 /* ================= FOTO DE PERFIL ================= */
 function setUserbarAvatar(photoBase64){
+  session.photoBase64 = photoBase64 || null;
   const img = document.getElementById('userbarAvatar');
   if(photoBase64){
     img.src = photoBase64;
@@ -2050,10 +2074,12 @@ function setUserbarAvatar(photoBase64){
     img.src = '';
     img.classList.add('hidden');
   }
+  setHomePhotoAvatar(photoBase64);
 }
 
-function setStatsAvatar(photoBase64){
-  const box = document.getElementById('profilePhotoAvatar');
+function setHomePhotoAvatar(photoBase64){
+  const box = document.getElementById('homePhotoAvatar');
+  if(!box) return;
   box.innerHTML = photoBase64 ? `<img src="${photoBase64}" alt="">` : '🧑';
 }
 
@@ -2087,21 +2113,29 @@ function compressImageFile(file){
   });
 }
 
+let _homePhotoHintTimer = null;
+function showHomePhotoHint(msg){
+  const hint = document.getElementById('homePhotoHint');
+  if(!hint) return;
+  clearTimeout(_homePhotoHintTimer);
+  hint.textContent = msg;
+  hint.classList.remove('hidden');
+  _homePhotoHintTimer = setTimeout(() => { hint.classList.add('hidden'); }, 3500);
+}
+
 async function handleProfilePhotoChange(e){
   const file = e.target.files && e.target.files[0];
   e.target.value = '';
   if(!file || session.isGuest || !session.dni) return;
-  const hint = document.getElementById('profilePhotoHint');
-  hint.textContent = 'Subiendo...';
+  showHomePhotoHint('Subiendo...');
   try{
     const dataUrl = await compressImageFile(file);
     await savePhotoBase64(session.dni, dataUrl);
-    setStatsAvatar(dataUrl);
     setUserbarAvatar(dataUrl);
-    hint.textContent = '¡Listo! Ya se actualizó tu foto.';
+    showHomePhotoHint('¡Listo! Ya se actualizó tu foto.');
   }catch(err){
     console.error('No se pudo guardar la foto de perfil', err);
-    hint.textContent = 'No se pudo guardar la foto. Probá con otra imagen.';
+    showHomePhotoHint('No se pudo guardar la foto. Probá con otra imagen.');
   }
 }
 
@@ -2154,6 +2188,7 @@ function handleGuestLogin(){
   document.getElementById('btnRanking').classList.add('hidden');
   document.getElementById('btnStats').classList.add('hidden');
   document.getElementById('btnAdmin').classList.add('hidden');
+  document.getElementById('homePhotoBtn').classList.add('hidden');
   showScreen('home');
 }
 
@@ -2195,6 +2230,7 @@ async function handleLogin(){
     setUserbarAvatar(profile && profile.photoBase64);
     document.getElementById('btnRanking').classList.remove('hidden');
     document.getElementById('btnStats').classList.remove('hidden');
+    document.getElementById('homePhotoBtn').classList.remove('hidden');
     updateAdminVisibility();
     document.getElementById('loginDni').value = '';
     document.getElementById('loginPass').value = '';
@@ -2409,7 +2445,6 @@ async function openStats(){
     console.error('No se pudieron cargar las estadísticas', e);
   }
 
-  setStatsAvatar(profile && profile.photoBase64);
 
   const stats = (profile && profile.stats) || { gamesPlayed:0, totalScore:0, bestScore:0, totalCorrect:0, totalWrong:0 };
   const byCategory = (profile && profile.byCategory) || {};
@@ -2634,7 +2669,7 @@ async function handleSendChallenge(dniOverride){
   const btn = document.getElementById('btnSendChallenge');
   btn.disabled = true; btn.textContent = 'Enviando...';
   try{
-    const id = await createChallenge(session.dni, session.displayName, dni);
+    const id = await createChallenge(session.dni, session.displayName, dni, session.photoBase64);
     // Arranca jugando ya mismo: no hace falta esperar a que el rival acepte.
     openDuel(id);
   }catch(e){
@@ -2881,6 +2916,47 @@ function renderWheelHTML(){
   </div>`;
 }
 
+/* ================= SONIDO DE LA RULETA ================= */
+// Un "clic-clic-clic" sintetizado (Web Audio API, sin archivos externos) que
+// imita el sonido de una ruleta real: clics rápidos al principio que se van
+// espaciando a medida que la rueda frena, como en el juego de Preguntados.
+let _wheelAudioCtx = null;
+function getWheelAudioCtx(){
+  if(!_wheelAudioCtx){
+    try{ _wheelAudioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+    catch(e){ _wheelAudioCtx = null; }
+  }
+  return _wheelAudioCtx;
+}
+function playWheelTick(ctx, time){
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = 'square';
+  osc.frequency.setValueAtTime(1500, time);
+  gain.gain.setValueAtTime(0, time);
+  gain.gain.linearRampToValueAtTime(0.16, time + 0.002);
+  gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.035);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(time);
+  osc.stop(time + 0.04);
+}
+function playWheelSpinSound(durationMs){
+  const ctx = getWheelAudioCtx();
+  if(!ctx) return;
+  if(ctx.state === 'suspended') ctx.resume().catch(() => {});
+  const duration = durationMs / 1000;
+  const totalTicks = 28;
+  const now = ctx.currentTime + 0.02;
+  for(let i = 0; i < totalTicks; i++){
+    const progress = i / (totalTicks - 1);
+    // los clics se van espaciando con el tiempo (empieza rápido, termina lento),
+    // como la rueda real al perder velocidad
+    const t = Math.pow(progress, 1.8) * duration;
+    playWheelTick(ctx, now + t);
+  }
+}
+
 function spinWheelToIndex(idx){
   const n = LIFE_RULES.length;
   const step = 360 / n;
@@ -2899,8 +2975,10 @@ function renderDuel(challenge){
   _duelLastChallenge = challenge;
   clearInterval(_duelTimer); // se reinicia más abajo solo si corresponde mostrar una pregunta
 
-  document.getElementById('duelP1').querySelector('.dp-name').textContent = challenge.player1.name;
-  document.getElementById('duelP2').querySelector('.dp-name').textContent = challenge.player2.name;
+  const p1Avatar = challenge.player1.photo ? `<img class="dp-avatar" src="${challenge.player1.photo}" alt="">` : '';
+  const p2Avatar = challenge.player2.photo ? `<img class="dp-avatar" src="${challenge.player2.photo}" alt="">` : '';
+  document.getElementById('duelP1').querySelector('.dp-name').innerHTML = p1Avatar + escapeXml(challenge.player1.name);
+  document.getElementById('duelP2').querySelector('.dp-name').innerHTML = p2Avatar + escapeXml(challenge.player2.name);
   document.getElementById('duelP1').classList.toggle('turn', challenge.currentTurn === challenge.player1.dni);
   document.getElementById('duelP2').classList.toggle('turn', challenge.currentTurn === challenge.player2.dni);
   document.getElementById('duelScoreP1').textContent = (challenge.player1.rulesWon || []).length;
@@ -2973,6 +3051,7 @@ function renderDuel(challenge){
       const idx = Math.floor(Math.random() * LIFE_RULES.length);
       const rule = LIFE_RULES[idx];
       spinWheelToIndex(idx);
+      playWheelSpinSound(3200);
       // La animación de la ruleta (.wheel-dial) dura 3.2s: hay que esperar a
       // que frene DEL TODO antes de hacer nada, si no "corta" el giro.
       setTimeout(() => {

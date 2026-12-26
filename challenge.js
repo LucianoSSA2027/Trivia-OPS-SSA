@@ -34,7 +34,7 @@ function challengesCol(){
   return fbDb.collection('challenges');
 }
 
-async function createChallenge(challengerDni, challengerName, challengedDniRaw){
+async function createChallenge(challengerDni, challengerName, challengedDniRaw, challengerPhoto){
   const challengedDni = (challengedDniRaw || '').trim();
   if(!/^[0-9]{7,8}$/.test(challengedDni)){
     throw new Error('Ingresá un DNI válido (7 u 8 dígitos).');
@@ -65,8 +65,8 @@ async function createChallenge(challengerDni, challengerName, challengedDniRaw){
     currentTurn: challengerDni,
     streak: 0,
     pendingRuleChoice: false,
-    player1: { dni: challengerDni, name: challengerName, rulesWon: [] },
-    player2: { dni: challengedDni, name: rivalProfile.displayName || challengedDni, rulesWon: [] },
+    player1: { dni: challengerDni, name: challengerName, photo: challengerPhoto || null, rulesWon: [] },
+    player2: { dni: challengedDni, name: rivalProfile.displayName || challengedDni, photo: rivalProfile.photoBase64 || null, rulesWon: [] },
     answers: [],
     winnerDni: null
   };
