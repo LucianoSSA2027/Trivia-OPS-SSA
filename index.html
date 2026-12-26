@@ -223,6 +223,37 @@
     line-height:1.35;
   }
   .search-list-row:hover{ border-color:var(--accent); color:var(--accent); }
+
+  /* ---------- Ranking semanal / campeones ---------- */
+  .champion-banner{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    background:linear-gradient(135deg, rgba(255,176,32,0.18), rgba(255,140,32,0.06));
+    border:1px solid var(--accent);
+    border-radius:14px;
+    padding:14px 16px;
+    margin-bottom:16px;
+  }
+  .champion-banner .cb-medal{ font-size:2.2rem; line-height:1; }
+  .champion-banner .cb-title{ font-weight:800; font-size:0.95rem; color:var(--accent); }
+  .champion-banner .cb-sub{ color:var(--muted); font-size:0.85rem; margin-top:2px; }
+  .champion-history{
+    margin-top:18px;
+    padding-top:14px;
+    border-top:1px solid #2a3c48;
+  }
+  .champion-history h3{ margin:0 0 10px 0; font-size:0.95rem; }
+  .champion-history-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:8px 0;
+    font-size:0.88rem;
+    color:var(--muted);
+  }
+  .champion-history-row .ch-medal{ font-size:1.2rem; }
+  .champion-history-row b{ color:var(--text); }
   button.primary{
     width:100%;
     background: linear-gradient(135deg, var(--accent), #ff8c20);
@@ -1496,10 +1527,13 @@
   <!-- RANKING -->
   <div class="card hidden" id="screenRanking">
     <div class="qtop">
-      <h2 style="margin:0;">Ranking general</h2>
+      <h2 style="margin:0;">🏆 Ranking de la semana</h2>
       <button class="iconbtn" id="btnCloseRanking">✕ Cerrar</button>
     </div>
+    <div class="search-hint" id="rankingWeekInfo"></div>
+    <div id="championBanner" class="champion-banner hidden"></div>
     <div id="rankingBody"></div>
+    <div id="championHistoryWrap"></div>
   </div>
 
   <!-- ADMIN -->
@@ -3060,24 +3094,68 @@ function finishGame(){
 }
 
 /* ================= RANKING GLOBAL (Firestore) ================= */
+const WEEKDAY_NAMES_ES = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+function formatArtDate(d){
+  const dayName = WEEKDAY_NAMES_ES[d.getUTCDay()];
+  const dd = String(d.getUTCDate()).padStart(2, '0');
+  const mm = String(d.getUTCMonth() + 1).padStart(2, '0');
+  const hh = String(d.getUTCHours()).padStart(2, '0');
+  const min = String(d.getUTCMinutes()).padStart(2, '0');
+  return `${dayName} ${dd}/${mm} a las ${hh}:${min}`;
+}
+
 async function openRanking(){
   const body = document.getElementById('rankingBody');
+  const weekInfoBox = document.getElementById('rankingWeekInfo');
+  const champBanner = document.getElementById('championBanner');
+  const champHistoryWrap = document.getElementById('championHistoryWrap');
   body.innerHTML = '<div class="empty">Cargando ranking...</div>';
+  champBanner.classList.add('hidden');
+  champHistoryWrap.innerHTML = '';
   showScreen('ranking');
+
+  const weekInfo = getWeekInfo();
+  weekInfoBox.textContent = `Semana ${weekInfo.weekNum} de ${weekInfo.year} · Arranca de 0 todas las semanas · Termina el ${formatArtDate(weekInfo.weekEnd)} (hora Argentina)`;
+
   try{
-    const list = await fetchGlobalRanking(30);
+    // Si ya pasó una semana completa y todavía nadie coronó a su campeón,
+    // se corona acá (en silencio, lo hace quien sea que abra esta pantalla).
+    crownWeeklyChampionIfNeeded().catch(e => console.error('No se pudo coronar al campeón', e));
+
+    const list = await fetchWeeklyRanking(weekInfo.weekKey, 30);
     if(list.length === 0){
-      body.innerHTML = '<div class="empty">Todavía no hay partidas registradas.</div>';
-      return;
+      body.innerHTML = '<div class="empty">Todavía nadie jugó "Jugar y sumar al ranking" esta semana. ¡Sé el primero!</div>';
+    } else {
+      const leader = list[0];
+      champBanner.classList.remove('hidden');
+      champBanner.innerHTML = `
+        <div class="cb-medal">🥇</div>
+        <div>
+          <div class="cb-title">${escapeXml(leader.displayName)} va primero esta semana</div>
+          <div class="cb-sub">${leader.weeklyScore} puntos · si termina la semana así, se lleva la medalla de campeón</div>
+        </div>
+      `;
+      let html = '<table class="ranktable"><thead><tr><th>#</th><th>Jugador</th><th>Puntaje semanal</th><th>Partidas</th><th>Aciertos</th></tr></thead><tbody>';
+      list.forEach((r, i) => {
+        const youMark = (r.dni === session.dni) ? ' (vos)' : '';
+        const medal = i === 0 ? '🥇 ' : (i === 1 ? '🥈 ' : (i === 2 ? '🥉 ' : ''));
+        html += `<tr><td>${medal}${i+1}</td><td>${escapeXml(r.displayName)}${escapeXml(youMark)}</td><td>${r.weeklyScore}</td><td>${r.gamesPlayed}</td><td>${r.totalCorrect}/${r.totalCorrect + r.totalWrong}</td></tr>`;
+      });
+      html += '</tbody></table>';
+      body.innerHTML = html;
     }
-    let html = '<table class="ranktable"><thead><tr><th>#</th><th>Jugador</th><th>Mejor puntaje</th><th>Partidas</th><th>Aciertos</th></tr></thead><tbody>';
-    list.forEach((r, i) => {
-      const youMark = (r.dni === session.dni) ? ' (vos)' : '';
-      html += `<tr><td>${i+1}</td><td>${escapeXml(r.displayName)}${escapeXml(youMark)}</td><td>${r.bestScore}</td><td>${r.gamesPlayed}</td><td>${r.totalCorrect}/${r.totalCorrect + r.totalWrong}</td></tr>`;
-    });
-    html += '</tbody></table>';
-    body.innerHTML = html;
+
+    const history = await fetchChampionHistory(8);
+    if(history.length > 0){
+      let hhtml = '<div class="champion-history"><h3>🏅 Campeones de semanas anteriores</h3>';
+      history.forEach(c => {
+        hhtml += `<div class="champion-history-row"><span class="ch-medal">🏅</span>Semana ${c.weekNum} de ${c.year}: <b>${escapeXml(c.displayName)}</b> (${c.score} puntos)</div>`;
+      });
+      hhtml += '</div>';
+      champHistoryWrap.innerHTML = hhtml;
+    }
   }catch(e){
+    console.error(e);
     body.innerHTML = '<div class="empty">No se pudo cargar el ranking (revisá tu conexión a internet).</div>';
   }
 }

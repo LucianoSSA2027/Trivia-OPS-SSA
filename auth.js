@@ -4,6 +4,49 @@
 
 const EMAIL_DOMAIN = 'ops-trivia.app';
 
+// ===== Semana de competencia del ranking =====
+// El ranking de "Jugar y sumar al ranking" es semanal: arranca en 0 todos
+// los lunes a las 7:00 (hora de Argentina, fija en UTC-3 porque el país no
+// tiene horario de verano), sin importar el huso horario del navegador de
+// cada usuario. Al cambiar la semana, automáticamente arranca en 0 (no hay
+// que "resetear" nada a mano): cada puntaje queda etiquetado con la semana a
+// la que pertenece, y la pantalla de ranking solo muestra el de la semana
+// actual.
+const WEEK_TZ_OFFSET_MIN = -180; // Argentina (ART), fijo
+
+function artNow(){
+  const now = new Date();
+  return new Date(now.getTime() + WEEK_TZ_OFFSET_MIN * 60000);
+}
+
+// date (opcional): un instante ya expresado en la misma "hora Argentina
+// disfrazada de UTC" que usa artNow(). Si no se pasa, se usa ahora mismo.
+function getWeekInfo(date){
+  const d = date || artNow();
+  const start = new Date(d.getTime());
+  start.setUTCHours(7, 0, 0, 0);
+  const day = start.getUTCDay(); // 0=domingo..6=sábado
+  const diffToMonday = (day === 0) ? 6 : day - 1;
+  start.setUTCDate(start.getUTCDate() - diffToMonday);
+  if(d.getTime() < start.getTime()){
+    start.setUTCDate(start.getUTCDate() - 7);
+  }
+  const year = start.getUTCFullYear();
+  const jan1 = new Date(Date.UTC(year, 0, 1, 7, 0, 0, 0));
+  const daysSinceJan1 = Math.round((start.getTime() - jan1.getTime()) / 86400000);
+  const weekNum = Math.max(1, Math.floor(daysSinceJan1 / 7) + 1);
+  const end = new Date(start.getTime() + 7 * 86400000);
+  return {
+    weekKey: `${year}-S${String(weekNum).padStart(2, '0')}`,
+    weekNum, year, weekStart: start, weekEnd: end
+  };
+}
+
+function getPrevWeekInfo(currentInfo){
+  currentInfo = currentInfo || getWeekInfo();
+  return getWeekInfo(new Date(currentInfo.weekStart.getTime() - 1));
+}
+
 let fbApp = null;
 let fbAuth = null;
 let fbDb = null;
@@ -94,11 +137,12 @@ async function getUserProfile(dni){
 
 async function saveGameResult(dni, result){
   // result: {score, correct, wrong, total, byCat: {catId:{correct,wrong}}}
+  const weekInfo = getWeekInfo();
   const ref = fbDb.collection('users').doc(dni);
   await fbDb.runTransaction(async (tx) => {
     const doc = await tx.get(ref);
     const data = doc.exists ? doc.data() : {};
-    const stats = Object.assign({ gamesPlayed:0, totalScore:0, bestScore:0, totalCorrect:0, totalWrong:0 }, data.stats || {});
+    const stats = Object.assign({ gamesPlayed:0, totalScore:0, bestScore:0, totalCorrect:0, totalWrong:0, weeklyScore:0, weeklyWeekKey:'' }, data.stats || {});
     const byCategory = Object.assign({}, data.byCategory || {});
 
     stats.gamesPlayed = (stats.gamesPlayed||0) + 1;
@@ -107,6 +151,14 @@ async function saveGameResult(dni, result){
     stats.totalCorrect = (stats.totalCorrect||0) + result.correct;
     stats.totalWrong = (stats.totalWrong||0) + result.wrong;
     stats.lastPlayed = firebase.firestore.FieldValue.serverTimestamp();
+
+    // Ranking semanal: si cambió la semana desde la última partida, arranca
+    // en 0 solo; si sigue siendo la misma semana, se acumula.
+    if(stats.weeklyWeekKey !== weekInfo.weekKey){
+      stats.weeklyScore = 0;
+      stats.weeklyWeekKey = weekInfo.weekKey;
+    }
+    stats.weeklyScore = (stats.weeklyScore||0) + result.score;
 
     Object.keys(result.byCat || {}).forEach(catId => {
       const prev = byCategory[catId] || {correct:0, wrong:0};
@@ -210,5 +262,82 @@ async function fetchGlobalRanking(limit){
       totalWrong: (d.stats && d.stats.totalWrong) || 0
     });
   });
+  return list;
+}
+
+// Ranking de la semana actual (el que importa para la competencia). Se trae
+// un lote más grande ordenado por stats.weeklyScore (campo fijo, no cambia
+// de nombre cada semana) y se filtra del lado del cliente por la semana
+// actual, así no hace falta crear ningún índice compuesto nuevo en Firestore:
+// a alguien que no jugó esta semana, weeklyWeekKey le va a quedar de una
+// semana vieja y se descarta acá.
+async function fetchWeeklyRanking(weekKey, limit){
+  limit = limit || 20;
+  const snap = await fbDb.collection('users').orderBy('stats.weeklyScore', 'desc').limit(300).get();
+  const list = [];
+  snap.forEach(doc => {
+    const d = doc.data();
+    const stats = d.stats || {};
+    if(stats.weeklyWeekKey !== weekKey) return;
+    list.push({
+      dni: d.dni,
+      displayName: d.displayName || d.dni,
+      weeklyScore: stats.weeklyScore || 0,
+      gamesPlayed: stats.gamesPlayed || 0,
+      totalCorrect: stats.totalCorrect || 0,
+      totalWrong: stats.totalWrong || 0
+    });
+  });
+  list.sort((a, b) => b.weeklyScore - a.weeklyScore);
+  return list.slice(0, limit);
+}
+
+// Corona al campeón de la semana PASADA si todavía nadie lo hizo (lo hace,
+// de forma automática y silenciosa, quien sea que abra la pantalla de
+// Ranking primero después de que una semana termine). Queda guardado para
+// siempre en weekly_champions/{weekKey}, así que no se vuelve a recalcular.
+async function crownWeeklyChampionIfNeeded(){
+  const current = getWeekInfo();
+  const prev = getPrevWeekInfo(current);
+  const champRef = fbDb.collection('weekly_champions').doc(prev.weekKey);
+  const existing = await champRef.get();
+  if(existing.exists) return existing.data();
+
+  const snap = await fbDb.collection('users').orderBy('stats.weeklyScore', 'desc').limit(300).get();
+  let best = null;
+  snap.forEach(doc => {
+    const d = doc.data();
+    const stats = d.stats || {};
+    if(stats.weeklyWeekKey !== prev.weekKey) return;
+    const score = stats.weeklyScore || 0;
+    if(!best || score > best.score){
+      best = { dni: d.dni, displayName: d.displayName || d.dni, score };
+    }
+  });
+  if(!best || best.score <= 0) return null; // nadie jugó esa semana: no hay campeón
+
+  const champion = {
+    dni: best.dni,
+    displayName: best.displayName,
+    score: best.score,
+    weekKey: prev.weekKey,
+    weekNum: prev.weekNum,
+    year: prev.year,
+    crownedAt: firebase.firestore.FieldValue.serverTimestamp()
+  };
+  try{
+    await champRef.set(champion);
+  }catch(e){
+    console.error('No se pudo coronar al campeón de la semana pasada', e);
+    return null;
+  }
+  return champion;
+}
+
+async function fetchChampionHistory(limit){
+  limit = limit || 10;
+  const snap = await fbDb.collection('weekly_champions').orderBy('weekKey', 'desc').limit(limit).get();
+  const list = [];
+  snap.forEach(doc => list.push(doc.data()));
   return list;
 }
