@@ -648,6 +648,21 @@
   .explain.show{ display:block; }
   .explain b{ color:var(--accent); }
 
+  .duel-continue-wrap{
+    margin-top:18px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+  }
+  .duel-result-msg{
+    font-weight:800;
+    font-size:1.05rem;
+  }
+  .duel-result-msg.ok{ color:var(--green); }
+  .duel-result-msg.bad{ color:var(--red); }
+  .duel-continue-wrap button{ max-width:260px; }
+
   /* ---------- Summary ---------- */
   .summary h2{ margin-top:0; }
   .bigscore{
@@ -1102,6 +1117,18 @@
   .wheel-pick:hover{ transform:scale(1.14); }
   .wheel-pick.disabled{ opacity:0.35; filter:grayscale(1); cursor:default; }
   .wheel-pick.disabled:hover{ transform:none; }
+  /* Se marca bien la regla en la que cayó la ruleta, una vez que frenó del todo. */
+  .wheel-pick.landed{
+    animation:wheelLandedPulse 0.6s ease-out;
+    transform:scale(1.4);
+    filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 16px rgba(255,255,255,0.85)) drop-shadow(0 4px 10px rgba(0,0,0,0.4));
+    z-index:5;
+  }
+  @keyframes wheelLandedPulse{
+    0%{ transform:scale(1); }
+    55%{ transform:scale(1.55); }
+    100%{ transform:scale(1.4); }
+  }
 
   .rules-grid{
     display:grid;
@@ -2412,6 +2439,11 @@ let _duelSpinQData = null; // pregunta normal ya elegida para ese giro (se cache
 let _wheelRotation = 0; // grados acumulados, para que cada giro sume vueltas visualmente
 let _duelTimer = null; // interval del cronómetro de 1 minuto por pregunta
 const DUEL_TIME_TOTAL = 60; // segundos por pregunta en el desafío (siempre con tiempo)
+// true mientras se muestra el resultado de la última respuesta (correcta o
+// no) con su botón de continuar: mientras está en true, un re-render por
+// Firestore (el del rival, o el de nuestra propia respuesta llegando) no
+// pisa esa pantalla; recién se sigue cuando el jugador toca el botón.
+let _duelAwaitingContinue = false;
 
 function closeDuel(){
   if(_duelUnsub){ _duelUnsub(); _duelUnsub = null; }
@@ -2422,6 +2454,7 @@ function closeDuel(){
   _duelBonusQData = null;
   _duelSpinRuleId = null;
   _duelSpinQData = null;
+  _duelAwaitingContinue = false;
   showScreen('home');
 }
 
@@ -2431,6 +2464,7 @@ function openDuel(challengeId){
   _duelBonusQData = null;
   _duelSpinRuleId = null;
   _duelSpinQData = null;
+  _duelAwaitingContinue = false;
   clearInterval(_duelTimer);
   showScreen('duel');
   document.getElementById('duelBody').innerHTML = '<div class="picker-empty">Cargando desafío...</div>';
@@ -2534,7 +2568,7 @@ function renderWheelHTML(){
     const wedgeColor = WHEEL_VIVID_COLORS[r.id] || r.color;
     const iconColor = shadeColorDown(wedgeColor, 0.42);
     const iconSvg = WHEEL_FLAT_ICONS[r.id] || '';
-    return `<div class="wheel-pick" style="left:${x}px; top:${y}px;" title="${escapeXml(r.name)}">
+    return `<div class="wheel-pick" data-rule-id="${r.id}" style="left:${x}px; top:${y}px;" title="${escapeXml(r.name)}">
       <svg viewBox="0 0 100 100" fill="${iconColor}" stroke="${iconColor}">${iconSvg}</svg>
     </div>`;
   }).join('');
@@ -2573,6 +2607,11 @@ function renderDuel(challenge){
   document.getElementById('duelScoreP2').textContent = (challenge.player2.rulesWon || []).length;
   document.getElementById('duelRulesP1').innerHTML = renderMiniRulesHTML(challenge.player1.rulesWon);
   document.getElementById('duelRulesP2').innerHTML = renderMiniRulesHTML(challenge.player2.rulesWon);
+
+  // Mientras se está mostrando el resultado de la respuesta que acabamos de
+  // dar (correcta/incorrecta + botón para seguir), no lo pisamos con lo que
+  // venga de Firestore: seguimos solo cuando el jugador toca ese botón.
+  if(_duelAwaitingContinue && challenge.status !== 'finished') return;
 
   const body = document.getElementById('duelBody');
 
@@ -2627,17 +2666,27 @@ function renderDuel(challenge){
       ${renderWheelHTML()}
     `;
     const btn = document.getElementById('wheelSpinBtn');
+    const subEl = document.querySelector('#duelBody .pick-rule-sub');
     btn.addEventListener('click', () => {
       btn.disabled = true;
       btn.textContent = '...';
       const idx = Math.floor(Math.random() * LIFE_RULES.length);
       const rule = LIFE_RULES[idx];
       spinWheelToIndex(idx);
+      // La animación de la ruleta (.wheel-dial) dura 3.2s: hay que esperar a
+      // que frene DEL TODO antes de hacer nada, si no "corta" el giro.
       setTimeout(() => {
-        _duelSpinRuleId = rule.id;
-        _duelSpinQData = pickQuestionForRule(rule.id);
-        renderDuel(_duelLastChallenge);
-      }, 2300);
+        const landedPick = document.querySelector(`.wheel-pick[data-rule-id="${rule.id}"]`);
+        if(landedPick) landedPick.classList.add('landed');
+        if(subEl) subEl.innerHTML = `🎯 ¡Cayó en <b>${escapeXml(rule.name)}</b>!`;
+        // Se deja un momento bien marcada la regla en la que cayó antes de
+        // pasar recién ahí a la pregunta.
+        setTimeout(() => {
+          _duelSpinRuleId = rule.id;
+          _duelSpinQData = pickQuestionForRule(rule.id);
+          renderDuel(_duelLastChallenge);
+        }, 1300);
+      }, 3300);
     });
     return;
   }
@@ -2709,6 +2758,31 @@ async function handleDuelAnswer(qdata, btnEl, isCorrect, isBonus){
   const explain = document.getElementById('duelExplain');
   explain.innerHTML = `<b>¿Por qué?</b> ${qdata.explanation}`;
   explain.classList.add('show');
+
+  // No se pasa solo a la próxima pregunta ni a la ruleta: se frena acá, el
+  // jugador ve si acertó o no, y recién avanza cuando toca el botón.
+  _duelAwaitingContinue = true;
+  const body = document.getElementById('duelBody');
+  const contWrap = document.createElement('div');
+  contWrap.className = 'duel-continue-wrap';
+  const resultMsg = document.createElement('div');
+  resultMsg.className = 'duel-result-msg ' + (isCorrect ? 'ok' : 'bad');
+  resultMsg.textContent = isCorrect ? '✅ ¡Respuesta correcta!' : '❌ Respuesta incorrecta.';
+  const contBtn = document.createElement('button');
+  contBtn.type = 'button';
+  contBtn.className = isCorrect ? 'primary' : 'secondary';
+  contBtn.textContent = isCorrect ? '🎯 Volver a tirar' : '🏠 Volver al inicio';
+  contBtn.addEventListener('click', () => {
+    _duelAwaitingContinue = false;
+    if(isCorrect){
+      renderDuel(_duelLastChallenge);
+    } else {
+      closeDuel();
+    }
+  });
+  contWrap.appendChild(resultMsg);
+  contWrap.appendChild(contBtn);
+  body.appendChild(contWrap);
 
   const ruleId = isBonus ? _duelChosenRule : _duelSpinRuleId;
   _duelChosenRule = null;
